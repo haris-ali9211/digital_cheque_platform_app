@@ -115,26 +115,27 @@ class _HomeState extends State<Home> {
                     SizedBox(
                       height: 30,
                     ),
-                   Row(
-                     mainAxisAlignment: MainAxisAlignment.center,
-                     children: [
-                       Text(
-                         "Powered by",
-                         style: GoogleFonts.inter(
-                           fontSize: 10,
-                           fontWeight: FontWeight.w400,
-                           decorationColor: Colors.black,
-                         ),
+                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(
+                        "Powered by",
+                        style: GoogleFonts.inter(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w400,
+                          decorationColor: Colors.black,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 5,
                        ),
-                       SizedBox(
-                         width: 5,
-                       ),
-                       Image.asset(
-                         'assets/icons/nift.png',
-                         width: 40,
-                         height: 40,
-                         fit: BoxFit.contain,
-                       ),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 7.0),
+                        child: Image.asset(
+                          'assets/icons/nift.png',
+                          width: 40,
+                          height: 40,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
                      ]
                    ),
 
