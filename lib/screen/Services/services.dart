@@ -25,7 +25,7 @@ class _HomeState extends State<Home> {
           backgroundColor: Colors.transparent,
           leading:  InkWell(
             onTap: () {
-
+              Navigator.of(context).pop();
             },
             child:  Icon(
               Icons.chevron_left,
