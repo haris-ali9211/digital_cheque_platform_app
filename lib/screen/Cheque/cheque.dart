@@ -1,6 +1,5 @@
 import 'package:digital_cheque_platform/screen/ChequeDetails/ChequeDetails.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
-import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
