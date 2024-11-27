@@ -1,4 +1,5 @@
-import 'package:digital_cheque_platform/screen/Home/services.dart';
+import 'package:digital_cheque_platform/screen/Cheque/cheque.dart';
+import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -75,7 +76,11 @@ class _AccountState extends State<Account> {
             padding: const EdgeInsets.all(19.0),
             child: ElevatedButton(
               onPressed: () {
-                // Handle "Continue" button press
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (BuildContext context) => Cheque()),
+                );
               },
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
