@@ -1,7 +1,9 @@
+import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../gradientBackground.dart';
+import 'package:digital_cheque_platform/screen/gradientBackground.dart';
+import 'Component/widgets.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -15,19 +17,15 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return GradientBackground(
       child: Scaffold(
-        backgroundColor: Colors.white,
         appBar: AppBar(
           elevation: 0,
           surfaceTintColor: Colors.transparent,
           backgroundColor: Colors.transparent,
-
           leading: Icon(
             Icons.chevron_left,
             color: Colors.black,
-            size: 35, // Adjust size as needed
+            size: 35,
           ),
-
-          // Action widgets (usually icons on the right)
           actions: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
@@ -63,7 +61,6 @@ class _HomeState extends State<Home> {
                     fontSize: 40,
                     fontWeight: FontWeight.w700,
                     height: 40 / 30,
-                    decorationColor: Colors.black,
                   ),
                 ),
               ),
@@ -77,7 +74,7 @@ class _HomeState extends State<Home> {
                         60,
                         60),
                     SizedBox(
-                      height: 20,
+                        height: SizeConfig.resizeHeight(5)
                     ),
                     buildServices(
                         "Withdraw",
@@ -86,7 +83,7 @@ class _HomeState extends State<Home> {
                         60,
                         60),
                     SizedBox(
-                      height: 20,
+                        height: SizeConfig.resizeHeight(5)
                     ),
                     buildServices(
                         "Accept",
@@ -95,7 +92,7 @@ class _HomeState extends State<Home> {
                         50,
                         50),
                     SizedBox(
-                      height: 20,
+                        height: SizeConfig.resizeHeight(5)
                     ),
                     buildServices(
                         "Review",
@@ -104,7 +101,7 @@ class _HomeState extends State<Home> {
                         50,
                         50),
                     SizedBox(
-                      height: 20,
+                      height: SizeConfig.resizeHeight(5)
                     ),
                     buildServices(
                         "History",
@@ -113,26 +110,25 @@ class _HomeState extends State<Home> {
                         50,
                         50),
                     SizedBox(
-                      height: 30,
+                      height: SizeConfig.resizeHeight(10),
                     ),
                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
                         "Powered by",
                         style: GoogleFonts.inter(
-                          fontSize: 10,
+                          fontSize: SizeConfig.resizeFont(7),
                           fontWeight: FontWeight.w400,
-                          decorationColor: Colors.black,
                         ),
                       ),
                       SizedBox(
                         width: 5,
                        ),
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 7.0),
+                        padding: const EdgeInsets.only(bottom: 10.0),
                         child: Image.asset(
                           'assets/icons/nift.png',
-                          width: 40,
-                          height: 40,
+                          width: SizeConfig.resizeWidth(10),
+                          height: SizeConfig.resizeHeight(10),
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -145,63 +141,6 @@ class _HomeState extends State<Home> {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget buildServices(String title, String description, String image,
-      double imageHeight, double imageWidth) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: Colors.grey,
-        ),
-        borderRadius: BorderRadius.circular(16.0),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 1, // 1/4 of the total width
-            child: Container(
-              child: Image.asset(
-                image,
-                width: imageWidth,
-                height: imageHeight,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 10,
-          ),
-          Expanded(
-            flex: 3, // 3/4 of the total width
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: GoogleFonts.roboto(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    decorationColor: Colors.black,
-                  ),
-                ),
-                Text(
-                  description,
-                  style: GoogleFonts.roboto(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: Color(0xFF787878),
-                  ),
-                  softWrap: true,
-                  overflow: TextOverflow.visible,
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
