@@ -7,4 +7,5 @@ class UtilsColors {
   static var black = Color(0xFF000000);
   static var white = Color(0xFFFFFFFF);
   static var primary = Color(0xFF701E7D);
+  static var lightGray = Color(0xFFE8E8E8);
 }
