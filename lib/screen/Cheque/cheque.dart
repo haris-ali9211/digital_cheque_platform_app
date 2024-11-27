@@ -1,3 +1,4 @@
+import 'package:digital_cheque_platform/screen/ChequeDetails/ChequeDetails.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
@@ -66,11 +67,11 @@ class _ChequeState extends State<Cheque> {
           padding: const EdgeInsets.all(19.0),
           child: ElevatedButton(
             onPressed: () {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //       builder: (BuildContext context) => Cheque()),
-              // );
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (BuildContext context) => ChequeDetails()),
+              );
             },
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
