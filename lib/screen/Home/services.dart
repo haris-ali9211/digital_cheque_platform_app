@@ -1,3 +1,4 @@
+import 'package:digital_cheque_platform/screen/Accounts/account.dart';
 import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -18,13 +19,19 @@ class _HomeState extends State<Home> {
     return GradientBackground(
       child: Scaffold(
         appBar: AppBar(
+          excludeHeaderSemantics: false,
           elevation: 0,
           surfaceTintColor: Colors.transparent,
           backgroundColor: Colors.transparent,
-          leading: Icon(
-            Icons.chevron_left,
-            color: Colors.black,
-            size: 35,
+          leading:  InkWell(
+            onTap: () {
+
+            },
+            child:  Icon(
+              Icons.chevron_left,
+              color: Colors.black,
+              size: 35,
+            ),
           ),
           actions: [
             Padding(
@@ -42,7 +49,11 @@ class _HomeState extends State<Home> {
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
-                    // Handle home icon press
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (BuildContext context) => Account()),
+                    );
                   },
                 ),
               ),
@@ -52,15 +63,19 @@ class _HomeState extends State<Home> {
         body: Padding(
           padding: const EdgeInsets.only(right: 20.0, left: 20.0, top: 0.0),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 20.0),
-                child: Text(
-                  "Digital Cheque Services",
-                  style: GoogleFonts.roboto(
-                    fontSize: 40,
-                    fontWeight: FontWeight.w700,
-                    height: 40 / 30,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width / 1.3,
+                  child: Text(
+                    "Digital Cheque Services",
+                    style: GoogleFonts.roboto(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w700,
+                      height: 30 / 30,
+                    ),
                   ),
                 ),
               ),
@@ -120,7 +135,7 @@ class _HomeState extends State<Home> {
                           fontWeight: FontWeight.w400,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 5,
                        ),
                       Padding(
