@@ -49,13 +49,13 @@ class _ChequeState extends State<Cheque> {
                   Container(
                     height: MediaQuery.of(context).size.height / 1.6,
                     padding:
-                        EdgeInsets.symmetric(vertical: 20.0, horizontal: 17.0),
+                        EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
                     decoration: BoxDecoration(
                       color: UtilsColors.white,
                       border: Border.all(
                         color: Colors.grey.withOpacity(0.4),
                       ),
-                      borderRadius: BorderRadius.circular(16.0),
+                      borderRadius: BorderRadius.circular(18.0),
                     ),
                     child: Column(
                       children: [
@@ -63,7 +63,7 @@ class _ChequeState extends State<Cheque> {
                         //   height: MediaQuery.of(context).size.height / 5,
                         //   decoration: BoxDecoration(
                         //     color: UtilsColors.lightGray,
-                        //     borderRadius: BorderRadius.circular(16.0),
+                        //     borderRadius: BorderRadius.circular(12.0),
                         //   ),
                         // ),
                         // SizedBox(
@@ -75,7 +75,7 @@ class _ChequeState extends State<Cheque> {
                           height: MediaQuery.of(context).size.height / 2.4,
                           decoration: BoxDecoration(
                             color: UtilsColors.lightGray,
-                            borderRadius: BorderRadius.circular(16.0),
+                            borderRadius: BorderRadius.circular(12.0),
                           ),
                         ),
                         Padding(
