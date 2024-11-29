@@ -1,4 +1,5 @@
 import 'package:digital_cheque_platform/screen/Accounts/account.dart';
+import 'package:digital_cheque_platform/utils/helper.dart';
 import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -116,22 +117,13 @@ class _ServicesState extends State<Service> {
           ),
         ),
       ),
-      appBar: AppBar(
-        excludeHeaderSemantics: false,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        backgroundColor: Colors.transparent,
-        leading: InkWell(
-          onTap: () {
-            // Navigator.of(context).pop();
-          },
-          child: Icon(
-            Icons.chevron_left,
-            color: Colors.black,
-            size: 35,
-          ),
-        ),
-        actions: [
+      appBar: Helper.buildAppBar(
+        context,
+        null,
+        () {
+          // Navigator.of(context).pop();
+        },
+        [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Container(
@@ -150,7 +142,7 @@ class _ServicesState extends State<Service> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (BuildContext context) => Account()),
+                        builder: (BuildContext context) => Service()),
                   );
                 },
               ),
