@@ -3,6 +3,7 @@ import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
 import '../gradientBackground.dart';
 
@@ -16,8 +17,109 @@ class Cheque extends StatefulWidget {
 class _ChequeState extends State<Cheque> {
   @override
   Widget build(BuildContext context) {
-    return GradientBackground(
-        child: Scaffold(
+    double appBarHeight = AppBar().preferredSize.height;
+
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      extendBody: true,
+      body: GradientBackground(
+        child: Padding(
+          padding:
+              EdgeInsets.only(right: 20.0, left: 20.0, top: appBarHeight * 2),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 20.0),
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width / 1.4,
+                child: Text(
+                  "Capture Cheque Front Side",
+                  style: GoogleFonts.roboto(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w700,
+                    height: 35 / 30,
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+                child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    height: MediaQuery.of(context).size.height / 1.6,
+                    padding:
+                        EdgeInsets.symmetric(vertical: 20.0, horizontal: 17.0),
+                    decoration: BoxDecoration(
+                      color: UtilsColors.white,
+                      border: Border.all(
+                        color: Colors.grey.withOpacity(0.4),
+                      ),
+                      borderRadius: BorderRadius.circular(16.0),
+                    ),
+                    child: Column(
+                      children: [
+                        // Container(
+                        //   height: MediaQuery.of(context).size.height / 5,
+                        //   decoration: BoxDecoration(
+                        //     color: UtilsColors.lightGray,
+                        //     borderRadius: BorderRadius.circular(16.0),
+                        //   ),
+                        // ),
+                        // SizedBox(
+                        //   height: SizeConfig.resizeHeight(3.0),
+                        // ),
+                        Container(
+                          padding: EdgeInsets.all(20.0),
+                          // Padding inside the container
+                          height: MediaQuery.of(context).size.height / 2.4,
+                          decoration: BoxDecoration(
+                            color: UtilsColors.lightGray,
+                            borderRadius: BorderRadius.circular(16.0),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 25.0, horizontal: 30.0),
+                          child: Text(
+                            "Keep your cheque ready to scan Try to scan in the good lighting for better visibility",
+                            style: GoogleFonts.roboto(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w400,
+                            ),
+                            textAlign: TextAlign.center,
+                            softWrap: true,
+                            overflow: TextOverflow.visible,
+                          ),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: List.generate(
+                            5,
+                            (index) => Row(
+                              children: [
+                                Container(
+                                  width: 8.0,
+                                  height: 8.0,
+                                  decoration: BoxDecoration(
+                                    color: UtilsColors.lightGray,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                if (index < 4) SizedBox(width: 8.0),
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ))
+          ]),
+        ),
+      ),
       appBar: AppBar(
         excludeHeaderSemantics: false,
         elevation: 0,
@@ -39,20 +141,20 @@ class _ChequeState extends State<Cheque> {
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.grey[200],
+                color: UtilsColors.white,
               ),
               child: IconButton(
                 icon: Image.asset(
                   'assets/icons/home.png',
-                  width: 24,
-                  height: 24,
+                  width: SizeConfig.resizeWidth(5),
+                  height: SizeConfig.resizeHeight(5),
                   fit: BoxFit.contain,
                 ),
                 onPressed: () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (BuildContext context) => Home()),
+                        builder: (BuildContext context) => Service()),
                   );
                 },
               ),
@@ -61,9 +163,8 @@ class _ChequeState extends State<Cheque> {
         ],
       ),
       bottomNavigationBar: Container(
-        color: Colors.white,
         child: Padding(
-          padding: const EdgeInsets.all(19.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
           child: ElevatedButton(
             onPressed: () {
               Navigator.push(
@@ -90,103 +191,6 @@ class _ChequeState extends State<Cheque> {
           ),
         ),
       ),
-      body: Padding(
-        padding: EdgeInsets.only(right: 20.0, left: 20.0, top: 10.0),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 20.0),
-            child: SizedBox(
-              width: MediaQuery.of(context).size.width / 1.3,
-              child: Text(
-                "Capture Cheque Front Side",
-                style: GoogleFonts.roboto(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w700,
-                  height: 30 / 30,
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-              child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Container(
-                  height: MediaQuery.of(context).size.height / 1.6,
-                  padding:
-                      EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Colors.grey,
-                    ),
-                    borderRadius: BorderRadius.circular(16.0),
-                  ),
-                  child: Column(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(20.0),
-                        // Padding inside the container
-                        height: MediaQuery.of(context).size.height / 2.4,
-                        decoration: BoxDecoration(
-                          color: UtilsColors.lightGray,
-                          borderRadius: BorderRadius.circular(16.0),
-                        ),
-                      ),
-                      // SizedBox(
-                      //   height: SizeConfig.resizeHeight(3.0),
-                      // ),
-                      // Container(
-                      //   padding: EdgeInsets.all(20.0),
-                      //   // Padding inside the container
-                      //   height: MediaQuery.of(context).size.height / 5,
-                      //   decoration: BoxDecoration(
-                      //     color: UtilsColors.lightGray,
-                      //     borderRadius: BorderRadius.circular(16.0),
-                      //   ),
-                      // ),
-                      Padding(
-                        padding:  EdgeInsets.symmetric(vertical: 25.0, horizontal: 30.0),
-                        child: Text(
-                          "Keep your cheque ready to scan Try to scan in the good lighting for better visibility",
-                          style: GoogleFonts.roboto(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          textAlign: TextAlign.center,
-                          softWrap: true,
-                          overflow: TextOverflow.visible,
-                        ),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(
-                          5,
-                              (index) => Row(
-                            children: [
-                              Container(
-                                width: 8.0,
-                                height: 8.0,
-                                decoration: BoxDecoration(
-                                  color: UtilsColors.lightGray,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              if (index < 4)
-                                SizedBox(width: 8.0),
-                            ],
-                          ),
-                        ),
-                      )
-
-
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ))
-        ]),
-      ),
-    ));
+    );
   }
 }
