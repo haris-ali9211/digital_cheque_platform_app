@@ -15,10 +15,14 @@ Widget buildAccountsRow(int index, String name, String number, String branch,
       padding: EdgeInsets.symmetric(vertical: 19.0, horizontal: 20.0),
       decoration: BoxDecoration(
         color: isSelected ? UtilsColors.primary : Colors.white,
-        border: Border.all(
-          color: Colors.grey,
-        ),
         borderRadius: BorderRadius.circular(16.0),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1), // Shadow color
+              offset: Offset(0, 10),
+              blurRadius: 20.0,
+            ),
+          ],
       ),
       child: SizedBox(
         width: double.infinity,
