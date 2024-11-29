@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 // Alias the imports to avoid conflict
 import 'package:digital_cheque_platform/screen/services/services.dart' ;
+import 'package:google_fonts/google_fonts.dart';
 
 import '../utils/size_config.dart';
 
@@ -56,8 +57,8 @@ class _SplashScreenState extends State<SplashScreen> {
             duration: Duration(seconds: 1),
             child: Text(
               "Digital Cheque",
-              style: TextStyle(
-                color: Colors.black,
+              style:
+              GoogleFonts.roboto(
                 fontSize: SizeConfig.resizeFont(30),
                 fontWeight: FontWeight.bold,
               ),
