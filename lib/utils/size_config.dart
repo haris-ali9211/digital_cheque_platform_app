@@ -20,6 +20,24 @@ class SizeConfig {
       return (_screenWidth/150)*percent;
     }
   }
+
+  static double resizeWidthConsole(double percent){
+    if(_isMobileLayout){
+      print("ff ${(_screenWidth/100)*percent}");
+      return (_screenWidth/100)*percent;
+    }else{
+      return (_screenWidth/150)*percent;
+    }
+  }
+
+  static double resizeFontConsole(doublePercent){
+    if(_isMobileLayout){
+      print("ff ${doublePercent * (_screenWidth/3) /100}");
+      return doublePercent * (_screenWidth/3) /100;
+    }else{
+      return doublePercent * (_screenWidth/3) /200;
+    }
+  }
   // Calculation (1188/640)×100
 
   static double resizeHeight(double percent){
