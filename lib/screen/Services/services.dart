@@ -50,7 +50,7 @@ class _ServicesState extends State<Service> {
                     buildServices(
                         context,
                         "Deposit",
-                        "Some details about how this feature will do. Some details about how this",
+                        "Digitize and Deposit paper cheque as beneficiary",
                         "assets/icons/deposit.png",
                         60,
                         60),
@@ -58,7 +58,7 @@ class _ServicesState extends State<Service> {
                     buildServices(
                         context,
                         "Withdraw",
-                        "Some details about how this feature will do. Some details about how this",
+                        "Digitize and Issue paper cheque as issuer",
                         "assets/icons/issuance.png",
                         60,
                         60),
@@ -66,15 +66,15 @@ class _ServicesState extends State<Service> {
                     buildServices(
                         context,
                         "Accept",
-                        "Some details about how this feature will do. Some details about how this",
+                        "Accept and Deposit digital cheque as beneficiary",
                         "assets/icons/accept.png",
                         50,
                         50),
                     SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
                         context,
-                        "Review",
-                        "Some details about how this feature will do. Some details about how this",
+                        "Authenticate",
+                        "Review/Validate digitally deposit cheque as issuer",
                         "assets/icons/review.png",
                         50,
                         50),
@@ -82,7 +82,7 @@ class _ServicesState extends State<Service> {
                     buildServices(
                         context,
                         "History",
-                        "Some details about how this feature will do. Some details about how this",
+                        "View Mobile Cheque Transaction History",
                         "assets/icons/history.png",
                         50,
                         50),
@@ -110,6 +110,9 @@ class _ServicesState extends State<Service> {
                         ),
                       ),
                     ]),
+                    SizedBox(
+                      height: SizeConfig.resizeHeight(10),
+                    ),
                   ],
                 ),
               ))
