@@ -20,6 +20,8 @@ class _AccountState extends State<Account> {
 
   @override
   Widget build(BuildContext context) {
+    double appBarHeight = AppBar().preferredSize.height;
+
     void selectAccount(int index) {
       setState(() {
         selectedAccountIndex = index;
@@ -28,6 +30,8 @@ class _AccountState extends State<Account> {
 
     return GradientBackground(
       child: Scaffold(
+        extendBodyBehindAppBar: true,
+        extendBody: true,
         appBar: AppBar(
           excludeHeaderSemantics: false,
           elevation: 0,
@@ -49,20 +53,20 @@ class _AccountState extends State<Account> {
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.grey[200],
+                  color: UtilsColors.white,
                 ),
                 child: IconButton(
                   icon: Image.asset(
                     'assets/icons/home.png',
-                    width: 24,
-                    height: 24,
+                    width: SizeConfig.resizeWidth(5),
+                    height: SizeConfig.resizeHeight(5),
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (BuildContext context) => Home()),
+                          builder: (BuildContext context) => Account()),
                     );
                   },
                 ),
@@ -71,9 +75,10 @@ class _AccountState extends State<Account> {
           ],
         ),
         bottomNavigationBar: Container(
-          color: Colors.white,
+
+          color: Colors.transparent,
           child: Padding(
-            padding: const EdgeInsets.all(19.0),
+            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
             child: ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -100,8 +105,8 @@ class _AccountState extends State<Account> {
             ),
           ),
         ),
-        body: Padding(
-          padding: const EdgeInsets.only(right: 20.0, left: 20.0, top: 0.0),
+        body:GradientBackground(child:  Padding(
+          padding:  EdgeInsets.only(right: 20.0, left: 20.0,top: appBarHeight * 2),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -157,7 +162,7 @@ class _AccountState extends State<Account> {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }
