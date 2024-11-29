@@ -187,40 +187,109 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                         ),
                       ),
                     ),
-                    Container(
-                      width: double.infinity,
-                      height: SizeConfig.resizeWidth(12),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(8.0),
-                        border: Border.all(
-                          color: Colors.grey,
-                          width: 1.0,
-                        ),
-                      ),
-                      child: Padding(
-                        padding:  EdgeInsets.symmetric(vertical: SizeConfig.resizeHeight(1), horizontal: SizeConfig.resizeWidth(1)),
-                        child:Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "28/03/2024",
-                                style: GoogleFonts.inter(
-                                  fontSize: SizeConfig.resizeFont(11),
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black,
+                    GestureDetector(
+                      onTap: (){
+                        showDialog(
+                          context: context,
+                          builder: (ctxt) => AlertDialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12.0), // Rounded corners
+                            ),
+                            title: Text(
+                              "Text Dialog",
+                              style: TextStyle(
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            ),
+                            content: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  "This is a custom dialog with additional content.",
+                                  style: TextStyle(
+                                    fontSize: 14.0,
+                                    color: Colors.black54,
+                                  ),
+                                ),
+                                SizedBox(height: 10),
+                                Image.asset(
+                                  'assets/icons/calendar.png', // Use any image from assets
+                                  width: 50,
+                                  height: 50,
+                                ),
+                              ],
+                            ),
+                            actions: <Widget>[
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(ctxt).pop(); // Dismiss the dialog
+                                },
+                                child: Text(
+                                  "Cancel",
+                                  style: TextStyle(
+                                    color: Colors.red, // Button color
+                                  ),
                                 ),
                               ),
-                             Image.asset(
-                               'assets/icons/calendar.png',
-                               width: SizeConfig.resizeWidth(6),
-                               height: SizeConfig.resizeHeight(6),)
+                              ElevatedButton(
+                                onPressed: () {
+                                  Navigator.of(ctxt).pop(); // Dismiss the dialog
+                                },
+                                child: Text(
+                                  "Confirm",
+                                  style: TextStyle(
+                                    color: Colors.white, // Button text color
+                                  ),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.green, // Button background color
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
-                        ),)
-                      )
+                        );
+
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: SizeConfig.resizeWidth(12),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(8.0),
+                          border: Border.all(
+                            color: Colors.grey,
+                            width: 1.0,
+                          ),
+                        ),
+                        child: Padding(
+                          padding:  EdgeInsets.symmetric(vertical: SizeConfig.resizeHeight(1), horizontal: SizeConfig.resizeWidth(1)),
+                          child:Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "28/03/2024",
+                                  style: GoogleFonts.inter(
+                                    fontSize: SizeConfig.resizeFont(11),
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                               Image.asset(
+                                 'assets/icons/calendar.png',
+                                 width: SizeConfig.resizeWidth(6),
+                                 height: SizeConfig.resizeHeight(6),)
+                              ],
+                            ),
+                          ),)
+                        ),
+                    )
                   ],
                 ),
               ),
