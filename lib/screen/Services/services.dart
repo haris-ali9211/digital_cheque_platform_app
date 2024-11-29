@@ -3,65 +3,28 @@ import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:digital_cheque_platform/screen/gradientBackground.dart';
+import '../../utils/styles.dart';
+import '../gradientBackground.dart';
 import 'Component/widgets.dart';
 
-class Home extends StatefulWidget {
-  const Home({super.key});
+class Service extends StatefulWidget {
+  const Service({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
+  State<Service> createState() => _ServicesState();
 }
 
-class _HomeState extends State<Home> {
+class _ServicesState extends State<Service> {
   @override
   Widget build(BuildContext context) {
-    return GradientBackground(
-      child: Scaffold(
-        appBar: AppBar(
-          excludeHeaderSemantics: false,
-          elevation: 0,
-          surfaceTintColor: Colors.transparent,
-          backgroundColor: Colors.transparent,
-          leading:  InkWell(
-            onTap: () {
-              Navigator.of(context).pop();
-            },
-            child:  Icon(
-              Icons.chevron_left,
-              color: Colors.black,
-              size: 35,
-            ),
-          ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.grey[200],
-                ),
-                child: IconButton(
-                  icon: Image.asset(
-                    'assets/icons/home.png',
-                    width: 24,
-                    height: 24,
-                    fit: BoxFit.contain,
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (BuildContext context) => Account()),
-                    );
-                  },
-                ),
-              ),
-            ),
-          ],
-        ),
-        body: Padding(
-          padding: const EdgeInsets.only(right: 20.0, left: 20.0, top: 0.0),
+    double appBarHeight = AppBar().preferredSize.height;
+
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      body: GradientBackground(
+        child: Padding(
+          padding:
+              EdgeInsets.only(right: 20.0, left: 20.0, top: appBarHeight * 2),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -79,46 +42,44 @@ class _HomeState extends State<Home> {
                   ),
                 ),
               ),
-              Expanded(child: SingleChildScrollView(
+              Expanded(
+                  child: SingleChildScrollView(
                 child: Column(
                   children: [
                     buildServices(
+                        context,
                         "Deposit",
                         "Some details about how this feature will do. Some details about how this",
                         "assets/icons/deposit.png",
                         60,
                         60),
-                    SizedBox(
-                        height: SizeConfig.resizeHeight(5)
-                    ),
+                    SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
+                        context,
                         "Withdraw",
                         "Some details about how this feature will do. Some details about how this",
                         "assets/icons/issuance.png",
                         60,
                         60),
-                    SizedBox(
-                        height: SizeConfig.resizeHeight(5)
-                    ),
+                    SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
+                        context,
                         "Accept",
                         "Some details about how this feature will do. Some details about how this",
                         "assets/icons/accept.png",
                         50,
                         50),
-                    SizedBox(
-                        height: SizeConfig.resizeHeight(5)
-                    ),
+                    SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
+                        context,
                         "Review",
                         "Some details about how this feature will do. Some details about how this",
                         "assets/icons/review.png",
                         50,
                         50),
-                    SizedBox(
-                      height: SizeConfig.resizeHeight(5)
-                    ),
+                    SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
+                        context,
                         "History",
                         "Some details about how this feature will do. Some details about how this",
                         "assets/icons/history.png",
@@ -127,7 +88,7 @@ class _HomeState extends State<Home> {
                     SizedBox(
                       height: SizeConfig.resizeHeight(10),
                     ),
-                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
                         "Powered by",
                         style: GoogleFonts.inter(
@@ -137,7 +98,7 @@ class _HomeState extends State<Home> {
                       ),
                       const SizedBox(
                         width: 5,
-                       ),
+                      ),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10.0),
                         child: Image.asset(
@@ -147,15 +108,55 @@ class _HomeState extends State<Home> {
                           fit: BoxFit.contain,
                         ),
                       ),
-                     ]
-                   ),
-
+                    ]),
                   ],
                 ),
               ))
             ],
           ),
         ),
+      ),
+      appBar: AppBar(
+        excludeHeaderSemantics: false,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        backgroundColor: Colors.transparent,
+        leading: InkWell(
+          onTap: () {
+            // Navigator.of(context).pop();
+          },
+          child: Icon(
+            Icons.chevron_left,
+            color: Colors.black,
+            size: 35,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12.0),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: UtilsColors.white,
+              ),
+              child: IconButton(
+                icon: Image.asset(
+                  'assets/icons/home.png',
+                  width: SizeConfig.resizeWidth(5),
+                  height: SizeConfig.resizeHeight(5),
+                  fit: BoxFit.contain,
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (BuildContext context) => Account()),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
