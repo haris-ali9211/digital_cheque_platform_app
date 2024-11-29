@@ -49,13 +49,13 @@ InputDecorationTheme buildInputDecorationTheme() {
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
       borderSide: BorderSide(
-        color: Color(0xFF4A48FE)
+        color: Color(0xFFA2A2A2)
       ),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
       borderSide: BorderSide(
-        color:  Color(0xFF4A48FE)
+        color:  Color(0xFFA2A2A2)
       ),
     ),
     errorBorder: OutlineInputBorder(
