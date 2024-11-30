@@ -7,6 +7,8 @@ class Helper {
     return AppBar(
       centerTitle: true,
       automaticallyImplyLeading: false,
+      surfaceTintColor: Colors.transparent,
+      backgroundColor: Colors.transparent,
       leading: IconButton(
         icon: Icon(
           Icons.chevron_left,
