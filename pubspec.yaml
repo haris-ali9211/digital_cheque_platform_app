@@ -67,6 +67,11 @@ flutter:
     - assets/
     - assets/icons/
 
+  fonts:
+    - family: MICR
+      fonts:
+        - asset: assets/fonts/micrenc.ttf
+
 
 
   # To add assets to your application, add an assets section, like this:
