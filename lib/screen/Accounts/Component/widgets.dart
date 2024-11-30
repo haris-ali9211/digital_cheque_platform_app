@@ -1,20 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../utils/size_config.dart';
 import '../../../utils/styles.dart';
+import '../../Cheque/cheque.dart';
 
-Widget buildAccountsRow(int index, String name, String number, String branch,
-    int selectedIndex, Function(int) onTap,) {
-  final isSelected = selectedIndex == index;
+Widget buildAccountsRow(
+  BuildContext context,
+  int index,
+  String name,
+  String number,
+  String branch,
+  ) {
 
   return GestureDetector(
     onTap: () {
-      onTap(index);
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (BuildContext context) => Cheque()),
+      );
     },
     child: Container(
       padding: EdgeInsets.symmetric(vertical: 19.0, horizontal: 20.0),
       decoration: BoxDecoration(
-        color: isSelected ? UtilsColors.primary : Colors.white,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16.0),
           boxShadow: [
             BoxShadow(
@@ -32,9 +41,9 @@ Widget buildAccountsRow(int index, String name, String number, String branch,
             Text(
               name,
               style: GoogleFonts.roboto(
-                fontSize: 18,
+                fontSize: SizeConfig.resizeFont(14),
                 fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : Colors.black,
+                color: Colors.black,
               ),
               softWrap: true,
               overflow: TextOverflow.visible,
@@ -42,9 +51,9 @@ Widget buildAccountsRow(int index, String name, String number, String branch,
             Text(
               number,
               style: GoogleFonts.roboto(
-                fontSize: 12,
+                fontSize: SizeConfig.resizeFont(12),
                 fontWeight: FontWeight.w400,
-                color: isSelected ? Colors.white : Colors.black,
+                color: UtilsColors.Gray2,
               ),
               softWrap: true,
               overflow: TextOverflow.visible,
@@ -52,9 +61,9 @@ Widget buildAccountsRow(int index, String name, String number, String branch,
             Text(
               branch,
               style: GoogleFonts.roboto(
-                fontSize: 12,
+                fontSize: SizeConfig.resizeFont(12),
                 fontWeight: FontWeight.w400,
-                color: isSelected ? Colors.white : Colors.black,
+                color: UtilsColors.Gray2,
               ),
               softWrap: true,
               overflow: TextOverflow.visible,
