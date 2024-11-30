@@ -1,3 +1,4 @@
+import 'package:digital_cheque_platform/screen/Deposit/deposit.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -158,11 +159,11 @@ class _ChequeDetailsState extends State<ChequeDetails> {
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
           child: ElevatedButton(
             onPressed: () {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //       builder: (BuildContext context) => Cheque()),
-              // );
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (BuildContext context) => Deposit()),
+              );
             },
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 16),
