@@ -23,12 +23,6 @@ class _AccountState extends State<Account> {
   Widget build(BuildContext context) {
     double appBarHeight = AppBar().preferredSize.height;
 
-    void selectAccount(int index) {
-      setState(() {
-        selectedAccountIndex = index;
-      });
-    }
-
     return Scaffold(
       extendBodyBehindAppBar: true,
       extendBody: true,
@@ -94,7 +88,7 @@ class _AccountState extends State<Account> {
                         "Naveed Tejani/Naushaba Rajput",
                         "PK23HABB000123455671256",
                         "Gizri Sultan Branch",
-                        selectedAccountIndex ?? 0, (index) => selectAccount(index)),
+                        ),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
                       context,
@@ -102,7 +96,7 @@ class _AccountState extends State<Account> {
                         "Ahmed Abbas/Naveed Tejani",
                         "PK23MEZN000123455671256",
                         "P.E.C.H.S. Branch",
-                        selectedAccountIndex ?? 0, (index) => selectAccount(index)),
+                        ),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
                       context,
@@ -110,7 +104,7 @@ class _AccountState extends State<Account> {
                         "Naveed Tejani",
                         "PK23MEZN000123455671256",
                         "DHA Phase V Branch",
-                        selectedAccountIndex ?? 0, (index) => selectAccount(index)),
+                        ),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
                       context,
@@ -118,7 +112,7 @@ class _AccountState extends State<Account> {
                         "Naveed Tejani",
                         "PK23MEZN000123455671256",
                         "Tipu Sultan Branch",
-                        selectedAccountIndex ?? 0, (index) => selectAccount(index)),
+                        ),
                     SizedBox(height: SizeConfig.resizeHeight(15)),
                   ],
                 ),
