@@ -65,36 +65,6 @@ class _AccountState extends State<Account> {
           ),
         ],
       ),
-      bottomNavigationBar: Container(
-        color: Colors.transparent,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
-          child: ElevatedButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (BuildContext context) => Cheque()),
-              );
-            },
-            style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              backgroundColor: UtilsColors.primary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: Text(
-              "Continue",
-              style: GoogleFonts.roboto(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: UtilsColors.SecondaryText,
-              ),
-            ),
-          ),
-        ),
-      ),
       body:GradientBackground(child:  Padding(
         padding:  EdgeInsets.only(right: 20.0, left: 20.0,top: appBarHeight * 2),
         child: Column(
@@ -119,6 +89,7 @@ class _AccountState extends State<Account> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     buildAccountsRow(
+                      context,
                         0,
                         "Naveed Tejani/Naushaba Rajput",
                         "PK23HABB000123455671256",
@@ -126,6 +97,7 @@ class _AccountState extends State<Account> {
                         selectedAccountIndex ?? 0, (index) => selectAccount(index)),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
+                      context,
                         1,
                         "Ahmed Abbas/Naveed Tejani",
                         "PK23MEZN000123455671256",
@@ -133,6 +105,7 @@ class _AccountState extends State<Account> {
                         selectedAccountIndex ?? 0, (index) => selectAccount(index)),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
+                      context,
                         2,
                         "Naveed Tejani",
                         "PK23MEZN000123455671256",
@@ -140,6 +113,7 @@ class _AccountState extends State<Account> {
                         selectedAccountIndex ?? 0, (index) => selectAccount(index)),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
+                      context,
                         3,
                         "Naveed Tejani",
                         "PK23MEZN000123455671256",
