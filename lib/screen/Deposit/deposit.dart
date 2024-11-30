@@ -156,7 +156,7 @@ class _DepositState extends State<Deposit> {
                                 style: GoogleFonts.inter(
                                   fontSize: SizeConfig.resizeFont(13),
                                   fontWeight: FontWeight.w400,
-                                  color: UtilsColors.Gray2,
+                                  color: UtilsColors.gray2,
                                 ),
                               ),
                               Text(
@@ -164,7 +164,7 @@ class _DepositState extends State<Deposit> {
                                 style: GoogleFonts.inter(
                                   fontSize: SizeConfig.resizeFont(11),
                                   fontWeight: FontWeight.w400,
-                                  color: UtilsColors.Gray2,
+                                  color: UtilsColors.gray2,
                                 ),
                               ),
                               SizedBox(
@@ -175,7 +175,7 @@ class _DepositState extends State<Deposit> {
                                     fontFamily: 'MICR',
                                     fontSize: SizeConfig.resizeFont(15),
                                     fontWeight: FontWeight.w600,
-                                    color: UtilsColors.Gray2,
+                                    color: UtilsColors.gray2,
                                   )),
                             ],
                           ),
@@ -225,7 +225,7 @@ class _DepositState extends State<Deposit> {
                                   style: GoogleFonts.roboto(
                                     fontSize: SizeConfig.resizeFont(12),
                                     fontWeight: FontWeight.w400,
-                                    color: UtilsColors.Gray2,
+                                    color: UtilsColors.gray2,
                                   ),
                                   softWrap: true,
                                   overflow: TextOverflow.visible,
@@ -235,7 +235,7 @@ class _DepositState extends State<Deposit> {
                                   style: GoogleFonts.roboto(
                                     fontSize: SizeConfig.resizeFont(12),
                                     fontWeight: FontWeight.w400,
-                                    color: UtilsColors.Gray2,
+                                    color: UtilsColors.gray2,
                                   ),
                                   softWrap: true,
                                   overflow: TextOverflow.visible,

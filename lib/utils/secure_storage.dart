@@ -16,7 +16,7 @@ class SecureStorage {
   static Future setUserId(String accessToken) async {
     try {
       await _storage.write(key: _keyUserId, value: accessToken);
-    } on PlatformException catch (e) {
+    } on PlatformException {
       await _storage.deleteAll();
     }
   }

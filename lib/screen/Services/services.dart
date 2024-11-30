@@ -1,4 +1,3 @@
-import 'package:digital_cheque_platform/screen/Accounts/account.dart';
 import 'package:digital_cheque_platform/utils/helper.dart';
 import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';

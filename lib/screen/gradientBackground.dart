@@ -38,23 +38,7 @@ class GradientBackground extends StatelessWidget {
             ),
           ),
         ),
-        child,
-        // if (false)
-        if (false)
-          Opacity(
-            opacity: 0.3, // Adjust opacity as needed
-            child: Container(
-              color: Colors.black, // Black with opacity
-              width: double.infinity,
-              height: double.infinity,
-              child: Center(
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                ),
-              ),
-            ),
-
-          ),
+        child,         
       ],
     );
   }

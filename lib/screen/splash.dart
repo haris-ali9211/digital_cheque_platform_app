@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 import 'package:digital_cheque_platform/screen/gradientBackground.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

@@ -53,7 +53,7 @@ Widget buildAccountsRow(
               style: GoogleFonts.roboto(
                 fontSize: SizeConfig.resizeFont(12),
                 fontWeight: FontWeight.w400,
-                color: UtilsColors.Gray2,
+                color: UtilsColors.gray2,
               ),
               softWrap: true,
               overflow: TextOverflow.visible,
@@ -63,7 +63,7 @@ Widget buildAccountsRow(
               style: GoogleFonts.roboto(
                 fontSize: SizeConfig.resizeFont(12),
                 fontWeight: FontWeight.w400,
-                color: UtilsColors.Gray2,
+                color: UtilsColors.gray2,
               ),
               softWrap: true,
               overflow: TextOverflow.visible,

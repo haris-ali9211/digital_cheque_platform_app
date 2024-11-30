@@ -115,7 +115,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                                 textStyle: GoogleFonts.inter(
                                   fontSize: SizeConfig.resizeFont(13),
                                   fontWeight: FontWeight.w400,
-                                  color: UtilsColors.Gray,
+                                  color: UtilsColors.gray,
                                 ),
                               ),
                             ),
