@@ -11,18 +11,18 @@ Widget buildServices(BuildContext context, String title, String description, Str
     // width: double.infinity,
     height: SizeConfig.resizeWidth(25),
     decoration: BoxDecoration(
-      // color: Colors.white,
+      color: Colors.white,
       // border: Border.all(
       //   color: Colors.grey.withOpacity(0.2),
       // ),
       borderRadius: BorderRadius.circular(16.0),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.1), // Shadow color
-          offset: Offset(0, 10),
-          blurRadius: 20.0,
-        ),
-      ],
+      // boxShadow: [
+      //   BoxShadow(
+      //     color: Colors.black.withOpacity(0.1), // Shadow color
+      //     offset: Offset(0, 10),
+      //     blurRadius: 20.0,
+      //   ),
+      // ],
     ),
     // padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
     child: ElevatedButton(
@@ -35,7 +35,7 @@ Widget buildServices(BuildContext context, String title, String description, Str
       style: ElevatedButton.styleFrom(
         padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
         backgroundColor: Colors.white,
-        elevation: 0, // No shadow effect from the ElevatedButton
+        elevation: 5, // No shadow effect from the ElevatedButton
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
           side: BorderSide(
@@ -43,6 +43,7 @@ Widget buildServices(BuildContext context, String title, String description, Str
             width: 1.0,
           ),
         ),
+        shadowColor: Colors.black.withOpacity(0.5),
       ),
       child: Row(
         children: [
