@@ -75,15 +75,20 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                             Container(
-                               padding: EdgeInsets.all(10.0),
-                               decoration: BoxDecoration(
-                                 shape: BoxShape.circle,
-                                 color: UtilsColors.lightGray
-                               ),
-                               child: Icon(
-                                 Icons.close,
-                                 size: SizeConfig.resizeHeight(4),
+                             GestureDetector(
+                               onTap: () {
+                                 Navigator.pop(context);
+                               },
+                               child: Container(
+                                 padding: EdgeInsets.all(10.0),
+                                 decoration: BoxDecoration(
+                                   shape: BoxShape.circle,
+                                   color: UtilsColors.lightGray
+                                 ),
+                                 child: Icon(
+                                   Icons.close,
+                                   size: SizeConfig.resizeHeight(4),
+                                 ),
                                ),
                              )
                             ],
