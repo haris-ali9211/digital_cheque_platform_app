@@ -2,7 +2,9 @@ import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
+import '../../utils/helper.dart';
 import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
 import '../gradientBackground.dart';
@@ -39,15 +41,107 @@ class _ChequeDetailsState extends State<ChequeDetails> {
 
     String currencyTextInputFormatter(String input) {
       final NumberFormat formatter = NumberFormat("#,##0", "en_US");
-
       String numericString = input.replaceAll(RegExp(r'[^0-9]'), '');
 
       if (numericString.isEmpty) {
         return '';
       }
-
-      // Format the numeric string
       return formatter.format(int.tryParse(numericString) ?? 0);
+    }
+
+    void showDatePicker() {
+      showDialog(
+        context: context,
+        builder: (context) {
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.0),
+            child: Stack(
+              children: [
+                Positioned(
+                  bottom: SizeConfig.resizeHeight(4),
+                  left: 0,
+                  right: 0,
+                  child: Material(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(32.0),
+                    ),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: SizeConfig.resizeHeight(3),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                             Container(
+                               padding: EdgeInsets.all(10.0),
+                               decoration: BoxDecoration(
+                                 shape: BoxShape.circle,
+                                 color: UtilsColors.lightGray
+                               ),
+                               child: Icon(
+                                 Icons.close,
+                                 size: SizeConfig.resizeHeight(4),
+                               ),
+                             )
+                            ],
+                          ),
+                          SizedBox(
+                            height: SizeConfig.resizeHeight(3),
+                          ),
+                          SfDateRangePicker(
+                            view: DateRangePickerView.month,
+                            enablePastDates: true,
+                            showActionButtons: false,
+                            showNavigationArrow: true,
+                            enableMultiView: false,
+                            allowViewNavigation: false,
+                            selectionShape: DateRangePickerSelectionShape.circle,
+                            selectionColor: UtilsColors.primary,
+                            backgroundColor: Colors.white,
+                            todayHighlightColor: UtilsColors.primary,
+                            monthViewSettings: DateRangePickerMonthViewSettings(
+                              firstDayOfWeek: 7,
+                              viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                                backgroundColor: Colors.white,
+                                textStyle: GoogleFonts.inter(
+                                  fontSize: SizeConfig.resizeFont(13),
+                                  fontWeight: FontWeight.w400,
+                                  color: UtilsColors.Gray,
+                                ),
+                              ),
+                            ),
+                            initialDisplayDate: DateTime.now(),
+                            monthCellStyle: DateRangePickerMonthCellStyle(
+                              textStyle: GoogleFonts.inter(
+                                fontSize: SizeConfig.resizeFont(13),
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            headerStyle: DateRangePickerHeaderStyle(
+                              backgroundColor: Colors.white,
+                              textStyle: GoogleFonts.inter(
+                                fontSize: SizeConfig.resizeFont(15),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            selectionMode: DateRangePickerSelectionMode.single,
+                            onSelectionChanged: (DateRangePickerSelectionChangedArgs args) {
+                              print(args.value); // Debugging
+                            },
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
     }
 
     return Scaffold(
@@ -157,15 +251,13 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                           child: Text(
                             "PKR",
                             style: GoogleFonts.roboto(
-                              fontSize: SizeConfig.resizeFont(18),
+                              fontSize: SizeConfig.resizeFont(17),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
                         isDense: false, // Reduces the vertical height slightly
                       ),
-
-                      // Text style for user input
                       style: TextStyle(
                         color: Colors.black,
                         fontSize: _textController.text.isEmpty ? SizeConfig.resizeFont(12) : SizeConfig.resizeFont(25),
@@ -188,72 +280,8 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                       ),
                     ),
                     GestureDetector(
-                      onTap: (){
-                        showDialog(
-                          context: context,
-                          builder: (ctxt) => AlertDialog(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12.0), // Rounded corners
-                            ),
-                            title: Text(
-                              "Text Dialog",
-                              style: TextStyle(
-                                fontSize: 18.0,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
-                              ),
-                            ),
-                            content: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  "This is a custom dialog with additional content.",
-                                  style: TextStyle(
-                                    fontSize: 14.0,
-                                    color: Colors.black54,
-                                  ),
-                                ),
-                                SizedBox(height: 10),
-                                Image.asset(
-                                  'assets/icons/calendar.png', // Use any image from assets
-                                  width: 50,
-                                  height: 50,
-                                ),
-                              ],
-                            ),
-                            actions: <Widget>[
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.of(ctxt).pop(); // Dismiss the dialog
-                                },
-                                child: Text(
-                                  "Cancel",
-                                  style: TextStyle(
-                                    color: Colors.red, // Button color
-                                  ),
-                                ),
-                              ),
-                              ElevatedButton(
-                                onPressed: () {
-                                  Navigator.of(ctxt).pop(); // Dismiss the dialog
-                                },
-                                child: Text(
-                                  "Confirm",
-                                  style: TextStyle(
-                                    color: Colors.white, // Button text color
-                                  ),
-                                ),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.green, // Button background color
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.0),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-
+                      onTap: () {
+                        showDatePicker();
                       },
                       child: Container(
                         width: double.infinity,
@@ -267,8 +295,11 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                           ),
                         ),
                         child: Padding(
-                          padding:  EdgeInsets.symmetric(vertical: SizeConfig.resizeHeight(1), horizontal: SizeConfig.resizeWidth(1)),
-                          child:Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: SizeConfig.resizeHeight(1),
+                            horizontal: SizeConfig.resizeWidth(1),
+                          ),
+                          child: Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -281,14 +312,16 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                                     color: Colors.black,
                                   ),
                                 ),
-                               Image.asset(
-                                 'assets/icons/calendar.png',
-                                 width: SizeConfig.resizeWidth(6),
-                                 height: SizeConfig.resizeHeight(6),)
+                                Image.asset(
+                                  'assets/icons/calendar.png',
+                                  width: SizeConfig.resizeWidth(6),
+                                  height: SizeConfig.resizeHeight(6),
+                                )
                               ],
                             ),
-                          ),)
+                          ),
                         ),
+                      ),
                     )
                   ],
                 ),
@@ -298,22 +331,13 @@ class _ChequeDetailsState extends State<ChequeDetails> {
           ],
         ),
       )),
-      appBar: AppBar(
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        backgroundColor: Colors.transparent,
-        // AppBar transparent
-        leading: InkWell(
-          onTap: () {
-            Navigator.of(context).pop();
-          },
-          child: Icon(
-            Icons.chevron_left,
-            color: Colors.black,
-            size: 35,
-          ),
-        ),
-        actions: [
+      appBar: Helper.buildAppBar(
+        context,
+        null,
+        () {
+          Navigator.of(context).pop();
+        },
+        [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Container(
