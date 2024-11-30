@@ -3,6 +3,7 @@ import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../utils/helper.dart';
 import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
 import '../gradientBackground.dart';
@@ -31,22 +32,13 @@ class _AccountState extends State<Account> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       extendBody: true,
-      appBar: AppBar(
-        excludeHeaderSemantics: false,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        backgroundColor: Colors.transparent,
-        leading: InkWell(
-          onTap: () {
-            Navigator.of(context).pop();
-          },
-          child: Icon(
-            Icons.chevron_left,
-            color: Colors.black,
-            size: 35,
-          ),
-        ),
-        actions: [
+      appBar: Helper.buildAppBar(
+        context,
+        null,
+        () {
+          Navigator.of(context).pop();
+        },
+        [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Container(
@@ -164,3 +156,5 @@ class _AccountState extends State<Account> {
     );
   }
 }
+
+
