@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Alias the imports to avoid conflict
-import 'package:digital_cheque_platform/screen/services/services.dart' ;
+import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../utils/size_config.dart';
 
@@ -16,6 +17,15 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   late bool _visible;
+
+  PackageInfo _packageInfo = PackageInfo(
+    appName: 'Unknown',
+    packageName: 'Unknown',
+    version: 'Unknown',
+    buildNumber: 'Unknown',
+    buildSignature: 'Unknown',
+    installerStore: 'Unknown',
+  );
 
   @override
   void initState() {
@@ -31,6 +41,15 @@ class _SplashScreenState extends State<SplashScreen> {
     // Navigate to the home screen after 5 seconds
     Timer(const Duration(seconds: 5), () {
       goToHomeScreen();
+    });
+
+    _initPackageInfo();
+  }
+
+  Future<void> _initPackageInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    setState(() {
+      _packageInfo = info;
     });
   }
 
@@ -50,17 +69,33 @@ class _SplashScreenState extends State<SplashScreen> {
 
     return Scaffold(
       body: GradientBackground(
-        child: Center(
-          child: AnimatedOpacity(
-            opacity: _visible ? 1.0 : 0.0,
-            duration: Duration(seconds: 1),
-            child: Text(
-              "Digital Cheque",
-              style:
-              GoogleFonts.roboto(
-                fontSize: SizeConfig.resizeFont(30),
-                fontWeight: FontWeight.bold,
-              ),
+        child: AnimatedOpacity(
+          opacity: _visible ? 1.0 : 0.0,
+          duration: Duration(seconds: 1),
+          child: Container(
+            width: double.infinity,
+
+            child: Column( // Column directly inside AnimatedOpacity
+              mainAxisAlignment: MainAxisAlignment.center, // Center items
+              children: [
+                Image.asset(
+                  'assets/icons/meezanBank.png',
+                  width: SizeConfig.resizeWidth(45),
+                  // height: SizeConfig.resizeHeight(50),
+                  fit: BoxFit.contain,
+                ),
+                SizedBox(
+                  height: SizeConfig.resizeHeight(5),
+                ),
+                Text(
+                  "Digital Cheque Platform",
+                  style: GoogleFonts.poppins(fontSize: SizeConfig.resizeFont(15)),
+                ),
+                Text(
+                  "Version ${_packageInfo.version}",
+                  style: GoogleFonts.poppins(fontSize: SizeConfig.resizeFont(10)),
+                ),
+              ],
             ),
           ),
         ),
