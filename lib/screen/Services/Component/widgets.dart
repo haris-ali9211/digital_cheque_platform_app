@@ -6,7 +6,7 @@ import '../../Accounts/account.dart';
 
 
 Widget buildServices(BuildContext context, String title, String description, String image,
-    double imageHeight, double imageWidth) {
+    double imageHeight, double imageWidth, Function onTab) {
   return Container(
     // width: double.infinity,
     height: SizeConfig.resizeWidth(25),
@@ -27,10 +27,7 @@ Widget buildServices(BuildContext context, String title, String description, Str
     // padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
     child: ElevatedButton(
       onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (BuildContext context) => Account()),
-        );
+       onTab();
       },
       style: ElevatedButton.styleFrom(
         padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
