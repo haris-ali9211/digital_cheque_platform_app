@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class Helper {
 
-  static buildAppBar(BuildContext context, String? title,
+  static buildAppBar(BuildContext context, Widget? title,
       Widget? leadingWidget, List<Widget>? actions) {
     return AppBar(
       centerTitle: true,
@@ -11,14 +11,7 @@ class Helper {
       backgroundColor: Colors.transparent,
       leading: leadingWidget ?? Container(),
       title: title != null
-          ? Text(
-              title,
-              style: TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600,
-                  fontStyle: FontStyle.normal,
-                  fontSize: 19.0),
-            )
+          ? title
           : null,
       actions: actions ?? [],
     );
