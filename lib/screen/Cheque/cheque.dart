@@ -1,11 +1,12 @@
-import 'package:digital_cheque_platform/screen/ChequeDetails/ChequeDetails.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
 
 import '../../utils/helper.dart';
 import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
+import '../ChequeDetails/ChequeDetails.dart';
 import '../gradientBackground.dart';
 
 class Cheque extends StatefulWidget {
@@ -19,6 +20,13 @@ class _ChequeState extends State<Cheque> {
   @override
   Widget build(BuildContext context) {
     double appBarHeight = AppBar().preferredSize.height;
+
+    DocumentScannerOptions documentOptions = DocumentScannerOptions(
+      documentFormat: DocumentFormat.jpeg, // set output document format
+      mode: ScannerMode.base, // to control what features are enabled
+      pageLimit: 1, // setting a limit to the number of pages scanned
+      isGalleryImport: false, // importing from the photo gallery
+    );
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -158,7 +166,21 @@ class _ChequeState extends State<Cheque> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
           child: ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
+              // final scanner = DocumentScanner(
+              //   options: documentOptions,
+              // );
+              //
+              // final result = await scanner.scanDocument();
+              //
+              // if (result != null) {
+              //   print("Result: ${result.images}");
+              // }else{
+              //   print("Result: null");
+              // }
+              // scanner.close();
+
+
               Navigator.push(
                 context,
                 MaterialPageRoute(
