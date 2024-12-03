@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/styles.dart';
+import '../Accounts/account.dart';
 import '../gradientBackground.dart';
 import 'Component/widgets.dart';
 
@@ -33,11 +34,11 @@ class _ServicesState extends State<Service> {
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width / 1.3,
                   child: Text(
-                    "Digital Cheque Services",
+                    "Mobile Cheque Deposit",
                     style: GoogleFonts.roboto(
                       fontSize: 30,
                       fontWeight: FontWeight.w700,
-                      height: 30 / 30,
+                      height: 35 / 30,
                     ),
                   ),
                 ),
@@ -52,15 +53,22 @@ class _ServicesState extends State<Service> {
                         "Digitize and Deposit paper cheque as beneficiary",
                         "assets/icons/deposit.png",
                         60,
-                        60),
+                        60, () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (BuildContext context) => Account()),
+                      );
+                    }),
                     SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
                         context,
-                        "Withdraw",
+                        "Issuance",
                         "Digitize and Issue paper cheque as issuer",
                         "assets/icons/issuance.png",
                         55,
-                        55),
+                        55,
+                        () {}),
                     SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
                         context,
@@ -68,7 +76,8 @@ class _ServicesState extends State<Service> {
                         "Accept and Deposit digital cheque as beneficiary",
                         "assets/icons/accept.png",
                         40,
-                        40),
+                        40,
+                        () {}),
                     SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
                         context,
@@ -76,7 +85,8 @@ class _ServicesState extends State<Service> {
                         "Review/Validate digitally deposit cheque as issuer",
                         "assets/icons/review.png",
                         50,
-                        50),
+                        50,
+                        () {}),
                     SizedBox(height: SizeConfig.resizeHeight(5)),
                     buildServices(
                         context,
@@ -84,7 +94,8 @@ class _ServicesState extends State<Service> {
                         "View Mobile Cheque Transaction History",
                         "assets/icons/history.png",
                         50,
-                        50),
+                        50,
+                        () {}),
                     SizedBox(
                       height: SizeConfig.resizeHeight(10),
                     ),
