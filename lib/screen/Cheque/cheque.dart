@@ -132,35 +132,49 @@ class _ChequeState extends State<Cheque> {
       appBar: Helper.buildAppBar(
         context,
         null,
-        () {
-          Navigator.of(context).pop();
-        },
-        [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: UtilsColors.white,
+        null,
+          [
+            IconButton(
+              icon: Icon(
+                Icons.chevron_left,
+                color: Colors.black,
+                size: 35,
               ),
-              child: IconButton(
-                icon: Image.asset(
-                  'assets/icons/home.png',
-                  width: SizeConfig.resizeWidth(5),
-                  height: SizeConfig.resizeHeight(5),
-                  fit: BoxFit.contain,
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            Image.asset(
+              'assets/icons/meezanBank.png',
+              width: SizeConfig.resizeWidth(40),
+              height: SizeConfig.resizeHeight(40),
+              fit: BoxFit.contain,
+            ),Spacer(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: UtilsColors.white,
                 ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (BuildContext context) => Service()),
-                  );
-                },
+                child: IconButton(
+                  icon: Image.asset(
+                    'assets/icons/home.png',
+                    width: SizeConfig.resizeWidth(5),
+                    height: SizeConfig.resizeHeight(5),
+                    fit: BoxFit.contain,
+                  ),
+                  onPressed: () {
+                    // Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //       builder: (BuildContext context) => Service()),
+                    // );
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ]
       ),
       bottomNavigationBar: Container(
         child: Padding(

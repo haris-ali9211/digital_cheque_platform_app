@@ -1,4 +1,3 @@
-import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -27,37 +26,49 @@ class _DepositState extends State<Deposit> {
           extendBody: true,
           appBar: Helper.buildAppBar(
             context,
-            null,
-            () {
-              Navigator.of(context).pop();
-            },
-            [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: UtilsColors.white,
+            null, null, [
+            IconButton(
+              icon: Icon(
+                Icons.chevron_left,
+                color: Colors.black,
+                size: 35,
+              ),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            Image.asset(
+              'assets/icons/meezanBank.png',
+              width: SizeConfig.resizeWidth(40),
+              height: SizeConfig.resizeHeight(40),
+              fit: BoxFit.contain,
+            ),
+            Spacer(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: UtilsColors.white,
+                ),
+                child: IconButton(
+                  icon: Image.asset(
+                    'assets/icons/home.png',
+                    width: SizeConfig.resizeWidth(5),
+                    height: SizeConfig.resizeHeight(5),
+                    fit: BoxFit.contain,
                   ),
-                  child: IconButton(
-                    icon: Image.asset(
-                      'assets/icons/home.png',
-                      width: SizeConfig.resizeWidth(5),
-                      height: SizeConfig.resizeHeight(5),
-                      fit: BoxFit.contain,
-                    ),
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (BuildContext context) => Service()),
-                      );
-                    },
-                  ),
+                  onPressed: () {
+                    // Navigator.push(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //       builder: (BuildContext context) => Service()),
+                    // );
+                  },
                 ),
               ),
-            ],
-          ),
+            ),
+          ]),
           body: GradientBackground(
             child: Padding(
               padding: EdgeInsets.only(right: 20.0, left: 20.0, top: appBarHeight * 2),

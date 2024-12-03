@@ -1,24 +1,17 @@
+import 'package:digital_cheque_platform/utils/size_config.dart';
+import 'package:digital_cheque_platform/utils/styles.dart';
 import 'package:flutter/material.dart';
 
 class Helper {
 
   static buildAppBar(BuildContext context, String? title,
-      Function()? onBack, List<Widget>? actions) {
+      Widget? leadingWidget, List<Widget>? actions) {
     return AppBar(
       centerTitle: true,
       automaticallyImplyLeading: false,
       surfaceTintColor: Colors.transparent,
       backgroundColor: Colors.transparent,
-      leading: IconButton(
-        icon: Icon(
-          Icons.chevron_left,
-          color: Colors.black,
-          size: 35,
-        ),
-        onPressed: () {
-          onBack!();
-        },
-      ),
+      leading: leadingWidget ?? Container(),
       title: title != null
           ? Text(
               title,

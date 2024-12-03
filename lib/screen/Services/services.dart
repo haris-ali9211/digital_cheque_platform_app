@@ -133,10 +133,24 @@ class _ServicesState extends State<Service> {
       appBar: Helper.buildAppBar(
         context,
         null,
-        () {
-          // Navigator.of(context).pop();
-        },
+        null,
         [
+          IconButton(
+            icon: Icon(
+              Icons.chevron_left,
+              color: Colors.black,
+              size: 35,
+            ),
+            onPressed: () {
+              // Navigator.of(context).pop();
+            },
+          ),
+          Image.asset(
+            'assets/icons/meezanBank.png',
+            width: SizeConfig.resizeWidth(40),
+            height: SizeConfig.resizeHeight(40),
+            fit: BoxFit.contain,
+          ),Spacer(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Container(
@@ -152,11 +166,11 @@ class _ServicesState extends State<Service> {
                   fit: BoxFit.contain,
                 ),
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (BuildContext context) => Service()),
-                  );
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //       builder: (BuildContext context) => Service()),
+                  // );
                 },
               ),
             ),
