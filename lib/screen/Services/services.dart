@@ -2,10 +2,9 @@ import 'package:digital_cheque_platform/utils/helper.dart';
 import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import '../../utils/styles.dart';
-import '../Accounts/account.dart';
-import '../gradientBackground.dart';
+import 'package:digital_cheque_platform/utils/styles.dart';
+import 'package:digital_cheque_platform/screen/Accounts/account.dart';
+import 'package:digital_cheque_platform/screen/gradientBackground.dart';
 import 'Component/widgets.dart';
 
 class Service extends StatefulWidget {
@@ -56,8 +55,7 @@ class _ServicesState extends State<Service> {
                         60, () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                            builder: (BuildContext context) => Account()),
+                        Helper.createRoute(const Account()),
                       );
                     }),
                     SizedBox(height: SizeConfig.resizeHeight(5)),
@@ -166,6 +164,10 @@ class _ServicesState extends State<Service> {
                   fit: BoxFit.contain,
                 ),
                 onPressed: () {
+                  // Navigator.push(
+                  //   context,
+                  //   Helper.createRoute(const Service()),
+                  // );
                   // Navigator.push(
                   //   context,
                   //   MaterialPageRoute(

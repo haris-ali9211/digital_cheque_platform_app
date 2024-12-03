@@ -1,13 +1,14 @@
 import 'dart:async';
-import 'package:digital_cheque_platform/screen/gradientBackground.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
+import 'package:digital_cheque_platform/screen/gradientBackground.dart';
 // Alias the imports to avoid conflict
 import 'package:digital_cheque_platform/screen/services/services.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../utils/helper.dart';
 import '../utils/size_config.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -57,8 +58,12 @@ class _SplashScreenState extends State<SplashScreen> {
     if (mounted) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (BuildContext context) => Service()), // Use 'services' alias
+        Helper.createRoute(const Service()),
       );
+      // Navigator.pushReplacement(
+      //   context,
+      //   MaterialPageRoute(builder: (BuildContext context) => Service()), // Use 'services' alias
+      // );
     }
   }
 
