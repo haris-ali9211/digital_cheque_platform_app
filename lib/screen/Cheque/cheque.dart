@@ -8,6 +8,7 @@ import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
 import '../ChequeDetails/ChequeDetails.dart';
 import '../gradientBackground.dart';
+import 'SubScreen/reviewCheque.dart';
 
 class Cheque extends StatefulWidget {
   const Cheque({super.key});
@@ -165,12 +166,12 @@ class _ChequeState extends State<Cheque> {
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //       builder: (BuildContext context) => Service()),
-                    // );
-                  },
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  Helper.createRoute(const Service()),
+                  (route) => false,
+                );
+              },
                 ),
               ),
             ),
@@ -197,8 +198,7 @@ class _ChequeState extends State<Cheque> {
 
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                    builder: (BuildContext context) => ChequeDetails()),
+                Helper.createRoute(const ReviewCheque()),
               );
             },
             style: ElevatedButton.styleFrom(
