@@ -1,4 +1,5 @@
 import 'package:digital_cheque_platform/utils/size_config.dart';
+import 'package:digital_cheque_platform/utils/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -33,6 +34,7 @@ Widget buildServices(BuildContext context, String title, String description, Str
         padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
         backgroundColor: Colors.white,
         elevation: 5, // No shadow effect from the ElevatedButton
+        overlayColor:Color.fromRGBO(255, 214, 164, 0.70).withOpacity(0.4),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
           side: BorderSide(
