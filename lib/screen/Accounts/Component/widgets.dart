@@ -11,14 +11,12 @@ Widget buildAccountsRow(
   String name,
   String number,
   String branch,
+    Function onTab
   ) {
 
   return GestureDetector(
     onTap: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (BuildContext context) => Cheque()),
-      );
+     onTab();
     },
     child: Container(
       padding: EdgeInsets.symmetric(vertical: 19.0, horizontal: 20.0),

@@ -1,10 +1,11 @@
-import 'package:digital_cheque_platform/screen/services/services.dart';
+import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/helper.dart';
 import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
+import '../Cheque/cheque.dart';
 import '../gradientBackground.dart';
 import 'Component/widgets.dart';
 
@@ -61,32 +62,33 @@ class _AccountState extends State<Account> {
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //       builder: (BuildContext context) => Service()),
-                    // );
-                  },
-                ),
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  Helper.createRoute(const Service()),
+                  (route) => false,
+                );
+              },
+            ),
               ),
             ),
           ]
       ),
       body:GradientBackground(child:  Padding(
-        padding:  EdgeInsets.only(right: 20.0, left: 20.0,top: appBarHeight * 2),
+        padding:
+            EdgeInsets.only(right: 20.0, left: 20.0, top: appBarHeight * 1.8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
                 padding: const EdgeInsets.only(bottom: 20.0, top: 10.0),
                 child: SizedBox(
-                  width: MediaQuery.of(context).size.width / 1.3,
+                  width: MediaQuery.of(context).size.width / 1.4,
                   child: Text(
                     "Select your Account to Deposit",
                     style: GoogleFonts.roboto(
                       fontSize: 30,
                       fontWeight: FontWeight.w700,
-                      height: 30 / 30,
+                      height: 35 / 30,
                     ),
                   ),
                 )),
@@ -100,32 +102,45 @@ class _AccountState extends State<Account> {
                         0,
                         "Naveed Tejani/Naushaba Rajput",
                         "PK23HABB000123455671256",
-                        "Gizri Sultan Branch",
-                        ),
+                        "Gizri Sultan Branch", () {
+                      Navigator.push(
+                        context,
+                        Helper.createRoute(const Cheque()),
+                      );
+                    }),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
                       context,
                         1,
                         "Ahmed Abbas/Naveed Tejani",
-                        "PK23MEZN000123455671256",
-                        "P.E.C.H.S. Branch",
-                        ),
+                        "PK23MEZN000123455671256", "P.E.C.H.S. Branch", () {
+                      Navigator.push(
+                        context,
+                        Helper.createRoute(const Cheque()),
+                      );
+                    }),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
                       context,
                         2,
                         "Naveed Tejani",
-                        "PK23MEZN000123455671256",
-                        "DHA Phase V Branch",
-                        ),
+                        "PK23MEZN000123455671256", "DHA Phase V Branch", () {
+                      Navigator.push(
+                        context,
+                        Helper.createRoute(const Cheque()),
+                      );
+                    }),
                     SizedBox(height: SizeConfig.resizeHeight(4)),
                     buildAccountsRow(
                       context,
                         3,
                         "Naveed Tejani",
-                        "PK23MEZN000123455671256",
-                        "Tipu Sultan Branch",
-                        ),
+                        "PK23MEZN000123455671256", "Tipu Sultan Branch", () {
+                      Navigator.push(
+                        context,
+                        Helper.createRoute(const Cheque()),
+                      );
+                    }),
                     SizedBox(height: SizeConfig.resizeHeight(15)),
                   ],
                 ),
