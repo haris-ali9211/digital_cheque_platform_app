@@ -31,7 +31,7 @@ Widget buildServices(BuildContext context, String title, String description, Str
        onTab();
       },
       style: ElevatedButton.styleFrom(
-        padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 10.0),
+        padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 10.0),
         backgroundColor: Colors.white,
         elevation: 5, // No shadow effect from the ElevatedButton
         overlayColor:Color.fromRGBO(255, 214, 164, 0.70).withOpacity(0.4),
@@ -71,6 +71,9 @@ Widget buildServices(BuildContext context, String title, String description, Str
                     fontWeight: FontWeight.w600,
                     color: Colors.black,
                   ),
+                ),
+                SizedBox(
+                  height: SizeConfig.resizeHeight(1.22),
                 ),
                 Text(
                   description,
