@@ -277,7 +277,10 @@ class _DepositState extends State<Deposit> {
                                   width: SizeConfig.resizeWidth(5.5),
                                 ),
                               ),
-                            ])
+                            ]),
+                        SizedBox(
+                          height: SizeConfig.resizeHeight(30),
+                        ),
                       ],
                     ),
                   ))
