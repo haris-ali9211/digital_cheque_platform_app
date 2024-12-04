@@ -161,8 +161,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                    builder: (BuildContext context) => Deposit()),
+                Helper.createRoute(const Deposit())
               );
             },
             style: ElevatedButton.styleFrom(
@@ -373,11 +372,11 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //       builder: (BuildContext context) => Service()),
-                    // );
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      Helper.createRoute(const Service()),
+                          (route) => false,
+                    );
                   },
                 ),
               ),
