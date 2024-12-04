@@ -400,6 +400,30 @@ class _TransactionState extends State<Transaction> {
                               ),
                             ]),
                         SizedBox(
+                          height: SizeConfig.resizeHeight(2),
+                        ),
+                        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Text(
+                            "Powered by",
+                            style: GoogleFonts.inter(
+                              fontSize: SizeConfig.resizeFont(7),
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10.0),
+                            child: Image.asset(
+                              'assets/icons/nift.png',
+                              width: SizeConfig.resizeWidth(10),
+                              height: SizeConfig.resizeHeight(10),
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ]),
+                        SizedBox(
                           height: SizeConfig.resizeHeight(30),
                         ),
                       ],
