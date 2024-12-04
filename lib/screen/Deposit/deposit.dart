@@ -1,9 +1,11 @@
+import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/helper.dart';
 import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
+import '../Transactions/transaction.dart';
 import '../gradientBackground.dart';
 
 class Deposit extends StatefulWidget {
@@ -59,11 +61,11 @@ class _DepositState extends State<Deposit> {
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //       builder: (BuildContext context) => Service()),
-                    // );
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      Helper.createRoute(const Service()),
+                      (route) => false,
+                    );
                   },
                 ),
               ),
@@ -258,37 +260,6 @@ class _DepositState extends State<Deposit> {
                         SizedBox(
                           height: SizeConfig.resizeHeight(8),
                         ),
-                        Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                padding:
-                                    EdgeInsets.all(SizeConfig.resizeWidth(3)),
-                                decoration: BoxDecoration(
-                                  color: UtilsColors.white,
-                                  borderRadius: BorderRadius.circular(80.0),
-                                ),
-                                child: Image.asset(
-                                  "assets/icons/share.png",
-                                  width: SizeConfig.resizeWidth(5.5),
-                                ),
-                              ),
-                              SizedBox(
-                                width: SizeConfig.resizeWidth(3),
-                              ),
-                              Container(
-                                padding:
-                                    EdgeInsets.all(SizeConfig.resizeWidth(3)),
-                                decoration: BoxDecoration(
-                                  color: UtilsColors.white,
-                                  borderRadius: BorderRadius.circular(80.0),
-                                ),
-                                child: Image.asset(
-                                  "assets/icons/download.png",
-                                  width: SizeConfig.resizeWidth(5.5),
-                                ),
-                              ),
-                            ]),
                         SizedBox(
                           height: SizeConfig.resizeHeight(30),
                         ),
@@ -312,6 +283,12 @@ class _DepositState extends State<Deposit> {
                   Future.delayed(const Duration(seconds: 3), () {
                     setState(() {
                       isLoading = false;
+                    });
+                    Future.delayed(const Duration(milliseconds: 500), () {
+                      Navigator.push(
+                        context,
+                        Helper.createRoute(const Transaction()),
+                      );
                     });
                   });
                 },
