@@ -1,10 +1,11 @@
+import 'package:digital_cheque_platform/screen/Accounts/account.dart';
+import 'package:digital_cheque_platform/screen/gradientBackground.dart';
 import 'package:digital_cheque_platform/utils/helper.dart';
 import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:digital_cheque_platform/utils/styles.dart';
-import 'package:digital_cheque_platform/screen/Accounts/account.dart';
-import 'package:digital_cheque_platform/screen/gradientBackground.dart';
+
+import '../../utils/styles.dart';
 import 'Component/widgets.dart';
 
 class Service extends StatefulWidget {
@@ -21,15 +22,63 @@ class _ServicesState extends State<Service> {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
+      appBar: Helper.buildAppBar(
+        context,
+        null,
+        null,
+        [
+          IconButton(
+            icon: Icon(
+              Icons.chevron_left,
+              color: Colors.black,
+              size: 30,
+            ),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+          Image.asset(
+            'assets/icons/meezanBank.png',
+            width: 136, //SizeConfig.resizeWidth(40),
+            height: 40.8, //SizeConfig.resizeHeight(40),
+            fit: BoxFit.contain,
+          ),
+          Spacer(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12.0),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: UtilsColors.white,
+              ),
+              child: IconButton(
+                icon: Image.asset(
+                  'assets/icons/home.png',
+                  width: 24, //SizeConfig.resizeWidth(5),
+                  height: 24, //SizeConfig.resizeHeight(5),
+                  fit: BoxFit.contain,
+                ),
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    Helper.createRoute(const Service()),
+                    (route) => false,
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
       body: GradientBackground(
         child: Padding(
           padding:
-              EdgeInsets.only(right: 20.0, left: 20.0, top: appBarHeight * 1.8),
+              EdgeInsets.only(right: 20.0, left: 20.0, top: appBarHeight * 1.9),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(bottom: 20.0),
+                padding: const EdgeInsets.only(bottom: 16.0),
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width / 1.3,
                   child: Text(
@@ -37,7 +86,7 @@ class _ServicesState extends State<Service> {
                     style: GoogleFonts.roboto(
                       fontSize: 30,
                       fontWeight: FontWeight.w700,
-                      height: 35 / 30,
+                      // height: 35 / 30,
                     ),
                   ),
                 ),
@@ -51,32 +100,32 @@ class _ServicesState extends State<Service> {
                         "Deposit",
                         "Digitize and Deposit paper cheque as beneficiary",
                         "assets/icons/deposit.png",
-                        60,
-                        60, () {
+                        52,
+                        56, () {
                       Navigator.push(
                         context,
                         Helper.createRoute(const Account()),
                       );
                     }),
-                    SizedBox(height: SizeConfig.resizeHeight(5)),
+                    SizedBox(height: 16),
                     buildServices(
                         context,
                         "Issuance",
                         "Digitize and Issue paper cheque as issuer",
                         "assets/icons/issuance.png",
-                        55,
-                        55,
+                        57,
+                        57,
                         () {}),
-                    SizedBox(height: SizeConfig.resizeHeight(5)),
+                    SizedBox(height: 16),
                     buildServices(
                         context,
                         "Accept",
                         "Accept and Deposit digital cheque as beneficiary",
                         "assets/icons/accept.png",
-                        40,
-                        40,
+                        43,
+                        43,
                         () {}),
-                    SizedBox(height: SizeConfig.resizeHeight(5)),
+                    SizedBox(height: 16),
                     buildServices(
                         context,
                         "Authenticate",
@@ -85,7 +134,7 @@ class _ServicesState extends State<Service> {
                         50,
                         50,
                         () {}),
-                    SizedBox(height: SizeConfig.resizeHeight(5)),
+                    SizedBox(height: 16),
                     buildServices(
                         context,
                         "History",
@@ -95,29 +144,61 @@ class _ServicesState extends State<Service> {
                         50,
                         () {}),
                     SizedBox(
-                      height: SizeConfig.resizeHeight(10),
+                      height: SizeConfig.resizeHeight(8),
                     ),
-                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(
-                        "Powered by",
-                        style: GoogleFonts.inter(
-                          fontSize: SizeConfig.resizeFont(7),
-                          fontWeight: FontWeight.w400,
-                        ),
+                    Container(
+                      width: 390,
+                      height: 18,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                         const Text(
+                            'Powered by',
+                            style: TextStyle(
+                              color: Color(0xFF121212),
+                              fontSize: 10,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400,
+                              height: 0.08,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Container(
+                            width: 41.79,
+                            height: 18,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage('assets/icons/nift.png'),
+                                fit: BoxFit.fill,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10.0),
-                        child: Image.asset(
-                          'assets/icons/nift.png',
-                          width: SizeConfig.resizeWidth(10),
-                          height: SizeConfig.resizeHeight(10),
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                    ]),
+                    ),
+                    // Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    //   Text(
+                    //     "Powered by",
+                    //     style: GoogleFonts.inter(
+                    //       fontSize: SizeConfig.resizeFont(7),
+                    //       fontWeight: FontWeight.w400,
+                    //     ),
+                    //   ),
+                    //   const SizedBox(
+                    //     width: 5,
+                    //   ),
+                    //   Padding(
+                    //     padding: const EdgeInsets.only(bottom: 10.0),
+                    //     child: Image.asset(
+                    //       'assets/icons/nift.png',
+                    //       width: SizeConfig.resizeWidth(10),
+                    //       height: SizeConfig.resizeHeight(10),
+                    //       fit: BoxFit.contain,
+                    //     ),
+                    //   ),
+                    // ]),
                     SizedBox(
                       height: SizeConfig.resizeHeight(10),
                     ),
@@ -127,20 +208,6 @@ class _ServicesState extends State<Service> {
             ],
           ),
         ),
-      ),
-      appBar: Helper.buildAppBar(
-        context,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-          child:  Image.asset(
-            'assets/icons/meezanBank.png',
-            width: SizeConfig.resizeWidth(40),
-            height: SizeConfig.resizeHeight(40),
-            fit: BoxFit.contain,
-          ),
-        ),
-        null,
-        [],
       ),
     );
   }
