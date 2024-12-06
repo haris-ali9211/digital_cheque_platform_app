@@ -30,48 +30,49 @@ class _AccountState extends State<Account> {
         context,
         null,
         null,
-          [
-            IconButton(
-              icon: Icon(
-                Icons.chevron_left,
-                color: Colors.black,
-                size: 35,
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
+        [
+          IconButton(
+            icon: Icon(
+              Icons.chevron_left,
+              color: Colors.black,
+              size: 30,
             ),
-            Image.asset(
-              'assets/icons/meezanBank.png',
-              width: SizeConfig.resizeWidth(40),
-              height: SizeConfig.resizeHeight(40),
-              fit: BoxFit.contain,
-            ),Spacer(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: UtilsColors.white,
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+          Image.asset(
+            'assets/icons/meezanBank.png',
+            width: 136, //SizeConfig.resizeWidth(40),
+            height: 40.8, //SizeConfig.resizeHeight(40),
+            fit: BoxFit.contain,
+          ),
+          Spacer(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12.0),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: UtilsColors.white,
+              ),
+              child: IconButton(
+                icon: Image.asset(
+                  'assets/icons/home.png',
+                  width: 24, //SizeConfig.resizeWidth(5),
+                  height: 24, //SizeConfig.resizeHeight(5),
+                  fit: BoxFit.contain,
                 ),
-                child: IconButton(
-                  icon: Image.asset(
-                    'assets/icons/home.png',
-                    width: SizeConfig.resizeWidth(5),
-                    height: SizeConfig.resizeHeight(5),
-                    fit: BoxFit.contain,
-                  ),
-                  onPressed: () {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  Helper.createRoute(const Service()),
-                  (route) => false,
-                );
-              },
-            ),
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    Helper.createRoute(const Service()),
+                    (route) => false,
+                  );
+                },
               ),
             ),
-          ]
+          ),
+        ],
       ),
       body:GradientBackground(child:  Padding(
         padding:
