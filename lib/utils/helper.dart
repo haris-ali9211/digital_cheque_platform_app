@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class Helper {
 
   static buildAppBar(BuildContext context, Widget? title,
       Widget? leadingWidget, List<Widget>? actions) {
     return AppBar(
+      systemOverlayStyle: SystemUiOverlayStyle(
+        systemNavigationBarColor: Colors.black, // Navigation bar
+        statusBarColor: Colors.black, // Status bar
+      ),
       centerTitle: true,
       automaticallyImplyLeading: false,
       surfaceTintColor: Colors.transparent,
