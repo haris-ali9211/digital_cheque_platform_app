@@ -2,7 +2,7 @@ import 'package:digital_cheque_platform/screen/ChequeDetails/ChequeDetails.dart'
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
+// import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
 
 import '../../../utils/helper.dart';
 import '../../../utils/size_config.dart';
@@ -21,12 +21,12 @@ class _ReviewChequeState extends State<ReviewCheque> {
   Widget build(BuildContext context) {
     double appBarHeight = AppBar().preferredSize.height;
 
-    DocumentScannerOptions documentOptions = DocumentScannerOptions(
-      documentFormat: DocumentFormat.jpeg, // set output document format
-      mode: ScannerMode.base, // to control what features are enabled
-      pageLimit: 1, // setting a limit to the number of pages scanned
-      isGalleryImport: false, // importing from the photo gallery
-    );
+    // DocumentScannerOptions documentOptions = DocumentScannerOptions(
+    //   documentFormat: DocumentFormat.jpeg, // set output document format
+    //   mode: ScannerMode.base, // to control what features are enabled
+    //   pageLimit: 1, // setting a limit to the number of pages scanned
+    //   isGalleryImport: false, // importing from the photo gallery
+    // );
 
     return Scaffold(
       extendBodyBehindAppBar: true,
