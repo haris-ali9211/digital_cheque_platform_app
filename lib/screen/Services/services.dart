@@ -20,60 +20,63 @@ class _ServicesState extends State<Service> {
   Widget build(BuildContext context) {
     double appBarHeight = AppBar().preferredSize.height;
 
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: Helper.buildAppBar(
-        context,
-        null,
-        null,
-        [
-          IconButton(
-            icon: Icon(
-              Icons.chevron_left,
-              color: Colors.black,
-              size: 30,
-            ),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          Image.asset(
-            'assets/icons/meezanBank.png',
-            width: 136, //SizeConfig.resizeWidth(40),
-            height: 40.8, //SizeConfig.resizeHeight(40),
-            fit: BoxFit.contain,
-          ),
-          Spacer(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: UtilsColors.white,
+    return GradientBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBodyBehindAppBar: false,
+        appBar: Helper.buildAppBar(
+          context,
+          null,
+          null,
+          [
+            IconButton(
+              icon: Icon(
+                Icons.chevron_left,
+                color: Colors.black,
+                size: 30,
               ),
-              child: IconButton(
-                icon: Image.asset(
-                  'assets/icons/home.png',
-                  width: 24, //SizeConfig.resizeWidth(5),
-                  height: 24, //SizeConfig.resizeHeight(5),
-                  fit: BoxFit.contain,
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            Image.asset(
+              'assets/icons/meezanBank.png',
+              width: 136, //SizeConfig.resizeWidth(40),
+              height: 40.8, //SizeConfig.resizeHeight(40),
+              fit: BoxFit.contain,
+            ),
+            Spacer(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: UtilsColors.white,
                 ),
-                onPressed: () {
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    Helper.createRoute(const Service()),
-                    (route) => false,
-                  );
-                },
+                child: IconButton(
+                  icon: Image.asset(
+                    'assets/icons/home.png',
+                    width: 24, //SizeConfig.resizeWidth(5),
+                    height: 24, //SizeConfig.resizeHeight(5),
+                    fit: BoxFit.contain,
+                  ),
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      Helper.createRoute(const Service()),
+                      (route) => false,
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-        ],
-      ),
-      body: GradientBackground(
-        child: Padding(
+          ],
+        ),
+        body: Padding(
           padding:
-              EdgeInsets.only(right: 20.0, left: 20.0, top: appBarHeight * 1.9),
+              EdgeInsets.only(right: 20.0, left: 20.0,
+                  // top: appBarHeight * 1.9
+              ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -146,59 +149,69 @@ class _ServicesState extends State<Service> {
                     SizedBox(
                       height: SizeConfig.resizeHeight(8),
                     ),
-                    Container(
-                      width: 390,
-                      height: 18,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                         const Text(
-                            'Powered by',
-                            style: TextStyle(
-                              color: Color(0xFF121212),
-                              fontSize: 10,
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400,
-                              height: 0.08,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Container(
-                            width: 41.79,
-                            height: 18,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                image: AssetImage('assets/icons/nift.png'),
-                                fit: BoxFit.fill,
-                              ),
-                            ),
-                          ),
-                        ],
+                    // Container(
+                    //   width: 390,
+                    //   height: 18,
+                    //   child: Row(
+                    //     mainAxisSize: MainAxisSize.min,
+                    //     mainAxisAlignment: MainAxisAlignment.center,
+                    //     crossAxisAlignment: CrossAxisAlignment.end,
+                    //     children: [
+                    //      const Text(
+                    //         'Powered by',
+                    //         style: TextStyle(
+                    //           color: Color(0xFF121212),
+                    //           fontSize: 10,
+                    //           fontFamily: 'Inter',
+                    //           fontWeight: FontWeight.w400,
+                    //           height: 0.08,
+                    //         ),
+                    //       ),
+                    //       const SizedBox(width: 4),
+                    //       Container(
+                    //         width: 41.79,
+                    //         height: 18,
+                    //         decoration: BoxDecoration(
+                    //           image: DecorationImage(
+                    //             image: AssetImage('assets/icons/nift.png'),
+                    //             fit: BoxFit.fill,
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(
+                        'Powered by',
+                        style: TextStyle(
+                          color: Color(0xFF121212),
+                          fontSize: 10,
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w400,
+                          // height: 0.08,
+                        ),
                       ),
-                    ),
-                    // Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    //   Text(
-                    //     "Powered by",
-                    //     style: GoogleFonts.inter(
-                    //       fontSize: SizeConfig.resizeFont(7),
-                    //       fontWeight: FontWeight.w400,
-                    //     ),
-                    //   ),
-                    //   const SizedBox(
-                    //     width: 5,
-                    //   ),
-                    //   Padding(
-                    //     padding: const EdgeInsets.only(bottom: 10.0),
-                    //     child: Image.asset(
-                    //       'assets/icons/nift.png',
-                    //       width: SizeConfig.resizeWidth(10),
-                    //       height: SizeConfig.resizeHeight(10),
-                    //       fit: BoxFit.contain,
-                    //     ),
-                    //   ),
-                    // ]),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 0.0),
+                            child: Image.asset(
+                              'assets/icons/nift.png',
+                              width: SizeConfig.resizeWidth(10),
+                              height: SizeConfig.resizeHeight(10),
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                          Container(
+                            height:8,
+                          )
+                        ],
+                      )
+                    ]),
                     SizedBox(
                       height: SizeConfig.resizeHeight(10),
                     ),
@@ -210,5 +223,6 @@ class _ServicesState extends State<Service> {
         ),
       ),
     );
+
   }
 }
