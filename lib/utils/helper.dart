@@ -6,10 +6,10 @@ class Helper {
   static buildAppBar(BuildContext context, Widget? title,
       Widget? leadingWidget, List<Widget>? actions) {
     return AppBar(
-      systemOverlayStyle: SystemUiOverlayStyle(
-        systemNavigationBarColor: Colors.black, // Navigation bar
-        statusBarColor: Colors.black, // Status bar
-      ),
+      // systemOverlayStyle: SystemUiOverlayStyle(
+      //   // systemNavigationBarColor: Colors.transparent, // Navigation bar
+      //   statusBarColor: Colors.transparent, // Status bar
+      // ),
       centerTitle: true,
       automaticallyImplyLeading: false,
       surfaceTintColor: Colors.transparent,
