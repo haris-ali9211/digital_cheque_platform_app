@@ -9,6 +9,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../utils/helper.dart';
 import '../utils/size_config.dart';
+import 'gradientBackground.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -71,34 +72,37 @@ class _SplashScreenState extends State<SplashScreen> {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
     SizeConfig().init(context);
 
-    return Scaffold(
-      body: AnimatedOpacity(
-        opacity: _visible ? 1.0 : 0.0,
-        duration: Duration(seconds: 1),
-        child: Container(
-          width: double.infinity,
-          child: Column(
-            // Column directly inside AnimatedOpacity
-            mainAxisAlignment: MainAxisAlignment.center, // Center items
-            children: [
-              Image.asset(
-                'assets/icons/meezanBank.png',
-                width: SizeConfig.resizeWidth(45),
-                // height: SizeConfig.resizeHeight(50),
-                fit: BoxFit.contain,
-              ),
-              SizedBox(
-                height: SizeConfig.resizeHeight(5),
-              ),
-              Text(
-                "Digital Cheque Platform",
-                style: GoogleFonts.poppins(fontSize: SizeConfig.resizeFont(15)),
-              ),
-              Text(
-                "Version ${_packageInfo.version}",
-                style: GoogleFonts.poppins(fontSize: SizeConfig.resizeFont(10)),
-              ),
-            ],
+    return GradientBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: AnimatedOpacity(
+          opacity: _visible ? 1.0 : 0.0,
+          duration: Duration(seconds: 1),
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              // Column directly inside AnimatedOpacity
+              mainAxisAlignment: MainAxisAlignment.center, // Center items
+              children: [
+                Image.asset(
+                  'assets/icons/meezanBank.png',
+                  width: SizeConfig.resizeWidth(45),
+                  // height: SizeConfig.resizeHeight(50),
+                  fit: BoxFit.contain,
+                ),
+                SizedBox(
+                  height: SizeConfig.resizeHeight(5),
+                ),
+                Text(
+                  "Digital Cheque Platform",
+                  style: GoogleFonts.poppins(fontSize: SizeConfig.resizeFont(15)),
+                ),
+                Text(
+                  "Version ${_packageInfo.version}",
+                  style: GoogleFonts.poppins(fontSize: SizeConfig.resizeFont(10)),
+                ),
+              ],
+            ),
           ),
         ),
       ),
