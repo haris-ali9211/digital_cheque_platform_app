@@ -43,7 +43,7 @@ dependencies:
   syncfusion_flutter_datepicker: ^27.2.4
   package_info_plus: ^8.1.1
 #  google_mlkit_document_scanner: ^0.3.0
-  toastification: ^2.3.0
+  rive: ^0.13.20
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -69,6 +69,7 @@ flutter:
   assets:
     - assets/
     - assets/icons/
+    - assets/animation/
 
   fonts:
     - family: MICR
