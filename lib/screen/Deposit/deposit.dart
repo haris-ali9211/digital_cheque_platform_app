@@ -90,7 +90,7 @@ class _DepositState extends State<Deposit> {
                 // top: appBarHeight * 2
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment  : CrossAxisAlignment.start,
                 children: [
                   Padding(
                       padding: const EdgeInsets.only(bottom: 20.0, top: 10.0),
@@ -377,6 +377,7 @@ class _DepositState extends State<Deposit> {
               ),
             ),
           ),
+
           if (isLoading)
             AnimatedOpacity(
               duration: const Duration(seconds: 10),
