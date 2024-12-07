@@ -18,7 +18,6 @@ class Service extends StatefulWidget {
 class _ServicesState extends State<Service> {
   @override
   Widget build(BuildContext context) {
-    double appBarHeight = AppBar().preferredSize.height;
 
     return GradientBackground(
       child: Scaffold(
@@ -36,7 +35,7 @@ class _ServicesState extends State<Service> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).pop();
+                // Navigator.of(context).pop();
               },
             ),
             Image.asset(
@@ -56,8 +55,8 @@ class _ServicesState extends State<Service> {
                 child: IconButton(
                   icon: Image.asset(
                     'assets/icons/home.png',
-                    width: 24, //SizeConfig.resizeWidth(5),
-                    height: 24, //SizeConfig.resizeHeight(5),
+                    width: 20, //SizeConfig.resizeWidth(5),
+                    height: 20, //SizeConfig.resizeHeight(5),
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
@@ -83,7 +82,7 @@ class _ServicesState extends State<Service> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 16.0),
                 child: SizedBox(
-                  width: MediaQuery.of(context).size.width / 1.3,
+                  width: MediaQuery.of(context).size.width / 1.4,
                   child: Text(
                     "Mobile Cheque Deposit",
                     style: GoogleFonts.roboto(
@@ -147,40 +146,8 @@ class _ServicesState extends State<Service> {
                         50,
                         () {}),
                     SizedBox(
-                      height: SizeConfig.resizeHeight(8),
+                      height: SizeConfig.resizeHeight(6),
                     ),
-                    // Container(
-                    //   width: 390,
-                    //   height: 18,
-                    //   child: Row(
-                    //     mainAxisSize: MainAxisSize.min,
-                    //     mainAxisAlignment: MainAxisAlignment.center,
-                    //     crossAxisAlignment: CrossAxisAlignment.end,
-                    //     children: [
-                    //      const Text(
-                    //         'Powered by',
-                    //         style: TextStyle(
-                    //           color: Color(0xFF121212),
-                    //           fontSize: 10,
-                    //           fontFamily: 'Inter',
-                    //           fontWeight: FontWeight.w400,
-                    //           height: 0.08,
-                    //         ),
-                    //       ),
-                    //       const SizedBox(width: 4),
-                    //       Container(
-                    //         width: 41.79,
-                    //         height: 18,
-                    //         decoration: BoxDecoration(
-                    //           image: DecorationImage(
-                    //             image: AssetImage('assets/icons/nift.png'),
-                    //             fit: BoxFit.fill,
-                    //           ),
-                    //         ),
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
                         'Powered by',
