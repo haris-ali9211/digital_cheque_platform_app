@@ -1,6 +1,7 @@
 import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:rive/rive.dart' as Rive;
 
 import '../../utils/helper.dart';
 import '../../utils/size_config.dart';
@@ -14,6 +15,16 @@ class Deposit extends StatefulWidget {
 
   @override
   State<Deposit> createState() => _DepositState();
+}
+
+Widget riveSuccessAnimation(BuildContext context) {
+  return Container(
+    height: 200,
+    // color: Colors.white,
+    child: Rive.RiveAnimation.asset(
+      'assets/animation/succes.riv',
+    ),
+  );
 }
 
 class _DepositState extends State<Deposit> {
@@ -382,19 +393,21 @@ class _DepositState extends State<Deposit> {
             Positioned(
               child: Center(
                   // Center horizontally
-                  child: Container(
-                width: SizeConfig.resizeWidth(40),
-                height: SizeConfig.resizeHeight(40),
-                padding: EdgeInsets.all(SizeConfig.resizeWidth(12)),
-                decoration: BoxDecoration(
-                  color: UtilsColors.white,
-                  borderRadius: BorderRadius.circular(100.0),
-                ),
-                child: Image.asset(
-                  "assets/icons/greenTick.png",
-                  width: SizeConfig.resizeWidth(20),
-                ),
-              )),
+                  child: riveSuccessAnimation(context)
+                  //     Container(
+                  //   width: SizeConfig.resizeWidth(40),
+                  //   height: SizeConfig.resizeHeight(40),
+                  //   padding: EdgeInsets.all(SizeConfig.resizeWidth(12)),
+                  //   decoration: BoxDecoration(
+                  //     color: UtilsColors.white,
+                  //     borderRadius: BorderRadius.circular(100.0),
+                  //   ),
+                  //   child: Image.asset(
+                  //     "assets/icons/greenTick.png",
+                  //     width: SizeConfig.resizeWidth(20),
+                  //   ),
+                  // )
+                  ),
             ),
         ],
       ),
