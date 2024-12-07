@@ -18,57 +18,82 @@ Widget buildAccountsRow(
     onTap: () {
      onTab();
     },
-    child: Container(
-      padding: EdgeInsets.symmetric(vertical: 19.0, horizontal: 20.0),
-      decoration: BoxDecoration(
+    child:Container(
+      // width: 350,
+      height: 110,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      decoration: ShapeDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16.0),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1), // Shadow color
-              offset: Offset(0, 10),
-              blurRadius: 20.0,
-            ),
-          ],
-      ),
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              name,
-              style: GoogleFonts.roboto(
-                fontSize: SizeConfig.resizeFont(14),
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-              softWrap: true,
-              overflow: TextOverflow.visible,
-            ),
-            Text(
-              number,
-              style: GoogleFonts.roboto(
-                fontSize: SizeConfig.resizeFont(12),
-                fontWeight: FontWeight.w400,
-                color: UtilsColors.gray2,
-              ),
-              softWrap: true,
-              overflow: TextOverflow.visible,
-            ),
-            Text(
-              branch,
-              style: GoogleFonts.roboto(
-                fontSize: SizeConfig.resizeFont(12),
-                fontWeight: FontWeight.w400,
-                color: UtilsColors.gray2,
-              ),
-              softWrap: true,
-              overflow: TextOverflow.visible,
-            ),
-          ],
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
         ),
+        shadows: [
+          BoxShadow(
+            color: Color(0x07000000),
+            blurRadius: 8,
+            offset: Offset(0, 9),
+            spreadRadius: 0,
+          ),BoxShadow(
+            color: Color(0x07000000),
+            blurRadius: 3,
+            offset: Offset(0, 2),
+            spreadRadius: 0,
+          )
+        ],
       ),
-    ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Container(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: GoogleFonts.roboto(
+                      color: Color(0xFF121212),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      // height: 0.08,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      number,
+                      style: GoogleFonts.inter(
+                        color: Color(0xFF777777),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        // height: 0.09,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      branch,
+                      style: GoogleFonts.inter(
+                        color: Color(0xFF777777),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        // height: 0.09,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    )
   );
 }
