@@ -1,7 +1,6 @@
 import 'package:digital_cheque_platform/screen/Accounts/account.dart';
 import 'package:digital_cheque_platform/screen/gradientBackground.dart';
 import 'package:digital_cheque_platform/utils/helper.dart';
-import 'package:digital_cheque_platform/utils/size_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -71,30 +70,34 @@ class _ServicesState extends State<Service> {
             ),
           ],
         ),
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(bottom: 16.h),
-                child: SizedBox(
-                  width: MediaQuery
-                      .of(context)
-                      .size
-                      .width / 1.4,
-                  child: Text(
-                    "Mobile Cheque Deposit",
-                    style: GoogleFonts.roboto(
-                      fontSize: 30.sp, // Dynamic font size
-                      fontWeight: FontWeight.w700,
+        body: Container(
+          height: MediaQuery.of(context).size.height,
+          width: MediaQuery.of(context).size.width,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 16.h),
+                    child: SizedBox(
+                      width: MediaQuery
+                          .of(context)
+                          .size
+                          .width / 1.4,
+                      child: Text(
+                        "Mobile Cheque Deposit",
+                        style: GoogleFonts.roboto(
+                          fontSize: 30.sp, // Dynamic font size
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
+                  ListView(
+                    physics: NeverScrollableScrollPhysics(),
+                    shrinkWrap: true, // Ensures the ListView takes only as much space as needed
                     children: [
                       buildServices(
                           context,
@@ -108,8 +111,9 @@ class _ServicesState extends State<Service> {
                               context,
                               Helper.createRoute(const Account()),
                             );
-                          }),
-                      SizedBox(height: 16.h), // Dynamic height
+                          }
+                      ),
+                      SizedBox(height: 16.h),
                       buildServices(
                           context,
                           "Issuance",
@@ -117,8 +121,9 @@ class _ServicesState extends State<Service> {
                           "assets/icons/issuance.png",
                           57.w,
                           57.h,
-                              () {}),
-                      SizedBox(height: 16.h), // Dynamic height
+                              () {}
+                      ),
+                      SizedBox(height: 16.h),
                       buildServices(
                           context,
                           "Accept",
@@ -126,8 +131,9 @@ class _ServicesState extends State<Service> {
                           "assets/icons/accept.png",
                           43.w,
                           43.h,
-                              () {}),
-                      SizedBox(height: 16.h), // Dynamic height
+                              () {}
+                      ),
+                      SizedBox(height: 16.h),
                       buildServices(
                           context,
                           "Authenticate",
@@ -135,8 +141,9 @@ class _ServicesState extends State<Service> {
                           "assets/icons/review.png",
                           50.w,
                           50.h,
-                              () {}),
-                      SizedBox(height: 16.h), // Dynamic height
+                              () {}
+                      ),
+                      SizedBox(height: 16.h),
                       buildServices(
                           context,
                           "History",
@@ -144,47 +151,44 @@ class _ServicesState extends State<Service> {
                           "assets/icons/history.png",
                           50.w,
                           50.h,
-                              () {}),
-                      SizedBox(
-                        height: 45.h, // Dynamic height
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Powered by',
-                            style: TextStyle(
-                              color: Color(0xFF121212),
-                              fontSize: 10.sp, // Dynamic font size
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                          SizedBox(width: 5.w), // Dynamic width
-                          Column(
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.only(bottom: 0.h),
-                                child: Image.asset(
-                                  'assets/icons/nift.png',
-                                  width: 41.w, // Dynamic width
-                                  height: 18.h, // Dynamic height
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                              SizedBox(height: 8.h), // Dynamic height
-                            ],
-                          )
-                        ],
-                      ),
-                      SizedBox(
-                        height: 10.h, // Dynamic height
+                              () {}
                       ),
                     ],
                   ),
-                ),
-              )
-            ],
+                  SizedBox(height: 14.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Powered by',
+                        style: TextStyle(
+                          color: Color(0xFF121212),
+                          fontSize: 10.sp,
+                          fontFamily: 'Inter',
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      SizedBox(width: 5.w),
+                      Column(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 0.h),
+                            child: Image.asset(
+                              'assets/icons/nift.png',
+                              width: 41.w,
+                              height: 18.h,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                          SizedBox(height: 8.h),
+                        ],
+                      )
+                    ],
+                  ),
+                  SizedBox(height: 5.h),
+                ],
+              ),
+            ),
           ),
         ),
       ),
