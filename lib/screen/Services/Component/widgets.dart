@@ -1,88 +1,73 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 
 Widget buildServices(BuildContext context, String title, String description,
-    String image, double imageWidth, double imageHeight, Function onTab) {
-  return InkWell(
-    onTap: (){
-      onTab();
-    },
+    String image, double imageWidth, double imageHeight, Function onTap) {
+  return GestureDetector(
+    onTap: () => onTap(),
     child: Container(
-      // width: 350,
-      height: 98,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-      decoration: ShapeDecoration(
-        color: Colors.white.withOpacity(0.800000011920929),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        shadows: [
+      // width: 350.w,
+      // height: 98.h,
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.8),
+        borderRadius: BorderRadius.circular(16.r), // Dynamic border radius
+        boxShadow: [
           BoxShadow(
             color: Color(0x07000000),
-            blurRadius: 8,
-            offset: Offset(0, 9),
-            spreadRadius: 0,
-          ),BoxShadow(
+            blurRadius: 8.r, // Dynamic blur radius
+            offset: Offset(0, 9.h), // Dynamic shadow offset
+          ),
+          BoxShadow(
             color: Color(0x07000000),
-            blurRadius: 3,
-            offset: Offset(0, 2),
-            spreadRadius: 0,
-          )
+            blurRadius: 3.r, // Dynamic blur radius
+            offset: Offset(0, 2.h), // Dynamic shadow offset
+          ),
         ],
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 52,
-            height: 56,
+            width: 52.w,
+            height: 56.h,
+            // width: imageWidth.w, // Dynamic width
+            // height: imageHeight.h, // Dynamic height
             child: Image.asset(
               image,
-              width: imageWidth,
-              height: imageHeight,
+              // width: imageWidth.w, // Dynamic width
+              // height: imageHeight.h, // Dynamic height
               fit: BoxFit.contain,
             ),
           ),
-          const SizedBox(width: 24),
+          SizedBox(width: 24.w), // Dynamic width
           Expanded(
-            child: Container(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: GoogleFonts.roboto(
-                      color: Color(0xFF121212),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      // height: 0.08,
-                    ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.roboto(
+                    color: Color(0xFF121212),
+                    fontSize: 18.sp, // Dynamic font size
+                    fontWeight: FontWeight.w600,
                   ),
-                  const SizedBox(height: 2),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      description,
-                      style: GoogleFonts.roboto(
-                        color: Color(0xFF777777),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        // height: 0.11,
-                      ),
-                    ),
+                ),
+                SizedBox(height: 2.h), // Dynamic height
+                Text(
+                  description,
+                  style: GoogleFonts.roboto(
+                    color: Color(0xFF777777),
+                    fontSize: 12.sp, // Dynamic font size
+                    fontWeight: FontWeight.w400,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
       ),
-    )
+    ),
   );
-
 }
