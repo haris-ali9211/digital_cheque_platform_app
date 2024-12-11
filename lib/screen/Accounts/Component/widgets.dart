@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../utils/size_config.dart';
@@ -6,39 +7,32 @@ import '../../../utils/styles.dart';
 import '../../Cheque/cheque.dart';
 
 Widget buildAccountsRow(
-  BuildContext context,
-  int index,
-  String name,
-  String number,
-  String branch,
+    BuildContext context,
+    int index,
+    String name,
+    String number,
+    String branch,
     Function onTab
-  ) {
-
+    ) {
   return GestureDetector(
-    onTap: () {
-     onTab();
-    },
-    child:Container(
-      // width: 350,
-      height: 110,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-      decoration: ShapeDecoration(
+    onTap: () => onTab(),
+    child: Container(
+      // height: 110.h, // Dynamic height
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h), // Dynamic padding
+      decoration: BoxDecoration(
         color: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        shadows: [
+        borderRadius: BorderRadius.circular(16.r), // Dynamic border radius
+        boxShadow: [
           BoxShadow(
             color: Color(0x07000000),
-            blurRadius: 8,
-            offset: Offset(0, 9),
-            spreadRadius: 0,
-          ),BoxShadow(
+            blurRadius: 8.r, // Dynamic blur radius
+            offset: Offset(0, 9.h), // Dynamic offset
+          ),
+          BoxShadow(
             color: Color(0x07000000),
-            blurRadius: 3,
-            offset: Offset(0, 2),
-            spreadRadius: 0,
-          )
+            blurRadius: 3.r, // Dynamic blur radius
+            offset: Offset(0, 2.h), // Dynamic offset
+          ),
         ],
       ),
       child: Row(
@@ -47,53 +41,42 @@ Widget buildAccountsRow(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
-            child: Container(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: GoogleFonts.roboto(
-                      color: Color(0xFF121212),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      // height: 0.08,
-                    ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: GoogleFonts.roboto(
+                    color: Color(0xFF121212),
+                    fontSize: 18.sp, // Dynamic font size
+                    fontWeight: FontWeight.w600,
                   ),
-                  const SizedBox(height: 2),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      number,
-                      style: GoogleFonts.inter(
-                        color: Color(0xFF777777),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                        // height: 0.09,
-                      ),
-                    ),
+                ),
+                SizedBox(height: 2.h), // Dynamic height
+                Text(
+                  number,
+                  style: GoogleFonts.inter(
+                    color: Color(0xFF777777),
+                    fontSize: 16.sp, // Dynamic font size
+                    fontWeight: FontWeight.w400,
                   ),
-                  const SizedBox(height: 2),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      branch,
-                      style: GoogleFonts.inter(
-                        color: Color(0xFF777777),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                        // height: 0.09,
-                      ),
-                    ),
+                ),
+                SizedBox(height: 2.h), // Dynamic height
+                Text(
+                  branch,
+                  style: GoogleFonts.inter(
+                    color: Color(0xFF777777),
+                    fontSize: 16.sp, // Dynamic font size
+                    fontWeight: FontWeight.w400,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
       ),
-    )
+    ),
   );
 }

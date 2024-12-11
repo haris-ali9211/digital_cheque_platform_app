@@ -1,6 +1,7 @@
 import 'package:digital_cheque_platform/screen/Deposit/deposit.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -18,7 +19,6 @@ class ChequeDetails extends StatefulWidget {
 }
 
 class _ChequeDetailsState extends State<ChequeDetails> {
-
   late TextEditingController _textController;
   late FocusNode _focusNode;
 
@@ -38,6 +38,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
 
   @override
   Widget build(BuildContext context) {
+
     String currencyTextInputFormatter(String input) {
       final NumberFormat formatter = NumberFormat("#,##0", "en_US");
       String numericString = input.replaceAll(RegExp(r'[^0-9]'), '');
@@ -52,96 +53,97 @@ class _ChequeDetailsState extends State<ChequeDetails> {
       showDialog(
         context: context,
         builder: (context) {
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12.0),
-            child: Stack(
-              children: [
-                Positioned(
-                  bottom: SizeConfig.resizeHeight(4),
-                  left: 0,
-                  right: 0,
-                  child: Material(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(32.0),
-                    ),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            height: SizeConfig.resizeHeight(3),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                             GestureDetector(
-                               onTap: () {
-                                 Navigator.pop(context);
-                               },
-                               child: Container(
-                                 padding: EdgeInsets.all(10.0),
-                                 decoration: BoxDecoration(
-                                   shape: BoxShape.circle,
-                                   color: UtilsColors.lightGray
-                                 ),
-                                 child: Icon(
-                                   Icons.close,
-                                   size: SizeConfig.resizeHeight(4),
-                                 ),
-                               ),
-                             )
-                            ],
-                          ),
-                          SizedBox(
-                            height: SizeConfig.resizeHeight(3),
-                          ),
-                          SfDateRangePicker(
-                            view: DateRangePickerView.month,
-                            enablePastDates: true,
-                            showActionButtons: false,
-                            showNavigationArrow: true,
-                            enableMultiView: false,
-                            allowViewNavigation: false,
-                            selectionShape: DateRangePickerSelectionShape.circle,
-                            selectionColor: UtilsColors.primary,
-                            backgroundColor: Colors.white,
-                            todayHighlightColor: UtilsColors.primary,
-                            monthViewSettings: DateRangePickerMonthViewSettings(
-                              firstDayOfWeek: 7,
-                              viewHeaderStyle: DateRangePickerViewHeaderStyle(
-                                backgroundColor: Colors.white,
-                                textStyle: GoogleFonts.inter(
-                                  fontSize: SizeConfig.resizeFont(13),
-                                  fontWeight: FontWeight.w400,
-                                  color: UtilsColors.gray,
+          return Container(
+            // width: 358.w,
+            height: 409.h,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              child: Stack(
+                children: [
+                  Positioned(
+                    bottom: 40.h,
+                    left: 0,
+                    right: 0,
+                    child: Material(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(32.r),
+                      ),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                        child: Column(
+                          children: [
+                            SizedBox(height: 12.h),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                  },
+                                  child: Container(
+                                    padding: EdgeInsets.all(10.w),
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: UtilsColors.lightGray,
+                                    ),
+                                    child: Icon(
+                                      Icons.close,
+                                      size: 16.sp,
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                            SizedBox(height: 12.h),
+                            SfDateRangePicker(
+                              view: DateRangePickerView.month,
+                              enablePastDates: true,
+                              showActionButtons: false,
+                              showNavigationArrow: true,
+                              enableMultiView: false,
+                              allowViewNavigation: false,
+                              selectionShape: DateRangePickerSelectionShape.circle,
+                              selectionColor: UtilsColors.primary,
+                              backgroundColor: Colors.white,
+                              todayHighlightColor: UtilsColors.primary,
+                              monthViewSettings: DateRangePickerMonthViewSettings(
+                                firstDayOfWeek: 7,
+                                viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                                  backgroundColor: Colors.white,
+                                  textStyle: GoogleFonts.inter(
+                                    fontSize: 16.71.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: UtilsColors.primary,
+                                  ),
                                 ),
                               ),
-                            ),
-                            initialDisplayDate: DateTime.now(),
-                            monthCellStyle: DateRangePickerMonthCellStyle(
-                              textStyle: GoogleFonts.inter(
-                                fontSize: SizeConfig.resizeFont(13),
-                                fontWeight: FontWeight.w400,
+                              initialDisplayDate: DateTime.now(),
+                              monthCellStyle: DateRangePickerMonthCellStyle(
+                                textStyle: GoogleFonts.inter(
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
                               ),
-                            ),
-                            headerStyle: DateRangePickerHeaderStyle(
-                              backgroundColor: Colors.white,
-                              textStyle: GoogleFonts.inter(
-                                fontSize: SizeConfig.resizeFont(15),
-                                fontWeight: FontWeight.w600,
+                              headerStyle: DateRangePickerHeaderStyle(
+                                backgroundColor: Colors.white,
+                                textStyle: GoogleFonts.inter(
+                                  fontSize: 19.sp,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
-                            selectionMode: DateRangePickerSelectionMode.single,
-                            onSelectionChanged: (DateRangePickerSelectionChangedArgs args) {
-                              print(args.value); // Debugging
-                            },
-                          )
-                        ],
+                              selectionMode: DateRangePickerSelectionMode.single,
+                              selectableDayPredicate: (DateTime day) => day.day != 15,
+                              onSelectionChanged: (DateRangePickerSelectionChangedArgs args) {
+                                print(args.value); // Debugging
+                              },
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -151,68 +153,56 @@ class _ChequeDetailsState extends State<ChequeDetails> {
     return GradientBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        extendBodyBehindAppBar: false,
-        extendBody: true,
-        bottomNavigationBar: Container(
-          color: Colors.transparent,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 30.0),
-            child: ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    Helper.createRoute(const Deposit())
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                backgroundColor: UtilsColors.primary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+          child: ElevatedButton(
+            onPressed: () {
+              Navigator.push(context, Helper.createRoute(const Deposit()));
+            },
+            style: ElevatedButton.styleFrom(
+              padding: EdgeInsets.symmetric(vertical: 16.h),
+              backgroundColor: UtilsColors.primary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.r),
               ),
-              child: Text(
-                "Confirm",
-                style: GoogleFonts.roboto(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: UtilsColors.SecondaryText,
-                ),
+            ),
+            child: Text(
+              "Confirm",
+              style: GoogleFonts.roboto(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w600,
+                color: UtilsColors.SecondaryText,
               ),
             ),
           ),
         ),
         body: Padding(
-          padding:
-          EdgeInsets.only(right: 20.0, left: 20.0,
-              // top: appBarHeight * 2
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                  padding: const EdgeInsets.only(bottom: 20.0, top: 10.0),
-                  child: SizedBox(
-                    child: Text(
-                      "Confirm the Cheque \nDetails",
-                      style: GoogleFonts.roboto(
-                        fontSize: 30,
-                        fontWeight: FontWeight.w700,
-                        height: 35 / 30,
-                      ),
-                    ),
-                  )),
+                padding: EdgeInsets.only(bottom: 20.h, top: 10.h),
+                child: Text(
+                  "Confirm the Cheque \nDetails",
+                  style: GoogleFonts.roboto(
+                    fontSize: 30.sp,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
+                ),
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding:  EdgeInsets.only(bottom: SizeConfig.resizeFont(5)),
+                        padding: EdgeInsets.only(bottom: 10.h),
                         child: Text(
                           "Amount",
                           style: GoogleFonts.inter(
-                            fontSize: SizeConfig.resizeFont(11),
+                            fontSize: 14.sp,
                             fontWeight: FontWeight.w400,
                             color: Colors.black,
                           ),
@@ -229,110 +219,87 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                             );
                           });
                         },
-
-                        // Error message display
-                        forceErrorText: _textController.text.isEmpty
-                            ? "Please enter amount"
-                            : null,
-
-                        // Decoration (visual appearance)
                         decoration: InputDecoration(
                           hintText: "Please enter amount",
                           hintStyle: GoogleFonts.inter(
-                            fontSize: SizeConfig.resizeFont(12),
+                            fontSize: 14.sp,
                             fontWeight: FontWeight.w200,
                           ),
-                          contentPadding: EdgeInsets.symmetric(
-                            vertical: 10.0,
-                            horizontal: 10.0,
-                          ),
+                          contentPadding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                            borderRadius: BorderRadius.all(Radius.circular(8.r)),
                           ),
                           filled: true,
                           fillColor: Colors.white,
                           suffixIcon: Padding(
-                            padding: const EdgeInsets.all(10.0),
+                            padding: EdgeInsets.all(10.w),
                             child: Text(
                               "PKR",
                               style: GoogleFonts.roboto(
-                                fontSize: SizeConfig.resizeFont(17),
+                                fontSize: 22.sp,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
-                          isDense: false, // Reduces the vertical height slightly
                         ),
                         style: TextStyle(
                           color: Colors.black,
-                          fontSize: _textController.text.isEmpty ? SizeConfig.resizeFont(12) : SizeConfig.resizeFont(25),
-                          fontFamily: 'Roboto',
+                          fontSize: 25.sp,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
-                      SizedBox(
-                        height: SizeConfig.resizeHeight(5),
-                      ),
+                      SizedBox(height: 20.h),
                       Padding(
-                        padding:  EdgeInsets.only(bottom: SizeConfig.resizeFont(5)),
+                        padding: EdgeInsets.only(bottom: 10.h),
                         child: Text(
                           "Date",
                           style: GoogleFonts.inter(
-                            fontSize: SizeConfig.resizeFont(11),
+                            fontSize: 14.sp,
                             fontWeight: FontWeight.w400,
                             color: Colors.black,
                           ),
                         ),
                       ),
                       GestureDetector(
-                        onTap: () {
-                          showDatePicker();
-                        },
+                        onTap: showDatePicker,
                         child: Container(
                           width: double.infinity,
-                          height: SizeConfig.resizeWidth(12),
+                          height: 48.h,
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(8.0),
+                            borderRadius: BorderRadius.circular(8.r),
                             border: Border.all(
                               color: Colors.grey,
-                              width: 1.0,
+                              width: 1.w,
                             ),
                           ),
                           child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              vertical: SizeConfig.resizeHeight(1),
-                              horizontal: SizeConfig.resizeWidth(1),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "28/03/2024",
-                                    style: GoogleFonts.inter(
-                                      fontSize: SizeConfig.resizeFont(11),
-                                      fontWeight: FontWeight.w400,
-                                      color: Colors.black,
-                                    ),
+                            padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 12.w),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "28/03/2024",
+                                  style: GoogleFonts.inter(
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.black,
                                   ),
-                                  Image.asset(
-                                    'assets/icons/calendar.png',
-                                    width: SizeConfig.resizeWidth(6),
-                                    height: SizeConfig.resizeHeight(6),
-                                  )
-                                ],
-                              ),
+                                ),
+                                Image.asset(
+                                  'assets/icons/calendar.png',
+                                  width: 24.w,
+                                  height: 24.h,
+                                )
+                              ],
                             ),
                           ),
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
-
             ],
           ),
         ),
@@ -345,7 +312,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
               icon: Icon(
                 Icons.chevron_left,
                 color: Colors.black,
-                size: 30,
+                size: 30.sp,
               ),
               onPressed: () {
                 Navigator.of(context).pop();
@@ -353,13 +320,13 @@ class _ChequeDetailsState extends State<ChequeDetails> {
             ),
             Image.asset(
               'assets/icons/meezanBank.png',
-              width: 136, //SizeConfig.resizeWidth(40),
-              height: 40.8, //SizeConfig.resizeHeight(40),
+              width: 136.w,
+              height: 40.8.h,
               fit: BoxFit.contain,
             ),
             Spacer(),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
@@ -368,8 +335,8 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                 child: IconButton(
                   icon: Image.asset(
                     'assets/icons/home.png',
-                    width: 20, //SizeConfig.resizeWidth(5),
-                    height: 20, //SizeConfig.resizeHeight(5),
+                    width: 20.w,
+                    height: 20.h,
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
@@ -385,7 +352,6 @@ class _ChequeDetailsState extends State<ChequeDetails> {
           ],
         ),
       ),
-
     );
   }
 }

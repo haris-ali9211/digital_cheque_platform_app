@@ -1,5 +1,6 @@
 import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/helper.dart';
@@ -30,7 +31,7 @@ class _TransactionState extends State<Transaction> {
                 icon: Icon(
                   Icons.chevron_left,
                   color: Colors.black,
-                  size: 30,
+                  size: 30.sp,
                 ),
                 onPressed: () {
                   Navigator.of(context).pop();
@@ -38,13 +39,13 @@ class _TransactionState extends State<Transaction> {
               ),
               Image.asset(
                 'assets/icons/meezanBank.png',
-                width: 136, //SizeConfig.resizeWidth(40),
-                height: 40.8, //SizeConfig.resizeHeight(40),
+                width: 136.w,
+                height: 40.8.h,
                 fit: BoxFit.contain,
               ),
               Spacer(),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                padding: EdgeInsets.symmetric(horizontal: 12.0.w),
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
@@ -53,8 +54,8 @@ class _TransactionState extends State<Transaction> {
                   child: IconButton(
                     icon: Image.asset(
                       'assets/icons/home.png',
-                      width: 20, //SizeConfig.resizeWidth(5),
-                      height: 20, //SizeConfig.resizeHeight(5),
+                      width: 20.w,
+                      height: 20.h,
                       fit: BoxFit.contain,
                     ),
                     onPressed: () {
@@ -79,12 +80,14 @@ class _TransactionState extends State<Transaction> {
                   children: [
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 16),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20.w,
+                        vertical: 16.h,
+                      ),
                       decoration: ShapeDecoration(
                         color: Colors.grey.withOpacity(0.1),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(16.r),
                         ),
                       ),
                       child: Column(
@@ -95,13 +98,11 @@ class _TransactionState extends State<Transaction> {
                             textAlign: TextAlign.center,
                             style: GoogleFonts.roboto(
                               color: Color(0xFF121212),
-                              fontSize: 24,
-                              // fontFamily: 'Roboto',
+                              fontSize: 24.sp,
                               fontWeight: FontWeight.w700,
-                              // height: 0.05,
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          SizedBox(height: 12.h),
                           Column(
                             mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -110,33 +111,30 @@ class _TransactionState extends State<Transaction> {
                               Row(
                                 children: [
                                   Container(
-                                    height: 17,
-                                    width: 17,
-                                    // padding: const EdgeInsets.all(8),
+                                    height: 17.h,
+                                    width: 17.w,
                                     decoration: ShapeDecoration(
                                       color: Colors.green,
                                       shape: OvalBorder(
-                                        side: BorderSide(width: 2, color: Colors.green),
+                                        side: BorderSide(
+                                            width: 2.w, color: Colors.green),
                                       ),
                                     ),
-                                    child:  Icon(
+                                    child: Icon(
                                       Icons.check,
                                       color: Colors.white,
-                                      size: 12,
+                                      size: 12.sp,
                                     ),
                                   ),
-                                  SizedBox(
-                                    width: 12,
-                                  ),
+                                  SizedBox(width: 12.w),
                                   Text(
                                     'Cheque Desposited',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: Color(0xFF121212),
-                                      fontSize: 12,
+                                      fontSize: 12.sp,
                                       fontFamily: 'Inter',
                                       fontWeight: FontWeight.w700,
-                                      // height: 0.12,
                                     ),
                                   ),
                                 ],
@@ -144,33 +142,22 @@ class _TransactionState extends State<Transaction> {
                               Row(
                                 children: [
                                   Container(
-                                    height: 17,
-                                    width: 17,
-                                    // padding: const EdgeInsets.all(8),
-                                    // decoration: ShapeDecoration(
-                                    //   color: Colors.green,
-                                    //   shape: OvalBorder(
-                                    //     side: BorderSide(
-                                    //         width: 2, color: Colors.green),
-                                    //   ),
-                                    // ),
+                                    height: 17.h,
+                                    width: 17.w,
                                     child: VerticalDivider(
-                                      thickness: 2,
+                                      thickness: 2.w,
                                       color: Colors.green,
                                     ),
                                   ),
-                                  SizedBox(
-                                    width: 12,
-                                  ),
+                                  SizedBox(width: 12.w),
                                   Text(
                                     'Reference: 234567891238123',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: Color(0xFF121212),
-                                      fontSize: 12,
+                                      fontSize: 12.sp,
                                       fontFamily: 'Inter',
                                       fontWeight: FontWeight.w400,
-                                      // height: 0.12,
                                     ),
                                   ),
                                 ],
@@ -179,83 +166,80 @@ class _TransactionState extends State<Transaction> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   Container(
-                                    height: 17,
-                                    width: 17,
-                                    child: Column(children: [
-                                      Container(
-                                        height: 8.5,
-                                        width: 8.5,
-                                        child: VerticalDivider(
-                                          thickness: 2,
-                                          color: Colors.green,
+                                    height: 17.h,
+                                    width: 17.w,
+                                    child: Column(
+                                      children: [
+                                        Container(
+                                          height: 8.5.h,
+                                          width: 8.5.w,
+                                          child: VerticalDivider(
+                                            thickness: 2.w,
+                                            color: Colors.green,
+                                          ),
                                         ),
-                                      ),
-                                      Container(
-                                        height: 8.5,
-                                        width: 8.5,
-                                        child: VerticalDivider(
-                                          thickness: 2,
-                                          color: Colors.yellow,
+                                        Container(
+                                          height: 8.5.h,
+                                          width: 8.5.w,
+                                          child: VerticalDivider(
+                                            thickness: 2.w,
+                                            color: Colors.yellow,
+                                          ),
                                         ),
-                                      ),
-                                    ]),
+                                      ],
+                                    ),
                                   ),
-                                  SizedBox(
-                                    width: 12,
-                                  ),
+                                  SizedBox(width: 12.w),
                                   Text(
                                     '25 12 2024 . 12:02 PM',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: Color(0xFF121212),
-                                      fontSize: 12,
+                                      fontSize: 12.sp,
                                       fontFamily: 'Inter',
                                       fontWeight: FontWeight.w400,
-                                      // height: 0.12,
                                     ),
                                   ),
                                 ],
                               ),
                               SizedBox(
-                                height: 12,
+                                height: 12.h,
                                 child: Row(
                                   children: [
                                     Container(
-                                        height: 17,
-                                        width: 17,
-                                        child: VerticalDivider(
-                                          thickness: 2,
-                                          color: Colors.yellow,
-                                        ))
+                                      height: 17.h,
+                                      width: 17.w,
+                                      child: VerticalDivider(
+                                        thickness: 2.w,
+                                        color: Colors.yellow,
+                                      ),
+                                    )
                                   ],
                                 ),
                               ),
                               Row(
                                 children: [
                                   Container(
-                                    height: 17,
-                                    width: 17,
-                                    padding: const EdgeInsets.all(8),
+                                    height: 17.h,
+                                    width: 17.w,
+                                    padding: EdgeInsets.all(8.w),
                                     decoration: ShapeDecoration(
                                       color: Colors.white,
                                       shape: OvalBorder(
                                         side: BorderSide(
-                                            width: 2, color: Colors.yellow),
+                                            width: 2.w, color: Colors.yellow),
                                       ),
                                     ),
                                   ),
-                                  SizedBox(
-                                    width: 12,
-                                  ),
+                                  SizedBox(width: 12.w),
                                   Text(
                                     'Waiting for Approval',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: Color(0xFF121212),
-                                      fontSize: 12,
+                                      fontSize: 12.sp,
                                       fontFamily: 'Inter',
                                       fontWeight: FontWeight.w700,
-                                      // height: 0.12,
                                     ),
                                   ),
                                 ],
@@ -269,226 +253,137 @@ class _TransactionState extends State<Transaction> {
                       height: 16,
                     ),
                     Container(
-                      // width: 350,
-                      // height: 261,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 18),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 20.w, vertical: 18.h),
                       decoration: ShapeDecoration(
                         color: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(16.r),
                         ),
                         shadows: [
                           BoxShadow(
                             color: Color(0x07000000),
-                            blurRadius: 8,
-                            offset: Offset(0, 9),
-                            spreadRadius: 0,
+                            blurRadius: 8.r,
+                            offset: Offset(0, 9.h),
                           ),
                           BoxShadow(
                             color: Color(0x07000000),
-                            blurRadius: 3,
-                            offset: Offset(0, 2),
-                            spreadRadius: 0,
+                            blurRadius: 3.r,
+                            offset: Offset(0, 2.h),
                           )
                         ],
                       ),
                       child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            width: double.infinity,
-                            // height: 94,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: double.infinity,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 13,
-                                                      vertical: 4),
-                                              decoration: ShapeDecoration(
-                                                color: Color(0xFFF5F5F5),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(80),
-                                                ),
-                                              ),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                children: [
-                                                  Text(
-                                                    'BE123490',
-                                                    style: GoogleFonts.inter(
-                                                      color: Color(0xFF121212),
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      // height: 0.11,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        '28/03/2024',
-                                        style: GoogleFonts.inter(
-                                          color: Color(0xFF121212),
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          // height: 0.11,
-                                        ),
-                                      ),
-                                    ],
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 13.w, vertical: 4.h),
+                                decoration: ShapeDecoration(
+                                  color: Color(0xFFF5F5F5),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(80.r),
                                   ),
                                 ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  '1,000,000',
+                                child: Text(
+                                  'BE123490',
                                   style: GoogleFonts.inter(
-                                    color: Color(0xFF333333),
-                                    fontSize: 48,
-                                    // fontFamily: 'Inter',
-                                    fontWeight: FontWeight.w400,
-                                    // height: 0,
+                                    color: Color(0xFF121212),
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
-                              ],
+                              ),
+                              Text(
+                                '28/03/2024',
+                                style: GoogleFonts.inter(
+                                  color: Color(0xFF121212),
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 6.h),
+                          Text(
+                            '1,000,000',
+                            style: GoogleFonts.inter(
+                              color: Color(0xFF333333),
+                              fontSize: 48.sp,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
-                          const SizedBox(height: 25),
-                          Container(
-                            width: double.infinity,
-                            // height: 106,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: double.infinity,
-                                  // height: 74,
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'MUSHTAQ AHMED',
-                                        style: GoogleFonts.roboto(
-                                          color: Color(0xFF121212),
-                                          fontSize: 18,
-                                          // fontFamily: 'Roboto',
-                                          fontWeight: FontWeight.w600,
-                                          // height: 0.08,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      SizedBox(
-                                        width: double.infinity,
-                                        child: Text(
-                                          'PK52ODBK0000107000222153',
-                                          style: GoogleFonts.inter(
-                                            color: Color(0xFF777777),
-                                            fontSize: 16,
-                                            // fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w400,
-                                            // height: 0.09,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      SizedBox(
-                                        width: double.infinity,
-                                        child: Text(
-                                          'Faysal Bank',
-                                          style: GoogleFonts.inter(
-                                            color: Color(0xFF777777),
-                                            fontSize: 16,
-                                            // fontFamily: 'Inter',
-                                            fontWeight: FontWeight.w400,
-                                            // height: 0.09,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                          SizedBox(height: 25.h),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'MUSHTAQ AHMED',
+                                style: GoogleFonts.roboto(
+                                  color: Color(0xFF121212),
+                                  fontSize: 18.sp,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                const SizedBox(height: 12),
-                                Text("582521d360540506b005067901ad234",
-                                    style: TextStyle(
-                                      fontFamily: 'MICR',
-                                      fontSize: SizeConfig.resizeFont(15),
-                                      fontWeight: FontWeight.w600,
-                                      color: UtilsColors.gray2,
-                                    )),
-                              ],
-                            ),
+                              ),
+                              SizedBox(height: 2.h),
+                              Text(
+                                'PK52ODBK0000107000222153',
+                                style: GoogleFonts.inter(
+                                  color: Color(0xFF777777),
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              SizedBox(height: 2.h),
+                              Text(
+                                'Faysal Bank',
+                                style: GoogleFonts.inter(
+                                  color: Color(0xFF777777),
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
                     SizedBox(
-                      height: SizeConfig.resizeHeight(5),
+                      height: 20.h,
                     ),
                     Image.asset(
                       "assets/icons/south.png",
-                      width: SizeConfig.resizeWidth(4),
+                      width: 15.w,
                     ),
                     SizedBox(
-                      height: SizeConfig.resizeHeight(5),
+                      height: 20.h,
                     ),
-                    buildAccountsRow(context, 0, "Naveed Tejani",
-                        "PK23HABB000123455671256", "Gizri Sultan Branch", () {
-                      // Navigator.push(
-                      //   context,
-                      //   Helper.createRoute(const Cheque()),
-                      // );
-                    }),
+                    buildAccountsRow(
+                      context,
+                      0,
+                      "Naveed Tejani",
+                      "PK23HABB000123455671256",
+                      "Gizri Sultan Branch",
+                      () {},
+                    ),
+                    // Expanded(child: Container()),
                     SizedBox(
-                      height: 16,
+                      height: 16.h,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
-                          width: 44,
-                          height: 44,
-                          padding: const EdgeInsets.all(10),
+                          width: 42.w,
+                          height: 44.h,
+                          padding: const EdgeInsets.all(12),
                           decoration: ShapeDecoration(
                             color: Colors.white,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(180),
+                              borderRadius: BorderRadius.circular(180.r),
                             ),
                             shadows: [
                               BoxShadow(
@@ -499,34 +394,24 @@ class _TransactionState extends State<Transaction> {
                               )
                             ],
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(3),
-                                clipBehavior: Clip.antiAlias,
-                                decoration: BoxDecoration(),
-                                child: Image.asset(
-                                  "assets/icons/share.png",
-                                  fit: BoxFit.cover,
-                                ),
-                              )
-                            ],
+                          child: Image.asset(
+                            width: 18.w,
+                            height: 18.h,
+                            "assets/icons/share.png",
+                            fit: BoxFit.contain,
                           ),
                         ),
                         SizedBox(
-                          width: 20,
+                          width: 20.w,
                         ),
                         Container(
-                          width: 44,
-                          height: 44,
+                          width: 42.w,
+                          height: 44.h,
                           padding: const EdgeInsets.all(10),
                           decoration: ShapeDecoration(
                             color: Colors.white,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(180),
+                              borderRadius: BorderRadius.circular(80.r),
                             ),
                             shadows: [
                               BoxShadow(
@@ -537,59 +422,46 @@ class _TransactionState extends State<Transaction> {
                               )
                             ],
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(3),
-                                clipBehavior: Clip.antiAlias,
-                                decoration: BoxDecoration(),
-                                child: Image.asset(
-                                  "assets/icons/download.png",
-                                  fit: BoxFit.cover,
-                                ),
-                              )
-                            ],
+                          child: Image.asset(
+                            width: 18.w,
+                            height: 18.h,
+                            "assets/icons/download.png",
+                            fit: BoxFit.contain,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 4,
-                    ),
-                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(
-                        'Powered by',
-                        style: TextStyle(
-                          color: Color(0xFF121212),
-                          fontSize: 10,
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w400,
-                          // height: 0.08,
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 0.0),
-                            child: Image.asset(
-                              'assets/icons/nift.png',
-                              width: SizeConfig.resizeWidth(10),
-                              height: SizeConfig.resizeHeight(10),
-                              fit: BoxFit.contain,
-                            ),
+                    SizedBox(height: 45.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Powered by',
+                          style: TextStyle(
+                            color: Color(0xFF121212),
+                            fontSize: 10.sp,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w400,
                           ),
-                          Container(
-                            height: 8,
-                          )
-                        ],
-                      )
-                    ]),
+                        ),
+                        SizedBox(width: 5.w),
+                        Column(
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(bottom: 0.h),
+                              child: Image.asset(
+                                'assets/icons/nift.png',
+                                width: 41.w,
+                                height: 18.h,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                            SizedBox(height: 8.h),
+                          ],
+                        )
+                      ],
+                    ),
+                    // SizedBox(height: 5.h),
                   ],
                 ),
               ),

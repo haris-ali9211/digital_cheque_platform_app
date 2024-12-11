@@ -1,5 +1,6 @@
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/helper.dart';
@@ -35,7 +36,7 @@ class _AccountState extends State<Account> {
               icon: Icon(
                 Icons.chevron_left,
                 color: Colors.black,
-                size: 30,
+                size: 30.sp, // Responsive icon size
               ),
               onPressed: () {
                 Navigator.of(context).pop();
@@ -43,13 +44,13 @@ class _AccountState extends State<Account> {
             ),
             Image.asset(
               'assets/icons/meezanBank.png',
-              width: 136, //SizeConfig.resizeWidth(40),
-              height: 40.8, //SizeConfig.resizeHeight(40),
+              width: 136.w, // Dynamic width
+              height: 40.8.h, // Dynamic height
               fit: BoxFit.contain,
             ),
             Spacer(),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
@@ -58,8 +59,8 @@ class _AccountState extends State<Account> {
                 child: IconButton(
                   icon: Image.asset(
                     'assets/icons/home.png',
-                    width: 20, //SizeConfig.resizeWidth(5),
-                    height: 20, //SizeConfig.resizeHeight(5),
+                    width: 20.w, // Dynamic width
+                    height: 20.h, // Dynamic height
                     fit: BoxFit.contain,
                   ),
                   onPressed: () {
@@ -74,27 +75,25 @@ class _AccountState extends State<Account> {
             ),
           ],
         ),
-        body:Padding(
-          padding:
-          EdgeInsets.only(right: 20.0, left: 20.0,
-            // top: appBarHeight * 1.8
-          ),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                  padding: const EdgeInsets.only(bottom: 20.0, top:11),
-                  child: SizedBox(
-                    width: MediaQuery.of(context).size.width / 1.4,
-                    child: Text(
-                      "Select your Account to Deposit",
-                      style: GoogleFonts.roboto(
-                        fontSize: 30,
-                        fontWeight: FontWeight.w700,
-                        height: 35 / 30,
-                      ),
+                padding: EdgeInsets.only(bottom: 20.h, top: 11.h),
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width / 1.4,
+                  child: Text(
+                    "Select your Account to Deposit",
+                    style: GoogleFonts.roboto(
+                      fontSize: 30.sp, // Dynamic font size
+                      fontWeight: FontWeight.w700,
+                      height: 35 / 30,
                     ),
-                  )),
+                  ),
+                ),
+              ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -105,46 +104,53 @@ class _AccountState extends State<Account> {
                           0,
                           "Naveed Tejani/Naushaba Rajput",
                           "PK23HABB000123455671256",
-                          "Gizri Sultan Branch", () {
-                        Navigator.push(
-                          context,
-                          Helper.createRoute(const Cheque()),
-                        );
-                      }),
-                      SizedBox(height: SizeConfig.resizeHeight(4)),
+                          "Gizri Sultan Branch",
+                              () {
+                            Navigator.push(
+                              context,
+                              Helper.createRoute(const Cheque()),
+                            );
+                          }),
+                      SizedBox(height: 18.h), // Dynamic height
                       buildAccountsRow(
                           context,
                           1,
                           "Ahmed Abbas/Naveed Tejani",
-                          "PK23MEZN000123455671256", "P.E.C.H.S. Branch", () {
-                        Navigator.push(
-                          context,
-                          Helper.createRoute(const Cheque()),
-                        );
-                      }),
-                      SizedBox(height: SizeConfig.resizeHeight(4)),
+                          "PK23MEZN000123455671256",
+                          "P.E.C.H.S. Branch",
+                              () {
+                            Navigator.push(
+                              context,
+                              Helper.createRoute(const Cheque()),
+                            );
+                          }),
+                      SizedBox(height: 18.h), // Dynamic height
                       buildAccountsRow(
                           context,
                           2,
                           "Naveed Tejani",
-                          "PK23MEZN000123455671256", "DHA Phase V Branch", () {
-                        Navigator.push(
-                          context,
-                          Helper.createRoute(const Cheque()),
-                        );
-                      }),
-                      SizedBox(height: SizeConfig.resizeHeight(4)),
+                          "PK23MEZN000123455671256",
+                          "DHA Phase V Branch",
+                              () {
+                            Navigator.push(
+                              context,
+                              Helper.createRoute(const Cheque()),
+                            );
+                          }),
+                      SizedBox(height: 18.h), // Dynamic height
                       buildAccountsRow(
                           context,
                           3,
                           "Naveed Tejani",
-                          "PK23MEZN000123455671256", "Tipu Sultan Branch", () {
-                        Navigator.push(
-                          context,
-                          Helper.createRoute(const Cheque()),
-                        );
-                      }),
-                      SizedBox(height: SizeConfig.resizeHeight(15)),
+                          "PK23MEZN000123455671256",
+                          "Tipu Sultan Branch",
+                              () {
+                            Navigator.push(
+                              context,
+                              Helper.createRoute(const Cheque()),
+                            );
+                          }),
+                      SizedBox(height: 18.h), // Dynamic height
                     ],
                   ),
                 ),
@@ -152,7 +158,7 @@ class _AccountState extends State<Account> {
             ],
           ),
         ),
-      )
+      ),
     );
   }
 }

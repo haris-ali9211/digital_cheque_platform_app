@@ -2,6 +2,7 @@ import 'package:digital_cheque_platform/screen/splash.dart';
 import 'package:digital_cheque_platform/utils/static_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,23 +13,30 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Digital Cheque',
-      debugShowCheckedModeBanner: false,
-      scaffoldMessengerKey: StaticData.rootScaffoldMessengerKey,
-      theme: ThemeData(
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-        primaryColor: Color(0xFFFFFFFF),
-        inputDecorationTheme: buildInputDecorationTheme(),
-        colorScheme: ColorScheme.fromSwatch()
-            .copyWith(secondary: Color(0xFF4A48FE)),
-        appBarTheme: buildAppBarTheme(),
-        fontFamily: 'OpenSans',
-      ),
-      home: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: SplashScreen(),
-      ),
+    return  ScreenUtilInit(
+      designSize: const Size(390, 844), // iPhone 13 / 14 design size
+      minTextAdapt: true, // Adapt text to smaller screens
+      splitScreenMode: true, // Handles split screen on tablets
+      builder: (context, child) {
+        return MaterialApp(
+          title: 'Digital Cheque',
+          debugShowCheckedModeBanner: false,
+          scaffoldMessengerKey: StaticData.rootScaffoldMessengerKey,
+          theme: ThemeData(
+            visualDensity: VisualDensity.adaptivePlatformDensity,
+            primaryColor: Color(0xFFFFFFFF),
+            inputDecorationTheme: buildInputDecorationTheme(),
+            colorScheme: ColorScheme.fromSwatch()
+                .copyWith(secondary: Color(0xFF4A48FE)),
+            appBarTheme: buildAppBarTheme(),
+            fontFamily: 'OpenSans',
+          ),
+          home: Scaffold(
+            backgroundColor: Colors.transparent,
+            body: SplashScreen(),
+          ),
+        );;
+      },
     );
   }
 }
