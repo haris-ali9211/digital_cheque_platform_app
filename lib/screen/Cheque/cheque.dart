@@ -1,9 +1,10 @@
+import 'dart:io';
+
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-// import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
+import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
 
 import '../../utils/helper.dart';
 import '../../utils/styles.dart';
@@ -17,11 +18,102 @@ class Cheque extends StatefulWidget {
   State<Cheque> createState() => _ChequeState();
 }
 
+DocumentScannerOptions documentOptions = DocumentScannerOptions(
+  documentFormat: DocumentFormat.jpeg, // set output document format
+  mode: ScannerMode.base, // to control what features are enabled
+  pageLimit: 1, // setting a limit to the number of pages scanned
+  isGalleryImport: false, // importing from the photo gallery
+);
+
 class _ChequeState extends State<Cheque> {
+  Map<String, dynamic> chequeImages = {};
+
+  void showToast(
+      {required BuildContext? context,
+      required String message,
+      IconData? icon,
+      Color? primaryColor}) {
+    Helper.showToast(
+        context: context,
+        message: message,
+        icon: icon,
+        primaryColor: primaryColor);
+  }
+
+  Future<void> captureFirstImage() async {
+    try {
+      final scanner = DocumentScanner(options: documentOptions);
+
+      final frontImage = await scanner.scanDocument();
+      if (frontImage.images.isNotEmpty) {
+        setState(() {
+          chequeImages = {
+            'front': frontImage.images.first,
+          };
+        });
+        showToast(
+          context: null,
+          message: 'Front Side Cheque Captured',
+          icon: Icons.check_circle,
+        );
+      } else {
+        showToast(
+          context: null,
+          message: 'Failed to capture cheque image',
+          icon: Icons.error,
+          primaryColor: Colors.red,
+        );
+      }
+    } catch (e) {
+      print("Error in document scanner: $e");
+      showToast(
+        context: context,
+        message: 'An error occurred during scanning',
+        icon: Icons.error,
+        primaryColor: Colors.red,
+      );
+    }
+  }
+
+  // Function to handle the second image capture
+  Future<void> captureSecondImage() async {
+    try {
+      final scanner = DocumentScanner(options: documentOptions);
+
+      final backImage = await scanner.scanDocument();
+      if (backImage?.images.isNotEmpty ?? false) {
+        setState(() {
+          chequeImages = {
+            ...chequeImages,
+            'back': backImage.images.first,
+          };
+        });
+        showToast(
+          context: null,
+          message: 'Back Side Cheque Captured',
+          icon: Icons.check_circle,
+        );
+      } else {
+        showToast(
+          context: null,
+          message: 'Failed to capture image',
+          icon: Icons.error,
+          primaryColor: Colors.red,
+        );
+      }
+    } catch (e) {
+      print("Error in document scanner: $e");
+      showToast(
+        context: null,
+        message: 'An error occurred during scanning',
+        icon: Icons.error,
+        primaryColor: Colors.red,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Initialize ScreenUtil
-
     return GradientBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
@@ -36,7 +128,7 @@ class _ChequeState extends State<Cheque> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Capture Cheque \nFront Side",
+                    "Capture Cheque \n${chequeImages.length == 0 ? "Front" : "Back"} Side",
                     style: GoogleFonts.roboto(
                       fontSize: 30.sp, // Adapted font size
                       fontWeight: FontWeight.w700,
@@ -56,7 +148,8 @@ class _ChequeState extends State<Cheque> {
                         border: Border.all(
                           color: Colors.grey.withOpacity(0.4),
                         ),
-                        borderRadius: BorderRadius.circular(18.r), // Adapted border radius
+                        borderRadius: BorderRadius.circular(
+                            18.r), // Adapted border radius
                       ),
                       child: Container(
                         height: 1.sh, // Full screen height
@@ -65,10 +158,12 @@ class _ChequeState extends State<Cheque> {
                           children: [
                             Expanded(
                               child: Container(
-                                padding: EdgeInsets.all(20.w), // Adapted padding
+                                padding: EdgeInsets.all(20.w),
+                                // Adapted padding
                                 decoration: BoxDecoration(
                                   color: UtilsColors.lightGray,
-                                  borderRadius: BorderRadius.circular(12.r), // Adapted border radius
+                                  borderRadius: BorderRadius.circular(
+                                      12.r), // Adapted border radius
                                 ),
                               ),
                             ),
@@ -144,7 +239,8 @@ class _ChequeState extends State<Cheque> {
             ),
             Spacer(),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w), // Adapted padding
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              // Adapted padding
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
@@ -161,7 +257,7 @@ class _ChequeState extends State<Cheque> {
                     Navigator.pushAndRemoveUntil(
                       context,
                       Helper.createRoute(const Service()),
-                          (route) => false,
+                      (route) => false,
                     );
                   },
                 ),
@@ -177,10 +273,27 @@ class _ChequeState extends State<Cheque> {
             ),
             child: ElevatedButton(
               onPressed: () async {
-                Navigator.push(
-                  context,
-                  Helper.createRoute(const ReviewCheque()),
-                );
+                if (Platform.isIOS) {
+                  Helper.showToast(
+                      icon: Icons.error,
+                      primaryColor: Colors.red,
+                      context: context,
+                      message: "This feature is not available on IOS");
+                } else {
+                  if (chequeImages['front'] == null) {
+                    captureFirstImage();
+                  } else if (chequeImages['back'] == null) {
+                    captureSecondImage();
+                  } else if (chequeImages['front'] != null &&
+                      chequeImages['back'] != null) {
+                    Navigator.push(
+                      context,
+                      Helper.createRoute(ReviewCheque(
+                        chequeDetails: chequeImages,
+                      )),
+                    );
+                  }
+                }
               },
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.symmetric(
@@ -188,7 +301,8 @@ class _ChequeState extends State<Cheque> {
                 ),
                 backgroundColor: UtilsColors.primary,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r), // Adapted border radius
+                  borderRadius:
+                      BorderRadius.circular(12.r), // Adapted border radius
                 ),
               ),
               child: Text(

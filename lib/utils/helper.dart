@@ -1,5 +1,7 @@
+import 'package:digital_cheque_platform/utils/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:toastification/toastification.dart';
 
 class Helper {
 
@@ -19,6 +21,29 @@ class Helper {
           ? title
           : null,
       actions: actions ?? [],
+    );
+  }
+
+  static void showToast({
+    required BuildContext? context,
+    required String message,
+    String? description,
+    IconData? icon = Icons.check,
+    Color? primaryColor,
+    Duration autoCloseDuration = const Duration(seconds: 5),
+  }) {
+    toastification.show(
+      title: Text(message),
+      description: description != null ? Text(description) : null,
+      autoCloseDuration: autoCloseDuration,
+      context: context,
+      type: ToastificationType.success,
+      style: ToastificationStyle.fillColored,
+      alignment: Alignment.topCenter,
+      direction: TextDirection.ltr,
+      icon: Icon(icon),
+      showIcon: true, // show or hide the icon
+      primaryColor: primaryColor,
     );
   }
 
