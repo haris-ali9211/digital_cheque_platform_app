@@ -4,13 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/helper.dart';
-import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
 import '../Accounts/Component/widgets.dart';
 import '../gradientBackground.dart';
 
 class Transaction extends StatefulWidget {
-  const Transaction({super.key});
+  const Transaction({super.key, this.extractedMicr, this.extractedAmount});
+
+  final String? extractedAmount;
+  final String? extractedMicr;
 
   @override
   State<Transaction> createState() => _TransactionState();
@@ -309,7 +311,7 @@ class _TransactionState extends State<Transaction> {
                           ),
                           SizedBox(height: 6.h),
                           Text(
-                            '1,000,000',
+                            widget.extractedAmount ?? '1,000,000',
                             style: GoogleFonts.inter(
                               color: Color(0xFF333333),
                               fontSize: 48.sp,
@@ -346,6 +348,22 @@ class _TransactionState extends State<Transaction> {
                                   fontWeight: FontWeight.w400,
                                 ),
                               ),
+                              SizedBox(height: 2.h),
+                              widget.extractedMicr == null
+                                  ? Text("582521d360540506b005067901ad234",
+                                      style: TextStyle(
+                                        fontFamily: 'MICR',
+                                        fontSize: 18.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: UtilsColors.gray2,
+                                      ))
+                                  : Text(widget.extractedMicr ?? "",
+                                      style: TextStyle(
+                                        // fontFamily: 'MICR',
+                                        fontSize: 13.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: UtilsColors.gray2,
+                                      )),
                             ],
                           ),
                         ],

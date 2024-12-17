@@ -273,27 +273,27 @@ class _ChequeState extends State<Cheque> {
             ),
             child: ElevatedButton(
               onPressed: () async {
-                if (Platform.isIOS) {
-                  Helper.showToast(
-                      icon: Icons.error,
-                      primaryColor: Colors.red,
-                      context: context,
-                      message: "This feature is not available on IOS");
-                } else {
-                  if (chequeImages['front'] == null) {
-                    captureFirstImage();
-                  } else if (chequeImages['back'] == null) {
-                    captureSecondImage();
-                  } else if (chequeImages['front'] != null &&
-                      chequeImages['back'] != null) {
-                    Navigator.push(
-                      context,
-                      Helper.createRoute(ReviewCheque(
-                        chequeDetails: chequeImages,
-                      )),
-                    );
-                  }
-                }
+                // if (Platform.isIOS) {
+                //   Helper.showToast(
+                //       icon: Icons.error,
+                //       primaryColor: Colors.red,
+                //       context: context,
+                //       message: "This feature is not available on IOS");
+                // } else {
+                //   if (chequeImages['front'] == null) {
+                //     captureFirstImage();
+                //   } else if (chequeImages['back'] == null) {
+                //     captureSecondImage();
+                //   } else if (chequeImages['front'] != null &&
+                //       chequeImages['back'] != null) {
+                //     Navigator.push(
+                //       context,
+                //       Helper.createRoute(ReviewCheque(
+                //         chequeDetails: chequeImages,
+                //       )),
+                //     );
+                //   }
+                // }
               },
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.symmetric(

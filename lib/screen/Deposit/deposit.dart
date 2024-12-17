@@ -12,7 +12,9 @@ import '../Transactions/transaction.dart';
 import '../gradientBackground.dart';
 
 class Deposit extends StatefulWidget {
-  const Deposit({super.key});
+  const Deposit({super.key, this.extractedAmount, this.extractedMicr});
+  final String? extractedAmount;
+  final String? extractedMicr;
 
   @override
   State<Deposit> createState() => _DepositState();
@@ -167,7 +169,7 @@ class _DepositState extends State<Deposit> {
                                 ),
                                 SizedBox(height: 6.h),
                                 Text(
-                                  '1,000,000',
+                                  widget.extractedAmount ??'1,000,000' ,
                                   style: GoogleFonts.inter(
                                     color: Color(0xFF333333),
                                     fontSize: 48.sp,
@@ -247,7 +249,10 @@ class _DepositState extends State<Deposit> {
                     Future.delayed(const Duration(milliseconds: 500), () {
                       Navigator.push(
                         context,
-                        Helper.createRoute(const Transaction()),
+                        Helper.createRoute( Transaction(
+                          extractedAmount: widget.extractedAmount,
+                          extractedMicr: widget.extractedMicr,
+                        )),
                       );
                     });
                   });

@@ -12,7 +12,10 @@ import '../../utils/styles.dart';
 import '../gradientBackground.dart';
 
 class ChequeDetails extends StatefulWidget {
-  const ChequeDetails({super.key});
+  const ChequeDetails({super.key, this.extractedMicr, this.extractedAmount});
+
+  final String? extractedMicr;
+  final String? extractedAmount;
 
   @override
   State<ChequeDetails> createState() => _ChequeDetailsState();
@@ -25,7 +28,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
   @override
   void initState() {
     super.initState();
-    _textController = TextEditingController();
+    _textController = TextEditingController(text: widget.extractedAmount );
     _focusNode = FocusNode();
   }
 
@@ -157,7 +160,10 @@ class _ChequeDetailsState extends State<ChequeDetails> {
           padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
           child: ElevatedButton(
             onPressed: () {
-              Navigator.push(context, Helper.createRoute(const Deposit()));
+              Navigator.push(context, Helper.createRoute( Deposit(
+                extractedMicr: widget.extractedMicr,
+                extractedAmount: _textController.text,
+              )));
             },
             style: ElevatedButton.styleFrom(
               padding: EdgeInsets.symmetric(vertical: 16.h),

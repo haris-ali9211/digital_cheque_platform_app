@@ -1,12 +1,12 @@
 enum APIPath {
-  getUserDetails
+  processCheque,
 }
 
 class ApiPathHelper {
   static String getValue(APIPath path) {
     switch (path) {
-      case APIPath.getUserDetails:
-        return "/user-details";
+      case APIPath.processCheque:
+        return "/process-cheque/";
       default:
         return "";
     }

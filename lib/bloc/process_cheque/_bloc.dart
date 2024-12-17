@@ -1,0 +1,44 @@
+import 'dart:io';
+
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+
+import '../../repository/processCheque.dart';
+import '_state_model.dart';
+
+part '_event.dart';
+
+part '_state.dart';
+
+class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
+  ProcessChequeBloc({
+    required ProcessChequeRepository processChequeRepository,
+  })  : _processChequeRepository = processChequeRepository,
+        super(ProcessChequeInitial()) {
+    on<ProcessCheque>(_onProcessCheque);
+  }
+
+  final ProcessChequeRepository _processChequeRepository;
+
+  Future<void> _onProcessCheque(
+      ProcessCheque event, Emitter<ProcessChequeState> emit) async {
+    try {
+
+      emit(ProcessChequeStateLoading(
+          processChequeStateModel: state.processChequeStateModel));
+
+      final chequeData =
+          await _processChequeRepository.processCheque(event.file);
+
+      emit(ProcessChequeStateLoaded(
+          processChequeStateModel:
+              state.processChequeStateModel.copyWith(chequeData: chequeData)));
+      
+    } catch (e) {
+      emit(ProcessChequeStateFailed(
+          processChequeStateModel: state.processChequeStateModel.copyWith(
+        errorMessage: e.toString(),
+      )));
+    }
+  }
+}

@@ -1,14 +1,17 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:digital_cheque_platform/screen/ChequeDetails/ChequeDetails.dart';
+import 'package:digital_cheque_platform/model/chequeData.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:rive/rive.dart' as Rive;
 
+import '../../../repository/processCheque.dart';
 import '../../../utils/helper.dart';
 import '../../../utils/styles.dart';
+import '../../ChequeDetails/ChequeDetails.dart';
 import '../../gradientBackground.dart';
 
 class ReviewCheque extends StatefulWidget {
@@ -20,9 +23,21 @@ class ReviewCheque extends StatefulWidget {
   State<ReviewCheque> createState() => _ReviewChequeState();
 }
 
+Widget riveSuccessAnimation(BuildContext context) {
+  return Container(
+    height: 200,
+    // color: Colors.white,
+    child: Rive.RiveAnimation.asset(
+      'assets/animation/loading.riv',
+    ),
+  );
+}
+
 class _ReviewChequeState extends State<ReviewCheque> {
   bool showBlurBackground = false;
+  bool isLoading = false;
   int currentImageIndex = 0; // 0 -> front image, 1 -> back image
+  ChequeData? chequeExtractedData;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +51,52 @@ class _ReviewChequeState extends State<ReviewCheque> {
 
     List imagesFile = [frontImageFile, backImageFile];
     File? currentImageFile = imagesFile[currentImageIndex];
+
+    String? extractNumberFromText(String? extractedText) {
+      if (extractedText == null || extractedText.isEmpty) {
+        print("No text found");
+        return "";
+      }
+
+      // Regular expression to match numbers (with optional commas and decimals)
+      final RegExp numberRegex = RegExp(r'\d{1,3}(?:,\d{3})*(?:\.\d+)?');
+
+      // Find the first match in the text
+      final match = numberRegex.firstMatch(extractedText);
+
+      if (match != null) {
+        print("Extracted number: ${match.group(0)}");
+        return match.group(0);
+      } else {
+        print("No number found");
+        return "";
+      }
+    }
+
+    Future<void> processCheque() async {
+      setState(() {
+        isLoading = true;
+      });
+      if (frontImageFile != null) {
+        final response = await ProcessChequeRepository().processCheque(frontImageFile);
+        setState(() {
+          chequeExtractedData = response;
+        });
+      }
+      setState(() {
+        isLoading = false;
+      });
+
+      Future.delayed(const Duration(milliseconds: 500), () {
+        String extractedAmount = extractNumberFromText(chequeExtractedData?.chequeAmountNumbers.extractedText) ?? '';
+        Navigator.push(
+            context, Helper.createRoute( ChequeDetails(
+          extractedAmount: extractedAmount,
+          extractedMicr: chequeExtractedData?.chequeMicr.extractedText ?? "",
+        )));
+      });
+    }
+
 
     return GradientBackground(
       child: Stack(
@@ -312,8 +373,8 @@ class _ReviewChequeState extends State<ReviewCheque> {
                 // Adapted padding
                 child: ElevatedButton(
                   onPressed: () async {
-                    Navigator.push(
-                        context, Helper.createRoute(const ChequeDetails()));
+                    processCheque();
+
                   },
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -335,7 +396,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
               ),
             ),
           ),
-          if (showBlurBackground)
+          if (showBlurBackground || isLoading)
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20.r),
@@ -481,7 +542,14 @@ class _ReviewChequeState extends State<ReviewCheque> {
                   )
                 ],
               ),
-            )
+            ),
+
+          if (isLoading)
+            Positioned(
+              child: Center(
+                child: riveSuccessAnimation(context),
+              ),
+            ),
         ],
       ),
     );
