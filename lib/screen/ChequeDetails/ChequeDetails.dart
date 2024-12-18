@@ -1,21 +1,21 @@
 import 'package:digital_cheque_platform/screen/Deposit/deposit.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
+import '../../bloc/process_cheque/_bloc.dart';
 import '../../utils/helper.dart';
-import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
 import '../gradientBackground.dart';
 
 class ChequeDetails extends StatefulWidget {
-  const ChequeDetails({super.key, this.extractedMicr, this.extractedAmount});
-
-  final String? extractedMicr;
-  final String? extractedAmount;
+  const ChequeDetails({
+    super.key,
+  });
 
   @override
   State<ChequeDetails> createState() => _ChequeDetailsState();
@@ -28,7 +28,19 @@ class _ChequeDetailsState extends State<ChequeDetails> {
   @override
   void initState() {
     super.initState();
-    _textController = TextEditingController(text: widget.extractedAmount );
+    final chequeData = context
+        .read<ProcessChequeBloc>()
+        .state
+        .processChequeStateModel
+        .chequeData;
+
+    if (chequeData != null) {
+      String amount = Helper.extractNumberFromText(
+              chequeData.chequeAmountNumbers.extractedText) ??
+          "";
+      _textController = TextEditingController(text: amount);
+    }
+
     _focusNode = FocusNode();
   }
 
@@ -41,6 +53,19 @@ class _ChequeDetailsState extends State<ChequeDetails> {
 
   @override
   Widget build(BuildContext context) {
+
+    final chequeData = context
+        .read<ProcessChequeBloc>()
+        .state
+        .processChequeStateModel
+        .chequeData;
+
+    String amount = Helper.extractNumberFromText(
+        chequeData?.chequeAmountNumbers.extractedText) ?? "";
+
+    print(" amount: $amount");
+
+
 
     String currencyTextInputFormatter(String input) {
       final NumberFormat formatter = NumberFormat("#,##0", "en_US");
@@ -161,7 +186,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
           child: ElevatedButton(
             onPressed: () {
               Navigator.push(context, Helper.createRoute( Deposit(
-                extractedMicr: widget.extractedMicr,
+                extractedMicr: chequeData?.chequeMicr.extractedText,
                 extractedAmount: _textController.text,
               )));
             },

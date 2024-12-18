@@ -1,20 +1,32 @@
+import 'package:digital_cheque_platform/repository/processCheque.dart';
 import 'package:digital_cheque_platform/screen/splash.dart';
 import 'package:digital_cheque_platform/utils/static_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toastification/toastification.dart';
 
+import 'bloc/process_cheque/_bloc.dart';
+
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
+
+  ProcessChequeRepository processChequeRepository = ProcessChequeRepository();
 
   @override
   Widget build(BuildContext context) {
-    return  ScreenUtilInit(
+    return MultiBlocProvider(
+        providers: [
+      BlocProvider<ProcessChequeBloc>(
+          create: (BuildContext context) => ProcessChequeBloc(
+              processChequeRepository: processChequeRepository))
+    ],
+    child: ScreenUtilInit(
       designSize: const Size(390, 844), // iPhone 13 / 14 design size
       minTextAdapt: true, // Adapt text to smaller screens
       splitScreenMode: true, // Handles split screen on tablets
@@ -40,7 +52,7 @@ class MyApp extends StatelessWidget {
           ),
         );
       },
-    );
+    ),);
   }
 }
 

@@ -7,7 +7,6 @@ import '../../repository/processCheque.dart';
 import '_state_model.dart';
 
 part '_event.dart';
-
 part '_state.dart';
 
 class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
@@ -16,9 +15,17 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
   })  : _processChequeRepository = processChequeRepository,
         super(ProcessChequeInitial()) {
     on<ProcessCheque>(_onProcessCheque);
+    on<SelectAccount>(_onSelectAccount);
   }
 
   final ProcessChequeRepository _processChequeRepository;
+
+  Future<void> _onSelectAccount(
+      SelectAccount event, Emitter<ProcessChequeState> emit) async {
+    emit(ProcessChequeStateLoaded(
+        processChequeStateModel: state.processChequeStateModel
+            .copyWith(selectedAccount: event.accountIndex)));
+  }
 
   Future<void> _onProcessCheque(
       ProcessCheque event, Emitter<ProcessChequeState> emit) async {

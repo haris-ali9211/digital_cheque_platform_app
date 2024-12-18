@@ -74,4 +74,26 @@ class Helper {
     );
   }
 
+
+  static String? extractNumberFromText(String? extractedText) {
+    if (extractedText == null || extractedText.isEmpty) {
+      print("No text found");
+      return "";
+    }
+
+    // Regular expression to match numbers (with optional commas and decimals)
+    final RegExp numberRegex = RegExp(r'\d{1,3}(?:,\d{3})*(?:\.\d+)?');
+
+    // Find the first match in the text
+    final match = numberRegex.firstMatch(extractedText);
+
+    if (match != null) {
+      print("Extracted number: ${match.group(0)}");
+      return match.group(0);
+    } else {
+      print("No number found");
+      return "";
+    }
+  }
+
 }

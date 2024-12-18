@@ -1,10 +1,12 @@
+import 'package:digital_cheque_platform/bloc/process_cheque/_bloc.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/helper.dart';
-import '../../utils/size_config.dart';
+import '../../utils/static_data.dart';
 import '../../utils/styles.dart';
 import '../Cheque/cheque.dart';
 import '../gradientBackground.dart';
@@ -95,66 +97,30 @@ class _AccountState extends State<Account> {
                 ),
               ),
               Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      buildAccountsRow(
-                          context,
-                          0,
-                          "Naveed Tejani/Naushaba Rajput",
-                          "PK23HABB000123455671256",
-                          "Gizri Sultan Branch",
-                              () {
-                            Navigator.push(
-                              context,
-                              Helper.createRoute(const Cheque()),
-                            );
-                          }),
-                      SizedBox(height: 18.h), // Dynamic height
-                      buildAccountsRow(
-                          context,
-                          1,
-                          "Ahmed Abbas/Naveed Tejani",
-                          "PK23MEZN000123455671256",
-                          "P.E.C.H.S. Branch",
-                              () {
-                            Navigator.push(
-                              context,
-                              Helper.createRoute(const Cheque()),
-                            );
-                          }),
-                      SizedBox(height: 18.h), // Dynamic height
-                      buildAccountsRow(
-                          context,
-                          2,
-                          "Naveed Tejani",
-                          "PK23MEZN000123455671256",
-                          "DHA Phase V Branch",
-                              () {
-                            Navigator.push(
-                              context,
-                              Helper.createRoute(const Cheque()),
-                            );
-                          }),
-                      SizedBox(height: 18.h), // Dynamic height
-                      buildAccountsRow(
-                          context,
-                          3,
-                          "Naveed Tejani",
-                          "PK23MEZN000123455671256",
-                          "Tipu Sultan Branch",
-                              () {
-                            Navigator.push(
-                              context,
-                              Helper.createRoute(const Cheque()),
-                            );
-                          }),
-                      SizedBox(height: 18.h), // Dynamic height
-                    ],
-                  ),
-                ),
-              ),
+                  child: ListView.separated(
+                shrinkWrap: true,
+                itemCount: StaticData.accounts.length,
+                itemBuilder: (context, index) {
+                  final entry = StaticData.accounts.entries.elementAt(index);
+                  return buildAccountsRow(
+                      context,
+                      entry.key,
+                      entry.value['name'] as String,
+                      entry.value['number'] as String,
+                      entry.value['branch'] as String, () {
+                    context
+                        .read<ProcessChequeBloc>()
+                        .add(SelectAccount(accountIndex: entry.key));
+                    Navigator.push(
+                      context,
+                      Helper.createRoute(const Cheque()),
+                    );
+                  });
+                },
+                separatorBuilder: (context, index) {
+                  return SizedBox(height: 18.h);
+                },
+              )),
             ],
           ),
         ),

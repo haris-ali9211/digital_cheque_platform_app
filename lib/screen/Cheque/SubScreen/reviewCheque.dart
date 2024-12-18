@@ -1,9 +1,11 @@
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:digital_cheque_platform/bloc/process_cheque/_bloc.dart';
 import 'package:digital_cheque_platform/model/chequeData.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rive/rive.dart' as Rive;
@@ -52,52 +54,6 @@ class _ReviewChequeState extends State<ReviewCheque> {
     List imagesFile = [frontImageFile, backImageFile];
     File? currentImageFile = imagesFile[currentImageIndex];
 
-    String? extractNumberFromText(String? extractedText) {
-      if (extractedText == null || extractedText.isEmpty) {
-        print("No text found");
-        return "";
-      }
-
-      // Regular expression to match numbers (with optional commas and decimals)
-      final RegExp numberRegex = RegExp(r'\d{1,3}(?:,\d{3})*(?:\.\d+)?');
-
-      // Find the first match in the text
-      final match = numberRegex.firstMatch(extractedText);
-
-      if (match != null) {
-        print("Extracted number: ${match.group(0)}");
-        return match.group(0);
-      } else {
-        print("No number found");
-        return "";
-      }
-    }
-
-    Future<void> processCheque() async {
-      setState(() {
-        isLoading = true;
-      });
-      if (frontImageFile != null) {
-        final response = await ProcessChequeRepository().processCheque(frontImageFile);
-        setState(() {
-          chequeExtractedData = response;
-        });
-      }
-      setState(() {
-        isLoading = false;
-      });
-
-      Future.delayed(const Duration(milliseconds: 500), () {
-        String extractedAmount = extractNumberFromText(chequeExtractedData?.chequeAmountNumbers.extractedText) ?? '';
-        Navigator.push(
-            context, Helper.createRoute( ChequeDetails(
-          extractedAmount: extractedAmount,
-          extractedMicr: chequeExtractedData?.chequeMicr.extractedText ?? "",
-        )));
-      });
-    }
-
-
     return GradientBackground(
       child: Stack(
         children: [
@@ -112,6 +68,31 @@ class _ReviewChequeState extends State<ReviewCheque> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      BlocListener<ProcessChequeBloc, ProcessChequeState>(
+                          listener: (context, state) {
+                            if (state is ProcessChequeStateLoading) {
+                              setState(() {
+                                isLoading = true;
+                              });
+                            }
+                            if (state is ProcessChequeStateFailed) {
+                              setState(() {
+                                isLoading = false;
+                              });
+                            }
+                            if (state is ProcessChequeStateLoaded) {
+                              setState(() {
+                                isLoading = false;
+                              });
+                              Future.delayed(const Duration(milliseconds: 500),
+                                  () {
+                                Navigator.push(
+                                    context,
+                                    Helper.createRoute(ChequeDetails()));
+                              });
+                            }
+                          },
+                          child: Container()),
                       Text(
                         "Review Cheque \nFront and Back",
                         style: GoogleFonts.roboto(
@@ -373,8 +354,9 @@ class _ReviewChequeState extends State<ReviewCheque> {
                 // Adapted padding
                 child: ElevatedButton(
                   onPressed: () async {
-                    processCheque();
-
+                    context.read<ProcessChequeBloc>().add(
+                          ProcessCheque(file: frontImageFile),
+                        );
                   },
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: 16.h),

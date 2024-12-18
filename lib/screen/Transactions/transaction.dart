@@ -1,9 +1,12 @@
 import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../bloc/process_cheque/_bloc.dart';
 import '../../utils/helper.dart';
+import '../../utils/static_data.dart';
 import '../../utils/styles.dart';
 import '../Accounts/Component/widgets.dart';
 import '../gradientBackground.dart';
@@ -21,6 +24,10 @@ class Transaction extends StatefulWidget {
 class _TransactionState extends State<Transaction> {
   @override
   Widget build(BuildContext context) {
+
+    final accountIndex =
+        context.read<ProcessChequeBloc>().state.processChequeStateModel.selectedAccount;
+
     return GradientBackground(
       child: Scaffold(
           backgroundColor: Colors.transparent,
@@ -382,9 +389,9 @@ class _TransactionState extends State<Transaction> {
                     buildAccountsRow(
                       context,
                       0,
-                      "Naveed Tejani",
-                      "PK23HABB000123455671256",
-                      "Gizri Sultan Branch",
+                      StaticData.accounts[accountIndex]?['name'] ?? "",
+                      StaticData.accounts[accountIndex]?['number'] ?? "",
+                      StaticData.accounts[accountIndex]?['branch'] ?? "",
                       () {},
                     ),
                     // Expanded(child: Container()),

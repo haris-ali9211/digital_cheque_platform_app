@@ -38,3 +38,18 @@ class ProcessChequeStateFailed extends ProcessChequeState {
   ProcessChequeStateFailed({required this.processChequeStateModel})
       : super(processChequeStateModel: processChequeStateModel);
 }
+
+// Select account state
+class SelectAccountStateLoading extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  SelectAccountStateLoading({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}
+
+class SelectAccountStateLoaded extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  SelectAccountStateLoaded({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}

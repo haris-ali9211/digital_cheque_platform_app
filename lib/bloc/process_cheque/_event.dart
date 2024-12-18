@@ -15,3 +15,12 @@ class ProcessCheque extends ProcessChequeEvent {
   @override
   List<Object> get props => [file!];
 }
+
+class SelectAccount extends ProcessChequeEvent {
+  final int? accountIndex;
+
+  const SelectAccount({this.accountIndex});
+
+  @override
+  List<Object> get props => [accountIndex!];
+}

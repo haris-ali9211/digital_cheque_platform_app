@@ -1,5 +1,8 @@
+import 'package:digital_cheque_platform/bloc/process_cheque/_bloc.dart';
 import 'package:digital_cheque_platform/screen/services/services.dart';
+import 'package:digital_cheque_platform/utils/static_data.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rive/rive.dart' as Rive;
@@ -35,6 +38,10 @@ class _DepositState extends State<Deposit> {
 
   @override
   Widget build(BuildContext context) {
+
+    final accountIndex =
+        context.read<ProcessChequeBloc>().state.processChequeStateModel.selectedAccount;
+
 
     return GradientBackground(
       child: Stack(
@@ -222,9 +229,9 @@ class _DepositState extends State<Deposit> {
                           buildAccountsRow(
                             context,
                             0,
-                            "Naveed Tejani",
-                            "PK23HABB000123455671256",
-                            "Gizri Sultan Branch",
+                           StaticData.accounts[accountIndex]?['name'] ?? "",
+                            StaticData.accounts[accountIndex]?['number'] ?? "",
+                            StaticData.accounts[accountIndex]?['branch'] ?? "",
                                 () {},
                           ),
                           SizedBox(height: 30.h),
