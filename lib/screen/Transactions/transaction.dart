@@ -28,6 +28,12 @@ class _TransactionState extends State<Transaction> {
     final accountIndex =
         context.read<ProcessChequeBloc>().state.processChequeStateModel.selectedAccount;
 
+    final chequeData = context
+        .read<ProcessChequeBloc>()
+        .state
+        .processChequeStateModel
+        .chequeDetailsParseWithGPT;
+
     return GradientBackground(
       child: Scaffold(
           backgroundColor: Colors.transparent,
@@ -298,7 +304,7 @@ class _TransactionState extends State<Transaction> {
                                   ),
                                 ),
                                 child: Text(
-                                  'BE123490',
+                                  chequeData?.chequeNumber ?? 'N/A',
                                   style: GoogleFonts.inter(
                                     color: Color(0xFF121212),
                                     fontSize: 14.sp,
@@ -307,7 +313,7 @@ class _TransactionState extends State<Transaction> {
                                 ),
                               ),
                               Text(
-                                '28/03/2024',
+                                chequeData?.date ?? 'N/A',
                                 style: GoogleFonts.inter(
                                   color: Color(0xFF121212),
                                   fontSize: 14.sp,
@@ -318,7 +324,7 @@ class _TransactionState extends State<Transaction> {
                           ),
                           SizedBox(height: 6.h),
                           Text(
-                            widget.extractedAmount ?? '1,000,000',
+                            chequeData?.amountNumeric ?? 'N/A',
                             style: GoogleFonts.inter(
                               color: Color(0xFF333333),
                               fontSize: 48.sp,
@@ -330,7 +336,7 @@ class _TransactionState extends State<Transaction> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'MUSHTAQ AHMED',
+                                chequeData?.accountHolderName ?? 'N/A',
                                 style: GoogleFonts.roboto(
                                   color: Color(0xFF121212),
                                   fontSize: 18.sp,
@@ -339,7 +345,7 @@ class _TransactionState extends State<Transaction> {
                               ),
                               SizedBox(height: 2.h),
                               Text(
-                                'PK52ODBK0000107000222153',
+                                chequeData?.iban ?? 'N/A',
                                 style: GoogleFonts.inter(
                                   color: Color(0xFF777777),
                                   fontSize: 16.sp,
@@ -356,16 +362,24 @@ class _TransactionState extends State<Transaction> {
                                 ),
                               ),
                               SizedBox(height: 2.h),
-                              widget.extractedMicr == null
-                                  ? Text("582521d360540506b005067901ad234",
-                                      style: TextStyle(
-                                        fontFamily: 'MICR',
-                                        fontSize: 18.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: UtilsColors.gray2,
-                                      ))
-                                  : Text(widget.extractedMicr ?? "",
-                                      style: TextStyle(
+                              // widget.extractedMicr == null
+                              //     ? Text("582521d360540506b005067901ad234",
+                              //         style: TextStyle(
+                              //           fontFamily: 'MICR',
+                              //           fontSize: 18.sp,
+                              //           fontWeight: FontWeight.w600,
+                              //           color: UtilsColors.gray2,
+                              //         ))
+                              //     : Text(widget.extractedMicr ?? "",
+                              //         style: TextStyle(
+                              //           // fontFamily: 'MICR',
+                              //           fontSize: 13.sp,
+                              //           fontWeight: FontWeight.w600,
+                              //           color: UtilsColors.gray2,
+                              //         )),
+                              Text(
+                                  chequeData?.micrCode ?? 'N/A',
+                                  style: TextStyle(
                                         // fontFamily: 'MICR',
                                         fontSize: 13.sp,
                                         fontWeight: FontWeight.w600,

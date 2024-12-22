@@ -35,11 +35,11 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
           processChequeStateModel: state.processChequeStateModel));
 
       final chequeData =
-          await _processChequeRepository.processCheque(event.file);
+          await _processChequeRepository.processChequeWithGPT(event.url ?? "");
 
       emit(ProcessChequeStateLoaded(
           processChequeStateModel:
-              state.processChequeStateModel.copyWith(chequeData: chequeData)));
+              state.processChequeStateModel.copyWith(chequeDetailsParseWithGPT: chequeData)));
       
     } catch (e) {
       emit(ProcessChequeStateFailed(

@@ -38,7 +38,7 @@ class HttpClient {
     return '?${jsonString.query}';
   }
 
-  Future<dynamic> postData(String url, dynamic body, BuildContext context,
+  Future<dynamic> postData(String url, dynamic body, BuildContext? context,
       {Map<String, String>? params, String? token}) async {
     var responseJson;
 

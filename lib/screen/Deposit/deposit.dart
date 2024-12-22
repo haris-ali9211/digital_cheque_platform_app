@@ -42,6 +42,12 @@ class _DepositState extends State<Deposit> {
     final accountIndex =
         context.read<ProcessChequeBloc>().state.processChequeStateModel.selectedAccount;
 
+    final chequeData = context
+        .read<ProcessChequeBloc>()
+        .state
+        .processChequeStateModel
+        .chequeDetailsParseWithGPT;
+
 
     return GradientBackground(
       child: Stack(
@@ -156,7 +162,7 @@ class _DepositState extends State<Deposit> {
                                         ),
                                       ),
                                       child: Text(
-                                        'BE123490',
+                                        chequeData?.chequeNumber ?? 'N/A',
                                         style: GoogleFonts.inter(
                                           color: Color(0xFF121212),
                                           fontSize: 14.sp,
@@ -165,7 +171,7 @@ class _DepositState extends State<Deposit> {
                                       ),
                                     ),
                                     Text(
-                                      '28/03/2024',
+                                     chequeData?.date ?? 'N/A',
                                       style: GoogleFonts.inter(
                                         color: Color(0xFF121212),
                                         fontSize: 14.sp,
@@ -188,7 +194,7 @@ class _DepositState extends State<Deposit> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'MUSHTAQ AHMED',
+                                      chequeData?.accountHolderName ?? 'N/A',
                                       style: GoogleFonts.roboto(
                                         color: Color(0xFF121212),
                                         fontSize: 18.sp,
@@ -197,7 +203,7 @@ class _DepositState extends State<Deposit> {
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
-                                      'PK52ODBK0000107000222153',
+                                      chequeData?.iban ?? 'N/A',
                                       style: GoogleFonts.inter(
                                         color: Color(0xFF777777),
                                         fontSize: 16.sp,

@@ -32,13 +32,13 @@ class _ChequeDetailsState extends State<ChequeDetails> {
         .read<ProcessChequeBloc>()
         .state
         .processChequeStateModel
-        .chequeData;
+        .chequeDetailsParseWithGPT;
 
     if (chequeData != null) {
-      String amount = Helper.extractNumberFromText(
-              chequeData.chequeAmountNumbers.extractedText) ??
-          "";
-      _textController = TextEditingController(text: amount);
+      // String amount = Helper.extractNumberFromText(
+      //         chequeData.amountNumeric) ??
+      //     "";
+      _textController = TextEditingController(text:  chequeData.amountNumeric);
     }
 
     _focusNode = FocusNode();
@@ -58,12 +58,12 @@ class _ChequeDetailsState extends State<ChequeDetails> {
         .read<ProcessChequeBloc>()
         .state
         .processChequeStateModel
-        .chequeData;
+        .chequeDetailsParseWithGPT;
 
-    String amount = Helper.extractNumberFromText(
-        chequeData?.chequeAmountNumbers.extractedText) ?? "";
-
-    print(" amount: $amount");
+    // String amount = Helper.extractNumberFromText(
+    //     chequeData?.amountNumeric) ?? "";
+    //
+    // print(" amount: $amount");
 
 
 
@@ -186,7 +186,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
           child: ElevatedButton(
             onPressed: () {
               Navigator.push(context, Helper.createRoute( Deposit(
-                extractedMicr: chequeData?.chequeMicr.extractedText,
+                extractedMicr: chequeData?.amountNumeric,
                 extractedAmount: _textController.text,
               )));
             },

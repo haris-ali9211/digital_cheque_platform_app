@@ -420,17 +420,16 @@ class _ReviewChequeState extends State<ReviewCheque> {
             bottomNavigationBar: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
               child: ElevatedButton(
-                onPressed: () {
-                  // if (imagesFile.isNotEmpty && imagesFile[0] != null) {
-                  //   context.read<ProcessChequeBloc>().add(
-                  //         ProcessCheque(file: imagesFile[0]),
-                  //       );
-                  // }
-
-                  final uuid = Uuid();
-                  String uniqueFileName = uuid.v4();
-                  uploadImageToFirebase(imagesFile[0]!, uniqueFileName);
-
+                onPressed: () async {
+                  if (imagesFile.isNotEmpty && imagesFile[0] != null) {
+                    final uuid = Uuid();
+                    String uniqueFileName = uuid.v4();
+                    var url = await uploadImageToFirebase(
+                        imagesFile[0]!, uniqueFileName);
+                    context.read<ProcessChequeBloc>().add(
+                          ProcessCheque(url: url),
+                        );
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
