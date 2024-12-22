@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:digital_cheque_platform/bloc/process_cheque/_bloc.dart';
 import 'package:digital_cheque_platform/model/chequeData.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:rive/rive.dart' as Rive;
+import 'package:uuid/uuid.dart';
 
 import '../../../utils/helper.dart';
 import '../../../utils/styles.dart';
@@ -37,6 +39,18 @@ class _ReviewChequeState extends State<ReviewCheque> {
   void initState() {
     super.initState();
     _prepareImages();
+  }
+
+  Future<String?> uploadImageToFirebase(File imageFile, String fileName) async {
+    try {
+      final storageRef = FirebaseStorage.instance.ref().child('cheques/$fileName');
+      await storageRef.putFile(imageFile);
+      String downloadUrl = await storageRef.getDownloadURL();
+      return downloadUrl;
+    } catch (e) {
+      print("Error uploading image: $e");
+      return null;
+    }
   }
 
   Future<void> _prepareImages() async {
@@ -407,11 +421,16 @@ class _ReviewChequeState extends State<ReviewCheque> {
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
               child: ElevatedButton(
                 onPressed: () {
-                  if (imagesFile.isNotEmpty && imagesFile[0] != null) {
-                    context.read<ProcessChequeBloc>().add(
-                          ProcessCheque(file: imagesFile[0]),
-                        );
-                  }
+                  // if (imagesFile.isNotEmpty && imagesFile[0] != null) {
+                  //   context.read<ProcessChequeBloc>().add(
+                  //         ProcessCheque(file: imagesFile[0]),
+                  //       );
+                  // }
+
+                  final uuid = Uuid();
+                  String uniqueFileName = uuid.v4();
+                  uploadImageToFirebase(imagesFile[0]!, uniqueFileName);
+
                 },
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
