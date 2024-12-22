@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1016794794608",
+    "project_id": "nift-4eaf6",
+    "storage_bucket": "nift-4eaf6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1016794794608:android:f1c067cbb4586906a542b5",
+        "android_client_info": {
+          "package_name": "com.example.digital_cheque_platform"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBijBGHY-cKKZP3dp4M24vd0jCibqmFBxM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -6,11 +6,12 @@ import 'package:digital_cheque_platform/model/chequeData.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:rive/rive.dart' as Rive;
 
-import '../../../repository/processCheque.dart';
 import '../../../utils/helper.dart';
 import '../../../utils/styles.dart';
 import '../../ChequeDetails/ChequeDetails.dart';
@@ -25,35 +26,75 @@ class ReviewCheque extends StatefulWidget {
   State<ReviewCheque> createState() => _ReviewChequeState();
 }
 
-Widget riveSuccessAnimation(BuildContext context) {
-  return Container(
-    height: 200,
-    // color: Colors.white,
-    child: Rive.RiveAnimation.asset(
-      'assets/animation/loading.riv',
-    ),
-  );
-}
-
 class _ReviewChequeState extends State<ReviewCheque> {
   bool showBlurBackground = false;
   bool isLoading = false;
-  int currentImageIndex = 0; // 0 -> front image, 1 -> back image
+  int currentImageIndex = 0;
+  List<File?> imagesFile = [];
   ChequeData? chequeExtractedData;
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+    _prepareImages();
+  }
+
+  Future<void> _prepareImages() async {
+    // Load image paths
     String frontImagePath = widget.chequeDetails['front'] ?? '';
     String backImagePath = widget.chequeDetails['back'] ?? '';
 
-    // Create File objects for both images
+    // Create File objects
     File? frontImageFile =
         frontImagePath.isNotEmpty ? File(frontImagePath) : null;
     File? backImageFile = backImagePath.isNotEmpty ? File(backImagePath) : null;
 
-    List imagesFile = [frontImageFile, backImageFile];
-    File? currentImageFile = imagesFile[currentImageIndex];
+    List<File?> imageFiles = [frontImageFile, backImageFile];
 
+    // Compress the images
+    List<File?> compressedFiles = await compressImages(imageFiles);
+
+    setState(() {
+      imagesFile = compressedFiles;
+    });
+  }
+
+  Future<File?> compressImage(File? file, {int quality = 70}) async {
+    if (file == null) return null;
+
+    final tempDir = await getTemporaryDirectory();
+    final targetPath =
+        '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+    final XFile? compressedXFile =
+        await FlutterImageCompress.compressAndGetFile(
+      file.absolute.path,
+      targetPath,
+      quality: quality, // Compression quality (0-100)
+    );
+
+    return compressedXFile != null ? File(compressedXFile.path) : null;
+  }
+
+  Future<List<File?>> compressImages(List<File?> imageFiles) async {
+    List<File?> compressedFiles = [];
+    for (File? file in imageFiles) {
+      compressedFiles.add(await compressImage(file, quality: 70));
+    }
+    return compressedFiles;
+  }
+
+  Widget riveSuccessAnimation(BuildContext context) {
+    return SizedBox(
+      height: 200,
+      child: Rive.RiveAnimation.asset(
+        'assets/animation/loading.riv',
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return GradientBackground(
       child: Stack(
         children: [
@@ -142,17 +183,24 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                           borderRadius:
                                               BorderRadius.circular(12.r),
                                           clipBehavior: Clip.antiAlias,
-                                          child: Image.file(
-                                            frontImageFile ?? File(''),
-                                            fit: BoxFit.cover,
-                                            errorBuilder:
+                                            child: imagesFile.isNotEmpty
+                                                ? Image.file(
+                                                    imagesFile[0] ?? File(''),
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder:
                                                 (context, error, stackTrace) {
                                               return Center(
                                                   child: Icon(Icons.error,
                                                       color: Colors.red));
                                             },
-                                          ),
-                                        ),
+                                                  )
+                                                : Center(
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                      color:
+                                                          UtilsColors.primary,
+                                                    ),
+                                                  )),
                                       ),
                                     ),
                                     Positioned(
@@ -223,17 +271,24 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                           borderRadius:
                                               BorderRadius.circular(12.r),
                                           clipBehavior: Clip.antiAlias,
-                                          child: Image.file(
-                                            backImageFile ?? File(''),
-                                            fit: BoxFit.cover,
-                                            errorBuilder:
+                                            child: imagesFile.isNotEmpty
+                                                ? Image.file(
+                                                    imagesFile[1] ?? File(''),
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder:
                                                 (context, error, stackTrace) {
                                               return Center(
                                                   child: Icon(Icons.error,
                                                       color: Colors.red));
                                             },
-                                          ),
-                                        ),
+                                                  )
+                                                : Center(
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                      color:
+                                                          UtilsColors.primary,
+                                                    ),
+                                                  )),
                                       ),
                                     ),
                                     Positioned(
@@ -348,31 +403,29 @@ class _ReviewChequeState extends State<ReviewCheque> {
                 ),
               ],
             ),
-            bottomNavigationBar: Container(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
-                // Adapted padding
-                child: ElevatedButton(
-                  onPressed: () async {
+            bottomNavigationBar: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+              child: ElevatedButton(
+                onPressed: () {
+                  if (imagesFile.isNotEmpty && imagesFile[0] != null) {
                     context.read<ProcessChequeBloc>().add(
-                          ProcessCheque(file: frontImageFile),
+                          ProcessCheque(file: imagesFile[0]),
                         );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(vertical: 16.h),
-                    // Adapted padding
-                    backgroundColor: UtilsColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  backgroundColor: UtilsColors.primary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Text(
-                    "Continue",
-                    style: GoogleFonts.roboto(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      color: UtilsColors.SecondaryText,
-                    ),
+                ),
+                child: Text(
+                  "Continue",
+                  style: GoogleFonts.roboto(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                    color: UtilsColors.SecondaryText,
                   ),
                 ),
               ),
