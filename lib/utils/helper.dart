@@ -1,7 +1,9 @@
 import 'package:digital_cheque_platform/utils/styles.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:toastification/toastification.dart';
+import 'dart:io';
 
 class Helper {
 
@@ -72,6 +74,18 @@ class Helper {
         );
       },
     );
+  }
+
+  static Future<String?> uploadImageToFirebase(File imageFile, String fileName) async {
+    try {
+      final storageRef = FirebaseStorage.instance.ref().child('cheques/$fileName');
+      await storageRef.putFile(imageFile);
+      String downloadUrl = await storageRef.getDownloadURL();
+      return downloadUrl;
+    } catch (e) {
+      print("Error uploading image: $e");
+      return null;
+    }
   }
 
 
