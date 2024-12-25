@@ -15,7 +15,8 @@ import '../Transactions/transaction.dart';
 import '../gradientBackground.dart';
 
 class Deposit extends StatefulWidget {
-  const Deposit({super.key, this.extractedAmount, this.extractedMicr});
+  const Deposit({super.key, this.extractedAmount, this.extractedMicr, this.extractedDate});
+  final String? extractedDate;
   final String? extractedAmount;
   final String? extractedMicr;
 
@@ -171,7 +172,7 @@ class _DepositState extends State<Deposit> {
                                       ),
                                     ),
                                     Text(
-                                     chequeData?.date ?? 'N/A',
+                                      widget.extractedDate ?? 'N/A',
                                       style: GoogleFonts.inter(
                                         color: Color(0xFF121212),
                                         fontSize: 14.sp,
@@ -182,7 +183,7 @@ class _DepositState extends State<Deposit> {
                                 ),
                                 SizedBox(height: 6.h),
                                 Text(
-                                  widget.extractedAmount ??'1,000,000' ,
+                                  widget.extractedAmount ??'N/A',
                                   style: GoogleFonts.inter(
                                     color: Color(0xFF333333),
                                     fontSize: 48.sp,
@@ -203,7 +204,7 @@ class _DepositState extends State<Deposit> {
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
-                                      chequeData?.iban ?? 'N/A',
+                                      chequeData?.ibanNumber ?? 'N/A',
                                       style: GoogleFonts.inter(
                                         color: Color(0xFF777777),
                                         fontSize: 16.sp,
@@ -212,7 +213,7 @@ class _DepositState extends State<Deposit> {
                                     ),
                                     SizedBox(height: 2.h),
                                     Text(
-                                      'Faysal Bank',
+                                        chequeData?.bankName ?? 'N/A',
                                       style: GoogleFonts.inter(
                                         color: Color(0xFF777777),
                                         fontSize: 16.sp,
@@ -265,6 +266,7 @@ class _DepositState extends State<Deposit> {
                         Helper.createRoute( Transaction(
                           extractedAmount: widget.extractedAmount,
                           extractedMicr: widget.extractedMicr,
+                          extractedDate: widget.extractedDate,
                         )),
                       );
                     });
