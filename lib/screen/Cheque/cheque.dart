@@ -28,17 +28,7 @@ DocumentScannerOptions documentOptions = DocumentScannerOptions(
 class _ChequeState extends State<Cheque> {
   Map<String, dynamic> chequeImages = {};
 
-  void showToast(
-      {required BuildContext? context,
-      required String message,
-      IconData? icon,
-      Color? primaryColor}) {
-    Helper.showToast(
-        context: context,
-        message: message,
-        icon: icon,
-        primaryColor: primaryColor);
-  }
+
 
   Future<void> captureFirstImage() async {
     try {
@@ -51,13 +41,13 @@ class _ChequeState extends State<Cheque> {
             'front': frontImage.images.first,
           };
         });
-        showToast(
+        Helper.showToast(
           context: null,
           message: 'Front Side Cheque Captured',
           icon: Icons.check_circle,
         );
       } else {
-        showToast(
+        Helper.showToast(
           context: null,
           message: 'Failed to capture cheque image',
           icon: Icons.error,
@@ -66,7 +56,7 @@ class _ChequeState extends State<Cheque> {
       }
     } catch (e) {
       print("Error in document scanner: $e");
-      showToast(
+      Helper.showToast(
         context: context,
         message: 'An error occurred during scanning',
         icon: Icons.error,
@@ -88,13 +78,13 @@ class _ChequeState extends State<Cheque> {
             'back': backImage.images.first,
           };
         });
-        showToast(
+        Helper.showToast(
           context: null,
           message: 'Back Side Cheque Captured',
           icon: Icons.check_circle,
         );
       } else {
-        showToast(
+        Helper.showToast(
           context: null,
           message: 'Failed to capture image',
           icon: Icons.error,
@@ -103,7 +93,7 @@ class _ChequeState extends State<Cheque> {
       }
     } catch (e) {
       print("Error in document scanner: $e");
-      showToast(
+      Helper.showToast(
         context: null,
         message: 'An error occurred during scanning',
         icon: Icons.error,
