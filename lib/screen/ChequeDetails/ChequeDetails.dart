@@ -24,6 +24,7 @@ class ChequeDetails extends StatefulWidget {
 class _ChequeDetailsState extends State<ChequeDetails> {
   late TextEditingController _textController;
   late FocusNode _focusNode;
+  late String selectedDate;
 
   @override
   void initState() {
@@ -39,6 +40,16 @@ class _ChequeDetailsState extends State<ChequeDetails> {
       //         chequeData.amountNumeric) ??
       //     "";
       _textController = TextEditingController(text:  chequeData.amountNumeric);
+
+      try {
+        selectedDate = (chequeData.date != null && chequeData.date.isNotEmpty)
+            ? DateFormat("dd-MM-yyyy")
+                .format(DateFormat("dd-MM-yyyy").parse(chequeData.date))
+            : DateFormat("dd-MM-yyyy").format(DateTime.now());
+      } catch (e) {
+        // Handle parsing error, e.g., fallback to current date
+        selectedDate = DateFormat("dd-MM-yyyy").format(DateTime.now());
+      }
     }
 
     _focusNode = FocusNode();
@@ -63,18 +74,18 @@ class _ChequeDetailsState extends State<ChequeDetails> {
     // String amount = Helper.extractNumberFromText(
     //     chequeData?.amountNumeric) ?? "";
     //
-    // print(" amount: $amount");
+    print(" amount: ${chequeData?.amountNumeric}");
 
+    String currencyTextInputFormatter(String value) {
+      // Remove any existing commas
+      value = value.replaceAll(',', '');
 
-
-    String currencyTextInputFormatter(String input) {
-      final NumberFormat formatter = NumberFormat("#,##0", "en_US");
-      String numericString = input.replaceAll(RegExp(r'[^0-9]'), '');
-
-      if (numericString.isEmpty) {
-        return '';
+      // Parse the number and format it
+      if (value.isNotEmpty) {
+        final formatter = NumberFormat("#,###");
+        return formatter.format(int.parse(value));
       }
-      return formatter.format(int.tryParse(numericString) ?? 0);
+      return '';
     }
 
     void showDatePicker() {
@@ -145,7 +156,9 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                                   ),
                                 ),
                               ),
-                              initialDisplayDate: DateTime.now(),
+                              initialSelectedDate: DateTime.tryParse(
+                                      selectedDate.replaceAll('/', '-')) ??
+                                  DateTime.now(),
                               monthCellStyle: DateRangePickerMonthCellStyle(
                                 textStyle: GoogleFonts.inter(
                                   fontSize: 16.sp,
@@ -162,7 +175,17 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                               selectionMode: DateRangePickerSelectionMode.single,
                               selectableDayPredicate: (DateTime day) => day.day != 15,
                               onSelectionChanged: (DateRangePickerSelectionChangedArgs args) {
-                                print(args.value); // Debugging
+                                DateTime selectedDateTime = args.value;
+                                String formattedDate = DateFormat("dd-MM-yyyy")
+                                    .format(selectedDateTime);
+                                var finalData = DateFormat("dd/MM/yyyy").format(
+                                    DateFormat("dd-MM-yyyy")
+                                        .parse(formattedDate));
+                                setState(() {
+                                  selectedDate =
+                                      finalData;
+                                });
+                                Navigator.pop(context);
                               },
                             )
                           ],
@@ -188,6 +211,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
               Navigator.push(context, Helper.createRoute( Deposit(
                 extractedMicr: chequeData?.amountNumeric,
                 extractedAmount: _textController.text,
+                extractedDate: selectedDate.isNotEmpty?selectedDate: chequeData?.date,
               )));
             },
             style: ElevatedButton.styleFrom(
@@ -244,30 +268,33 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                         keyboardType: TextInputType.number,
                         onChanged: (value) {
                           setState(() {
-                            _textController.text = currencyTextInputFormatter(value);
-                            _textController.selection = TextSelection.collapsed(
-                              offset: _textController.text.length,
+                            final newText = currencyTextInputFormatter(value);
+                            _textController.value = TextEditingValue(
+                              text: newText,
+                              selection: TextSelection.collapsed(
+                                  offset: newText.length),
                             );
                           });
                         },
                         decoration: InputDecoration(
                           hintText: "Please enter amount",
                           hintStyle: GoogleFonts.inter(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             fontWeight: FontWeight.w200,
                           ),
-                          contentPadding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(8.r)),
+                            borderRadius: BorderRadius.all(Radius.circular(8)),
                           ),
                           filled: true,
                           fillColor: Colors.white,
                           suffixIcon: Padding(
-                            padding: EdgeInsets.all(10.w),
+                            padding: EdgeInsets.all(10),
                             child: Text(
                               "PKR",
                               style: GoogleFonts.roboto(
-                                fontSize: 22.sp,
+                                fontSize: 22,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -275,7 +302,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                         ),
                         style: TextStyle(
                           color: Colors.black,
-                          fontSize: 25.sp,
+                          fontSize: 25,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
@@ -310,7 +337,11 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "28/03/2024",
+                                  selectedDate.isNotEmpty ?selectedDate:
+                                      (chequeData?.date != null && (chequeData?.date ?? "").isNotEmpty
+                                          ? DateFormat("dd/MM/yyyy")
+                                          .format(DateFormat("dd-MM-yyyy").parse(chequeData!.date))
+                                          : "Please select date"),
                                   style: GoogleFonts.inter(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w400,
