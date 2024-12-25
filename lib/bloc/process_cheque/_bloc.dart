@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../repository/processCheque.dart';
+import '../../utils/helper.dart';
 import '_state_model.dart';
 
 part '_event.dart';
@@ -34,14 +36,22 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
       emit(ProcessChequeStateLoading(
           processChequeStateModel: state.processChequeStateModel));
 
+      final uuid = const Uuid();
+      String uuidString = uuid.v4();
+      String uniqueFileName = "$uuidString.${DateTime.now()}";
+      var url = await Helper.uploadImageToFirebase(
+          event.file!, uniqueFileName);
+
+      print("url $url");
       final chequeData =
-          await _processChequeRepository.processChequeWithGPT(event.url ?? "");
+          await _processChequeRepository.processChequeWithGPT(url ?? "");
 
       emit(ProcessChequeStateLoaded(
           processChequeStateModel:
               state.processChequeStateModel.copyWith(chequeDetailsParseWithGPT: chequeData)));
       
     } catch (e) {
+      print("Error processing cheque: $e");
       emit(ProcessChequeStateFailed(
           processChequeStateModel: state.processChequeStateModel.copyWith(
         errorMessage: e.toString(),
