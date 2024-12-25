@@ -12,10 +12,11 @@ import '../Accounts/Component/widgets.dart';
 import '../gradientBackground.dart';
 
 class Transaction extends StatefulWidget {
-  const Transaction({super.key, this.extractedMicr, this.extractedAmount});
+  const Transaction({super.key, this.extractedMicr, this.extractedAmount, this.extractedDate});
 
   final String? extractedAmount;
   final String? extractedMicr;
+  final String? extractedDate;
 
   @override
   State<Transaction> createState() => _TransactionState();
@@ -313,7 +314,7 @@ class _TransactionState extends State<Transaction> {
                                 ),
                               ),
                               Text(
-                                chequeData?.date ?? 'N/A',
+                                  widget.extractedDate ?? 'N/A',
                                 style: GoogleFonts.inter(
                                   color: Color(0xFF121212),
                                   fontSize: 14.sp,
@@ -324,7 +325,7 @@ class _TransactionState extends State<Transaction> {
                           ),
                           SizedBox(height: 6.h),
                           Text(
-                            chequeData?.amountNumeric ?? 'N/A',
+                            widget.extractedAmount ?? 'N/A',
                             style: GoogleFonts.inter(
                               color: Color(0xFF333333),
                               fontSize: 48.sp,
@@ -345,7 +346,7 @@ class _TransactionState extends State<Transaction> {
                               ),
                               SizedBox(height: 2.h),
                               Text(
-                                chequeData?.iban ?? 'N/A',
+                                chequeData?.ibanNumber ?? 'N/A',
                                 style: GoogleFonts.inter(
                                   color: Color(0xFF777777),
                                   fontSize: 16.sp,
@@ -354,7 +355,7 @@ class _TransactionState extends State<Transaction> {
                               ),
                               SizedBox(height: 2.h),
                               Text(
-                                'Faysal Bank',
+                                chequeData?.bankName ?? 'N/A',
                                 style: GoogleFonts.inter(
                                   color: Color(0xFF777777),
                                   fontSize: 16.sp,
