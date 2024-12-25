@@ -41,18 +41,6 @@ class _ReviewChequeState extends State<ReviewCheque> {
     _prepareImages();
   }
 
-  Future<String?> uploadImageToFirebase(File imageFile, String fileName) async {
-    try {
-      final storageRef = FirebaseStorage.instance.ref().child('cheques/$fileName');
-      await storageRef.putFile(imageFile);
-      String downloadUrl = await storageRef.getDownloadURL();
-      return downloadUrl;
-    } catch (e) {
-      print("Error uploading image: $e");
-      return null;
-    }
-  }
-
   Future<void> _prepareImages() async {
     // Load image paths
     String frontImagePath = widget.chequeDetails['front'] ?? '';
@@ -134,6 +122,12 @@ class _ReviewChequeState extends State<ReviewCheque> {
                               setState(() {
                                 isLoading = false;
                               });
+                              Helper.showToast(
+                                context: null,
+                                message: "${state.processChequeStateModel.errorMessage}",
+                                icon: Icons.error,
+                                primaryColor: Colors.red,
+                              );
                             }
                             if (state is ProcessChequeStateLoaded) {
                               setState(() {
@@ -421,13 +415,9 @@ class _ReviewChequeState extends State<ReviewCheque> {
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
               child: ElevatedButton(
                 onPressed: () async {
-                  if (imagesFile.isNotEmpty && imagesFile[0] != null) {
-                    final uuid = Uuid();
-                    String uniqueFileName = uuid.v4();
-                    var url = await uploadImageToFirebase(
-                        imagesFile[0]!, uniqueFileName);
+                  if (imagesFile.isNotEmpty && imagesFile[0] != null) {;
                     context.read<ProcessChequeBloc>().add(
-                          ProcessCheque(url: url),
+                          ProcessCheque(file: imagesFile[0]!),
                         );
                   }
                 },
