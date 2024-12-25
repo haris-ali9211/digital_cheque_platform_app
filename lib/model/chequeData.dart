@@ -64,41 +64,59 @@ class ChequeAmountNumbers {
 class ChequeDetailsParseWithGPT {
   final String micrCode;
   final String date;
-  final String iban;
+  final String ibanNumber;
   final String chequeNumber;
   final String payeeName;
   final String amountNumeric;
   final String amountWritten;
   final String accountHolderName;
-  final String stamp;
-  final String signature;
+  final String bankName;
+  final String branchName;
+  final String branchCode;
+  final String bankAddress;
+  final bool stampPresence;
+  final int stampCount;
+  final bool signaturePresence;
+  final int signatureCount;
 
   ChequeDetailsParseWithGPT({
     required this.micrCode,
     required this.date,
-    required this.iban,
+    required this.ibanNumber,
     required this.chequeNumber,
     required this.payeeName,
     required this.amountNumeric,
     required this.amountWritten,
     required this.accountHolderName,
-    required this.stamp,
-    required this.signature,
+    required this.bankName,
+    required this.branchName,
+    required this.branchCode,
+    required this.bankAddress,
+    required this.stampPresence,
+    required this.stampCount,
+    required this.signaturePresence,
+    required this.signatureCount,
   });
 
   // Factory constructor to create an instance from JSON
   factory ChequeDetailsParseWithGPT.fromJson(Map<String, dynamic> json) {
     return ChequeDetailsParseWithGPT(
-      micrCode: json['MICR_Code'] as String,
-      date: json['Date'] as String,
-      iban: json['IBAN'] as String,
-      chequeNumber: json['Cheque_Number'] as String,
-      payeeName: json['Payee_Name'] as String,
-      amountNumeric: json['Amount_Numeric'] as String,
-      amountWritten: json['Amount_Written'] as String,
-      accountHolderName: json['Account_Holder_Name'] as String,
-      stamp: json['Stamp'] as String,
-      signature: json['Signature'] as String,
+      micrCode: json['MICR_Code'] as String? ?? '',
+      date: json['Date'] as String? ?? '',
+      ibanNumber: json['IBAN_Number'] as String? ?? '',
+      chequeNumber: json['Cheque_Number'] as String? ?? '',
+      payeeName: json['Payee_Name'] as String? ?? '',
+      amountNumeric: json['Amount']?['Amount_Numeric'] as String? ?? '',
+      amountWritten: json['Amount']?['Amount_Written'] as String? ?? '',
+      accountHolderName: json['Account_Holder_Name'] as String? ?? '',
+      bankName: json['Bank_Name'] as String? ?? '',
+      branchName: json['Bank_Details']?['Branch_Name'] as String? ?? '',
+      branchCode: json['Bank_Details']?['Branch_Code'] as String? ?? '',
+      bankAddress: json['Bank_Details']?['Bank_Address'] as String? ?? '',
+      stampPresence: (json['Stamp_Presence'] as String? ?? 'FALSE').toUpperCase() == 'TRUE',
+      stampCount: json['Stamp_Count'] as int? ?? 0,
+      signaturePresence: (json['Signature_Presence'] as String? ?? 'FALSE').toUpperCase() == 'TRUE',
+      signatureCount: json['Signature_Count'] as int? ?? 0,
     );
   }
 
@@ -107,15 +125,27 @@ class ChequeDetailsParseWithGPT {
     return {
       'MICR_Code': micrCode,
       'Date': date,
-      'IBAN': iban,
+      'IBAN_Number': ibanNumber,
       'Cheque_Number': chequeNumber,
       'Payee_Name': payeeName,
-      'Amount_Numeric': amountNumeric,
-      'Amount_Written': amountWritten,
+      'Amount': {
+        'Amount_Numeric': amountNumeric,
+        'Amount_Written': amountWritten,
+      },
       'Account_Holder_Name': accountHolderName,
-      'Stamp': stamp,
-      'Signature': signature,
+      'Bank_Name': bankName,
+      'Bank_Details': {
+        'Branch_Name': branchName,
+        'Branch_Code': branchCode,
+        'Bank_Address': bankAddress,
+      },
+      'Stamp_Presence': stampPresence ? 'TRUE' : 'FALSE',
+      'Stamp_Count': stampCount,
+      'Signature_Presence': signaturePresence ? 'TRUE' : 'FALSE',
+      'Signature_Count': signatureCount,
     };
   }
 }
+
+
 
