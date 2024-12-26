@@ -34,4 +34,12 @@ class ProcessChequeRepository {
 
     return parsedResponse;
   }
+
+  Future getConfigSetting() async {
+    final response = await HttpClient.instance
+        .fetchData(ApiPathHelper.getValue(APIPath.getConfigSetting), null);
+
+    Config parsedResponse = Config.fromJson(response);
+    return parsedResponse;
+  }
 }

@@ -337,7 +337,7 @@ class _TransactionState extends State<Transaction> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                chequeData?.accountHolderName ?? 'N/A',
+                                chequeData?.payeeName ?? 'N/A',
                                 style: GoogleFonts.roboto(
                                   color: Color(0xFF121212),
                                   fontSize: 18.sp,

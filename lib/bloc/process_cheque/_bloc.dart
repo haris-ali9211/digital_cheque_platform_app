@@ -18,9 +18,26 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
         super(ProcessChequeInitial()) {
     on<ProcessCheque>(_onProcessCheque);
     on<SelectAccount>(_onSelectAccount);
+    on<FetchConfigSetting>(_onFetchConfigSetting);
   }
 
   final ProcessChequeRepository _processChequeRepository;
+
+  Future<void> _onFetchConfigSetting(
+      FetchConfigSetting event, Emitter<ProcessChequeState> emit) async {
+    try {
+      emit(FetchConfigSettingStateLoading(
+          processChequeStateModel: state.processChequeStateModel));
+      final configSetting = await _processChequeRepository.getConfigSetting();
+      emit(FetchConfigSettingStateLoaded(
+          processChequeStateModel: state.processChequeStateModel
+              .copyWith(configSetting: configSetting)));
+    } catch (e) {
+      print("Error fetching config setting: $e");
+      emit(FetchConfigSettingStateFailed(
+          processChequeStateModel: state.processChequeStateModel));
+    }
+  }
 
   Future<void> _onSelectAccount(
       SelectAccount event, Emitter<ProcessChequeState> emit) async {

@@ -61,7 +61,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
     });
   }
 
-  Future<File?> compressImage(File? file, {int quality = 70}) async {
+  Future<File?> compressImage(File? file, quality) async {
     if (file == null) return null;
 
     final tempDir = await getTemporaryDirectory();
@@ -80,8 +80,18 @@ class _ReviewChequeState extends State<ReviewCheque> {
 
   Future<List<File?>> compressImages(List<File?> imageFiles) async {
     List<File?> compressedFiles = [];
+
+    final compressionQualityString = context
+        .read<ProcessChequeBloc>()
+        .state
+        .processChequeStateModel
+        .configSetting?.environmentVariables?.imageCompression;
+
+    final compressionQuality = int.tryParse(compressionQualityString ?? "60") ?? 60;
     for (File? file in imageFiles) {
-      compressedFiles.add(await compressImage(file, quality: 70));
+      if (file != null) {
+        compressedFiles.add(await compressImage(file, compressionQuality));
+      }
     }
     return compressedFiles;
   }

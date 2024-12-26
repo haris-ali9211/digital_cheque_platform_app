@@ -4,9 +4,11 @@ import 'dart:async';
 import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../bloc/process_cheque/_bloc.dart';
 import '../utils/helper.dart';
 import '../utils/size_config.dart';
 import 'gradientBackground.dart';
@@ -39,10 +41,9 @@ class _SplashScreenState extends State<SplashScreen> {
       });
     });
 
-    // Navigate to the home screen after 5 seconds
-    Timer(const Duration(seconds: 5), () {
-      goToHomeScreen();
-    });
+    context.read<ProcessChequeBloc>().add(
+          FetchConfigSetting(),
+        );
 
     _initPackageInfo();
   }
@@ -84,6 +85,21 @@ class _SplashScreenState extends State<SplashScreen> {
               // Column directly inside AnimatedOpacity
               mainAxisAlignment: MainAxisAlignment.center, // Center items
               children: [
+                BlocListener<ProcessChequeBloc, ProcessChequeState>(
+                  listener: (context, state) {
+                    if (state is FetchConfigSettingStateFailed) {
+                      Helper.showToast(
+                        context: null,
+                        message: "Something went wrong. Please contact support",
+                        icon: Icons.error,
+                      );
+                    }
+                    if (state is FetchConfigSettingStateLoaded) {
+                      goToHomeScreen();
+                    }
+                  },
+                  child: Container(),
+                ),
                 Image.asset(
                   'assets/icons/meezanBank.png',
                   width: SizeConfig.resizeWidth(45),

@@ -53,3 +53,25 @@ class SelectAccountStateLoaded extends ProcessChequeState {
   SelectAccountStateLoaded({required this.processChequeStateModel})
       : super(processChequeStateModel: processChequeStateModel);
 }
+
+// Fetch Config Setting
+class FetchConfigSettingStateLoading extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  FetchConfigSettingStateLoading({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}
+
+class FetchConfigSettingStateLoaded extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  FetchConfigSettingStateLoaded({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}
+
+class FetchConfigSettingStateFailed extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  FetchConfigSettingStateFailed({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}

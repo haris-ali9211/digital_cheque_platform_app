@@ -12,7 +12,7 @@ class HttpClient {
 
   static HttpClient get instance => _singleton;
 
-  Future<dynamic> fetchData(String url, BuildContext context,
+  Future<dynamic> fetchData(String url, BuildContext? context,
       {Map<String, String>? params, String? token}) async {
     var responseJson;
 
