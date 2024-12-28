@@ -2,9 +2,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:digital_cheque_platform/bloc/process_cheque/_bloc.dart';
-import 'package:digital_cheque_platform/model/chequeData.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -12,8 +10,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:rive/rive.dart' as Rive;
-import 'package:uuid/uuid.dart';
 
+import '../../../bloc/config/_bloc.dart';
 import '../../../utils/helper.dart';
 import '../../../utils/styles.dart';
 import '../../ChequeDetails/ChequeDetails.dart';
@@ -33,7 +31,6 @@ class _ReviewChequeState extends State<ReviewCheque> {
   bool isLoading = false;
   int currentImageIndex = 0;
   List<File?> imagesFile = [];
-  ChequeData? chequeExtractedData;
 
   @override
   void initState() {
@@ -82,9 +79,9 @@ class _ReviewChequeState extends State<ReviewCheque> {
     List<File?> compressedFiles = [];
 
     final compressionQualityString = context
-        .read<ProcessChequeBloc>()
+        .read<ConfigBloc>()
         .state
-        .processChequeStateModel
+        .configStateModel
         .configSetting?.environmentVariables?.imageCompression;
 
     final compressionQuality = int.tryParse(compressionQualityString ?? "60") ?? 60;

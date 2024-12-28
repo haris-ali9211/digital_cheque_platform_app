@@ -1,3 +1,5 @@
+import 'package:digital_cheque_platform/repository/NIFT.dart';
+import 'package:digital_cheque_platform/repository/config.dart';
 import 'package:digital_cheque_platform/repository/processCheque.dart';
 import 'package:digital_cheque_platform/screen/splash.dart';
 import 'package:digital_cheque_platform/utils/static_data.dart';
@@ -8,6 +10,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toastification/toastification.dart';
 
+import 'bloc/NIFT/_bloc.dart';
+import 'bloc/config/_bloc.dart';
 import 'bloc/process_cheque/_bloc.dart';
 import 'firebase_options.dart';
 
@@ -23,6 +27,8 @@ class MyApp extends StatelessWidget {
   MyApp({super.key});
 
   ProcessChequeRepository processChequeRepository = ProcessChequeRepository();
+  ConfigRepository configRepository = ConfigRepository();
+  NIFTRepository niftRepository = NIFTRepository();
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +36,16 @@ class MyApp extends StatelessWidget {
         providers: [
       BlocProvider<ProcessChequeBloc>(
           create: (BuildContext context) => ProcessChequeBloc(
-              processChequeRepository: processChequeRepository))
-    ],
-    child: ScreenUtilInit(
-      designSize: const Size(390, 844), // iPhone 13 / 14 design size
+                processChequeRepository: processChequeRepository)),
+        BlocProvider<ConfigBloc>(
+            create: (BuildContext context) =>
+                ConfigBloc(configRepository: configRepository)),
+        BlocProvider<NIFTBloc>(
+            create: (BuildContext context) =>
+                NIFTBloc(niftRepository: niftRepository)),
+      ],
+      child: ScreenUtilInit(
+        designSize: const Size(390, 844), // iPhone 13 / 14 design size
       minTextAdapt: true, // Adapt text to smaller screens
       splitScreenMode: true, // Handles split screen on tablets
       builder: (context, child) {

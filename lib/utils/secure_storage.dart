@@ -7,99 +7,83 @@ class SecureStorage {
       encryptedSharedPreferences: true,
     ),
   );
-  static const _keyAccessToken = 'accessToken';
-  static const _keyRefreshToken = 'refreshToken';
-  static const _keyUserId = 'userId';
-  static const _keyFCMToken = 'fcmToken';
-  static const _firstTimeAddIntake = 'firstTimeAddIntake';
+  static const _keyAccessDCPToken = 'accessDCPToken';
+  static const _keyAccessDCPTokenExpiryTime = 'accessDCPTokenExpiryTime';
 
-  static Future setUserId(String accessToken) async {
+  static const _keyAccessNIFTToken = 'accessNIFTToken';
+  static const _keyAccessNIFTTokenExpiryTime = 'accessNIFTTokenExpiryTime';
+
+  static Future setAccessDCPTokenExpiryTime(String expiryTime) async {
     try {
-      await _storage.write(key: _keyUserId, value: accessToken);
-    } on PlatformException {
+      await _storage.write(
+          key: _keyAccessDCPTokenExpiryTime, value: expiryTime);
+    } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
 
-  static Future<String?> getUserId() async {
+  static Future<String?> getDCPAccessTokenExpiryTime() async {
     try {
-      final accessToken = await _storage.read(key: _keyUserId);
+      final accessToken =
+          await _storage.read(key: _keyAccessDCPTokenExpiryTime);
       return accessToken;
     } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
 
-  static Future setAccessToken(String accessToken) async {
+  static Future setNIFTAccessTokenExpiryTime(String expiryTime) async {
     try {
-      await _storage.write(key: _keyAccessToken, value: accessToken);
+      await _storage.write(
+          key: _keyAccessNIFTTokenExpiryTime, value: expiryTime);
     } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
 
-  static Future<String?> getAccessToken() async {
+  static Future<String?> getNIFTAccessTokenExpiryTime() async {
     try {
-      final accessToken = await _storage.read(key: _keyAccessToken);
+      final accessToken =
+          await _storage.read(key: _keyAccessNIFTTokenExpiryTime);
       return accessToken;
     } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
 
-
-  static Future setRefreshToken(String accessToken) async {
+  static Future setDCPAccessToken(String accessToken) async {
     try {
-      await _storage.write(key: _keyRefreshToken, value: accessToken);
+      await _storage.write(key: _keyAccessDCPToken, value: accessToken);
     } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
 
-  static Future<String?> getRefreshToken() async {
+  static Future<String?> getDCPAccessToken() async {
     try {
-      final accessToken = await _storage.read(key: _keyRefreshToken);
+      final accessToken = await _storage.read(key: _keyAccessDCPToken);
       return accessToken;
     } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
 
-
-  static Future setFCMToken(String fcmToken) async {
+  static Future setNIFTAccessToken(String accessToken) async {
     try {
-      await _storage.write(key: _keyFCMToken, value: fcmToken);
+      await _storage.write(key: _keyAccessNIFTToken, value: accessToken);
     } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
 
-  static Future<String?> getFCMToken() async {
+  static Future<String?> getNIFTAccessToken() async {
     try {
-      final accessToken = await _storage.read(key: _keyFCMToken);
+      final accessToken = await _storage.read(key: _keyAccessNIFTToken);
       return accessToken;
     } on PlatformException catch (e) {
       await _storage.deleteAll();
     }
   }
-
-  static Future setFirstTimeAddIntake(String addIntake) async {
-    try {
-      await _storage.write(key: _firstTimeAddIntake, value: addIntake);
-    } on PlatformException catch (e) {
-      await _storage.deleteAll();
-    }
-  }
-
-  static Future<String?> getFirstTimeAddIntake() async {
-    try {
-      final addIntake = await _storage.read(key: _firstTimeAddIntake);
-      return addIntake;
-    } on PlatformException catch (e) {
-      await _storage.deleteAll();
-    }
-  }
-
 
   static Future deleteAllData() => _storage.deleteAll();
 }

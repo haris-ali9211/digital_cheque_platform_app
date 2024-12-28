@@ -38,7 +38,7 @@ dependencies:
   equatable: ^2.0.7
   awesome_icons: ^1.1.0
   font_awesome_flutter: ^10.8.0
-  shared_preferences: ^2.3.3
+  shared_preferences: ^2.3.4
   google_fonts: ^6.2.1
   syncfusion_flutter_datepicker: ^27.2.4
   package_info_plus: ^8.1.1

@@ -11,14 +11,6 @@ class ProcessChequeRepository {
 
   ProcessChequeRepository({this.httpClient});
 
-  Future<dynamic> processCheque(dynamic file) async {
-    final response = await HttpClient.instance.postFormDataWithFile(
-        ApiPathHelper.getValue(APIPath.processCheque), file);
-
-    ChequeData chequeData = ChequeData.fromJson(response);
-    return chequeData;
-  }
-
   Future processChequeWithGPT(String url) async {
     var requestBody = {
       "image_url": url,
@@ -32,14 +24,6 @@ class ProcessChequeRepository {
     ChequeDetailsParseWithGPT parsedResponse =
         ChequeDetailsParseWithGPT.fromJson(response);
 
-    return parsedResponse;
-  }
-
-  Future getConfigSetting() async {
-    final response = await HttpClient.instance
-        .fetchData(ApiPathHelper.getValue(APIPath.getConfigSetting), null);
-
-    Config parsedResponse = Config.fromJson(response);
     return parsedResponse;
   }
 }

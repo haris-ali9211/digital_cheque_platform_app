@@ -16,11 +16,6 @@ class ProcessCheque extends ProcessChequeEvent {
   List<Object> get props => [file!];
 }
 
-class FetchConfigSetting extends ProcessChequeEvent {
-  @override
-  List<Object> get props => [];
-}
-
 class SelectAccount extends ProcessChequeEvent {
   final int? accountIndex;
 

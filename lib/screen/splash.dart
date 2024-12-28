@@ -1,6 +1,7 @@
 import 'dart:async';
 
 // Alias the imports to avoid conflict
+import 'package:digital_cheque_platform/bloc/config/_bloc.dart';
 import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,7 +9,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../bloc/process_cheque/_bloc.dart';
 import '../utils/helper.dart';
 import '../utils/size_config.dart';
 import 'gradientBackground.dart';
@@ -41,8 +41,11 @@ class _SplashScreenState extends State<SplashScreen> {
       });
     });
 
-    context.read<ProcessChequeBloc>().add(
-          FetchConfigSetting(),
+    context.read<ConfigBloc>().add(
+          const GenerateToken(
+            client_id: "client_id",
+            client_secret: "client_secret",
+          ),
         );
 
     _initPackageInfo();
@@ -85,17 +88,32 @@ class _SplashScreenState extends State<SplashScreen> {
               // Column directly inside AnimatedOpacity
               mainAxisAlignment: MainAxisAlignment.center, // Center items
               children: [
-                BlocListener<ProcessChequeBloc, ProcessChequeState>(
+                BlocListener<ConfigBloc, ConfigState>(
                   listener: (context, state) {
                     if (state is FetchConfigSettingStateFailed) {
                       Helper.showToast(
                         context: null,
-                        message: "Something went wrong. Please contact support",
+                        message: "Something went wrong.",
                         icon: Icons.error,
+                        primaryColor: Colors.red,
                       );
                     }
                     if (state is FetchConfigSettingStateLoaded) {
                       goToHomeScreen();
+                    }
+
+                    if(state is GenerateTokenStateFailed){
+                      Helper.showToast(
+                        context: null,
+                        message: "Something went wrong.",
+                        icon: Icons.error,
+                        primaryColor: Colors.red,
+                      );
+                    }
+                    if (state is GenerateTokenStateLoaded) {
+                      context.read<ConfigBloc>().add(
+                            FetchConfigSetting(),
+                          );
                     }
                   },
                   child: Container(),
