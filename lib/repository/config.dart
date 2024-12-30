@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:digital_cheque_platform/network_services/api_path.dart';
 import 'package:digital_cheque_platform/network_services/http_client.dart';
 import 'package:digital_cheque_platform/utils/secure_storage.dart';
+import 'package:intl/intl.dart';
 
 import '../model/config.dart';
 
@@ -33,7 +34,10 @@ class ConfigRepository {
         json.encode(requestBody),
         null);
 
+    final expiresAt = DateTime.parse(response["expires_in"]);
+    final formattedDate = DateFormat('yyyy-MM-dd HH:mm:ss').format(expiresAt);
+
     SecureStorage.setDCPAccessToken(response["token"]);
-    SecureStorage.setAccessDCPTokenExpiryTime(response["expires_in"]);
+    SecureStorage.setAccessDCPTokenExpiryTime(formattedDate);
   }
 }
