@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBijBGHY-cKKZP3dp4M24vd0jCibqmFBxM',
-    appId: '1:1016794794608:android:f1c067cbb4586906a542b5',
+    appId: '1:1016794794608:android:d2effe136dc2182aa542b5',
     messagingSenderId: '1016794794608',
     projectId: 'nift-4eaf6',
     storageBucket: 'nift-4eaf6.firebasestorage.app',
@@ -65,4 +65,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'nift-4eaf6.firebasestorage.app',
     iosBundleId: 'com.example.digitalChequePlatform',
   );
+
 }

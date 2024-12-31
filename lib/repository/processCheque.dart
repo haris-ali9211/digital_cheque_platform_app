@@ -17,7 +17,7 @@ class ProcessChequeRepository {
     };
 
     final response = await HttpClient.instance.postData(
-        ApiPathHelper.getValue(APIPath.analyzeChequeWithGPT),
+        "${ApiPathHelper.getValue(APIPath.analyzeChequeWithGPT)}/process-cheque-gpt/",
         json.encode(requestBody),
         null);
 

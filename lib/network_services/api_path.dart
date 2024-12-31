@@ -1,5 +1,4 @@
 enum APIPath {
-  processCheque,
   analyzeChequeWithGPT,
   getConfigSetting,
   NIFTAuthentication,
@@ -10,12 +9,10 @@ enum APIPath {
 class ApiPathHelper {
   static String getValue(APIPath path) {
     switch (path) {
-      case APIPath.processCheque:
-        return "/process-cheque/";
       case APIPath.getConfigSetting:
         return "/misc";
       case APIPath.analyzeChequeWithGPT:
-        return "/process-cheque-gpt/";
+        return "/cheque";
       case APIPath.NIFTAuthentication:
         return "/v2/authenticate";
       case APIPath.DCPAuthentication:

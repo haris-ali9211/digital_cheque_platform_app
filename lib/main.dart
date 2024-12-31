@@ -1,9 +1,12 @@
+import 'dart:ui';
+
 import 'package:digital_cheque_platform/repository/NIFT.dart';
 import 'package:digital_cheque_platform/repository/config.dart';
 import 'package:digital_cheque_platform/repository/processCheque.dart';
 import 'package:digital_cheque_platform/screen/splash.dart';
 import 'package:digital_cheque_platform/utils/static_data.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,6 +23,11 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform
   );
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
   runApp(MyApp());
 }
 
