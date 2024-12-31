@@ -36,3 +36,24 @@ class NIFTAuthenticatedFailed extends NIFTState {
       : super(niftStateModel: niftStateModel);
 }
 
+// Deposit Cheque
+class NIFTDepositChequeLoading extends NIFTState {
+  final NIFTStateModel niftStateModel;
+
+  NIFTDepositChequeLoading({required this.niftStateModel})
+      : super(niftStateModel: niftStateModel);
+}
+
+class NIFTDepositChequeLoaded extends NIFTState {
+  final NIFTStateModel niftStateModel;
+
+  NIFTDepositChequeLoaded({required this.niftStateModel})
+      : super(niftStateModel: niftStateModel);
+}
+
+class NIFTDepositChequeFailed extends NIFTState {
+  final NIFTStateModel niftStateModel;
+
+  NIFTDepositChequeFailed({required this.niftStateModel})
+      : super(niftStateModel: niftStateModel);
+}

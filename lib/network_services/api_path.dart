@@ -4,6 +4,7 @@ enum APIPath {
   getConfigSetting,
   NIFTAuthentication,
   DCPAuthentication,
+  NIFTDepositCheque,
 }
 
 class ApiPathHelper {
@@ -19,6 +20,8 @@ class ApiPathHelper {
         return "/v2/authenticate";
       case APIPath.DCPAuthentication:
         return "/token";
+      case APIPath.NIFTDepositCheque:
+        return "/v2/Cheques";
       default:
         return "";
     }

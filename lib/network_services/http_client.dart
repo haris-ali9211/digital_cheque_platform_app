@@ -23,13 +23,7 @@ class HttpClient {
     if (expiryTimeString == null) return true;
 
     final expiryTime = DateTime.parse(expiryTimeString).toUtc();
-
-    // Get current time in UTC
     final currentTime = DateTime.now().toUtc();
-
-    print("isTokenExpired ${currentTime.isAfter(expiryTime)}");
-    print("isTokenExpired Expiry Time: $expiryTime");
-    print("isTokenExpired Current Time: $currentTime");
 
     return currentTime.isAfter(expiryTime);
   }
@@ -41,8 +35,12 @@ class HttpClient {
        await _configRepository.generateToken(client_id: "client_id", client_secret: "client_secret");
     }else{
       final NIFTRepository _niftRepository = NIFTRepository();
+      await _niftRepository.NIFTAuthenticate(
+          client_id: "client_id",
+          client_secret: "client_secret",
+          branch_code: "branch_code",
+          cnic: "cnic");
     }
-
   }
 
   /// Ensure the token is valid
@@ -74,8 +72,8 @@ class HttpClient {
 
     // Determine the token dynamically based on excludeBaseURL
     final String? authToken = excludeBaseURL
-        ? await SecureStorage.getDCPAccessToken()
-        : await SecureStorage.getNIFTAccessToken();
+        ? await SecureStorage.getNIFTAccessToken()
+        : await SecureStorage.getDCPAccessToken();
 
     var uri = constructUrl(url, excludeBaseURL: excludeBaseURL, params: params);
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:digital_cheque_platform/bloc/NIFT/_bloc.dart';
 // Alias the imports to avoid conflict
 import 'package:digital_cheque_platform/bloc/config/_bloc.dart';
 import 'package:digital_cheque_platform/screen/services/services.dart';
@@ -99,7 +100,12 @@ class _SplashScreenState extends State<SplashScreen> {
                       );
                     }
                     if (state is FetchConfigSettingStateLoaded) {
-                      goToHomeScreen();
+                      context.read<NIFTBloc>().add(NIFTAuthenticate(
+                            "704659ca-316e-48fd-b87c-75bce3eb25f5",
+                            "92cc5112-5b91-44c8-9406-45024e5df215",
+                            "0001",
+                            "4219876578907",
+                          ));
                     }
 
                     if(state is GenerateTokenStateFailed){
@@ -114,6 +120,22 @@ class _SplashScreenState extends State<SplashScreen> {
                       context.read<ConfigBloc>().add(
                             FetchConfigSetting(),
                           );
+                    }
+                  },
+                  child: Container(),
+                ),
+                BlocListener<NIFTBloc, NIFTState>(
+                  listener: (context, state) {
+                    if (state is NIFTAuthenticatedFailed) {
+                      Helper.showToast(
+                        context: null,
+                        message: "Something went wrong.",
+                        icon: Icons.error,
+                        primaryColor: Colors.red,
+                      );
+                    }
+                    if (state is NIFTAuthenticatedLoaded) {
+                      goToHomeScreen();
                     }
                   },
                   child: Container(),
@@ -135,6 +157,17 @@ class _SplashScreenState extends State<SplashScreen> {
                   "Version ${_packageInfo.version}",
                   style: GoogleFonts.poppins(fontSize: SizeConfig.resizeFont(10)),
                 ),
+                SizedBox(
+                  height: 20,
+                ),
+                SizedBox(
+                  height: 12,
+                  width: 12,
+                  child: CircularProgressIndicator(
+                    color: Colors.black.withOpacity(0.9),
+                    strokeWidth: 1.0,
+                  ),
+                )
               ],
             ),
           ),

@@ -34,10 +34,12 @@ class ConfigRepository {
         json.encode(requestBody),
         null);
 
-    final expiresAt = DateTime.parse(response["expires_in"]);
-    final formattedDate = DateFormat('yyyy-MM-dd HH:mm:ss').format(expiresAt);
+    final expiresInSeconds = response["expires_in"];
+    final expiryTime = DateTime.now().add(Duration(seconds: expiresInSeconds));
+
+    final formattedExpiryTime = DateFormat('yyyy-MM-dd HH:mm:ss').format(expiryTime);
 
     SecureStorage.setDCPAccessToken(response["token"]);
-    SecureStorage.setAccessDCPTokenExpiryTime(formattedDate);
+    SecureStorage.setAccessDCPTokenExpiryTime(formattedExpiryTime);
   }
 }
