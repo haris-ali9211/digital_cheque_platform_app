@@ -6,19 +6,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rive/rive.dart' as Rive;
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../utils/helper.dart';
-import '../../utils/size_config.dart';
 import '../../utils/styles.dart';
 import '../Accounts/Component/widgets.dart';
 import '../Transactions/transaction.dart';
 import '../gradientBackground.dart';
 
 class Deposit extends StatefulWidget {
-  const Deposit({super.key, this.extractedAmount, this.extractedMicr, this.extractedDate});
+  const Deposit(
+      {super.key,
+      this.extractedAmount,
+      this.extractedMicr,
+      this.extractedDate,
+      this.extractedPayeeName});
   final String? extractedDate;
   final String? extractedAmount;
   final String? extractedMicr;
+  final String? extractedPayeeName;
 
   @override
   State<Deposit> createState() => _DepositState();
@@ -49,6 +55,38 @@ class _DepositState extends State<Deposit> {
         .processChequeStateModel
         .chequeDetailsParseWithGPT;
 
+    final micrCode = context
+        .read<ProcessChequeBloc>()
+        .state
+        .processChequeStateModel
+        .extractedMicrCode?.replaceAll(' ', '');
+
+    print("micrCode: $micrCode");
+
+
+    String modifiedMicrCode = 'C$micrCode' + 'B';
+    // if (micrCode != "" && micrCode != null) {
+    //
+    //   micrCode?.replaceAll(' ', '');
+    //   // Add "A" at the beginning and "C" at the end
+    //   modifiedMicrCode = 'C$micrCode' + 'B';
+    //
+    //   // Add "a" after the 8th character
+    //   modifiedMicrCode = modifiedMicrCode.substring(0, 9) +
+    //       'C' +
+    //
+    //       modifiedMicrCode.substring(8);
+    //
+    //   // Add "b" after the 15th character
+    //   modifiedMicrCode = modifiedMicrCode.substring(0, 16) +
+    //       'A' +
+    //       modifiedMicrCode.substring(15);
+    //
+    //   // Add "a" after the 31st character
+    //   modifiedMicrCode = modifiedMicrCode.substring(0, 32) +
+    //       'C' +
+    //       modifiedMicrCode.substring(31);
+    // }
 
     return GradientBackground(
       child: Stack(
@@ -126,12 +164,18 @@ class _DepositState extends State<Deposit> {
                       child: Column(
                         children: [
                           Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 20.w, vertical: 18.h),
+                            padding: EdgeInsets.only(
+                              left: 20.w,
+                              right: 20.w,
+                              top: 18.h,
+                            ),
                             decoration: ShapeDecoration(
-                              color: Colors.white,
+                              color: Color(0xffe0ffe0),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16.r),
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(16.r),
+                                  topRight: Radius.circular(16.r),
+                                ),
                               ),
                               shadows: [
                                 BoxShadow(
@@ -152,45 +196,82 @@ class _DepositState extends State<Deposit> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 13.w, vertical: 4.h),
-                                      decoration: ShapeDecoration(
-                                        color: Color(0xFFF5F5F5),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                          BorderRadius.circular(80.r),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        chequeData?.chequeNumber ?? 'N/A',
-                                        style: GoogleFonts.inter(
-                                          color: Color(0xFF121212),
-                                          fontSize: 14.sp,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
+                                    Image.asset(
+                                      'assets/icons/HBL.png',
+                                      width: 90.w,
+                                      height: 50.h,
+                                      fit: BoxFit.contain,
                                     ),
-                                    Text(
-                                      widget.extractedDate ?? 'N/A',
-                                      style: GoogleFonts.inter(
-                                        color: Color(0xFF121212),
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
+                                    Column(
+                                      children: [
+                                        Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 13.w, vertical: 4.h),
+                                          decoration: ShapeDecoration(
+                                            color: Color(0xFFF5F5F5),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(80.r),
+                                            ),
+                                          ),
+                                          child: Text(
+                                            chequeData?.chequeNumber ?? 'N/A',
+                                            style: GoogleFonts.inter(
+                                              color: Color(0xFF121212),
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(height: 2.h),
+                                        Text(
+                                          widget.extractedDate ?? 'N/A',
+                                          style: GoogleFonts.inter(
+                                            color: Color(0xFF121212),
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ),
+                                      ],
+                                    )
                                   ],
                                 ),
-                                SizedBox(height: 6.h),
-                                Text(
-                                  widget.extractedAmount ??'N/A',
-                                  style: GoogleFonts.inter(
-                                    color: Color(0xFF333333),
-                                    fontSize: 48.sp,
-                                    fontWeight: FontWeight.w400,
+                                Container(
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Column(
+                                        children: [
+                                          Text(
+                                            "",
+                                            style: TextStyle(
+                                              fontSize: 5.sp,
+                                            ),
+                                          ),
+                                          Text(
+                                            "PKR",
+                                            style: GoogleFonts.inter(
+                                              color: Color(0xFF333333),
+                                              fontSize: 16.sp,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(width: 6.w),
+                                      Text(
+                                        widget.extractedAmount ?? 'N/A',
+                                        style: GoogleFonts.inter(
+                                          color: Color(0xFF333333),
+                                          fontSize: 48.sp,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                SizedBox(height: 25.h),
+                                SizedBox(height: 10.h),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -220,9 +301,58 @@ class _DepositState extends State<Deposit> {
                                         fontWeight: FontWeight.w400,
                                       ),
                                     ),
+                                    SizedBox(
+                                      height: 5.h,
+                                    )
                                   ],
                                 ),
                               ],
+                            ),
+                          ),
+                          Skeletonizer(
+                            enabled: modifiedMicrCode == "",
+                            child: Container(
+                              padding: EdgeInsets.only(
+                                  top: 8.w,
+                                  left: 20.w,
+                                  right: 20.w,
+                                  bottom: 10.w),
+                              decoration: ShapeDecoration(
+                                color: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.only(
+                                    bottomRight: Radius.circular(16.r),
+                                    bottomLeft: Radius.circular(16.r),
+                                  ),
+                                ),
+                                shadows: [
+                                  BoxShadow(
+                                    color: Color(0x07000000),
+                                    blurRadius: 8.r,
+                                    offset: Offset(0, 9.h),
+                                  ),
+                                  BoxShadow(
+                                    color: Color(0x07000000),
+                                    blurRadius: 3.r,
+                                    offset: Offset(0, 2.h),
+                                  )
+                                ],
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    width: double.infinity,
+                                    child: Text(modifiedMicrCode ?? 'N/A',
+                                        style: TextStyle(
+                                          fontFamily: 'micr-enc',
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: UtilsColors.gray2,
+                                        )),
+                                  )
+                                ],
+                              ),
                             ),
                           ),
                           SizedBox(
@@ -265,7 +395,7 @@ class _DepositState extends State<Deposit> {
                         context,
                         Helper.createRoute( Transaction(
                           extractedAmount: widget.extractedAmount,
-                          extractedMicr: widget.extractedMicr,
+                          extractedMicr: modifiedMicrCode,
                           extractedDate: widget.extractedDate,
                         )),
                       );
