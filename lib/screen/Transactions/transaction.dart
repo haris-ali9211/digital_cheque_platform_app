@@ -1,8 +1,10 @@
+import 'package:digital_cheque_platform/screen/SnapShot/snapShot.dart';
 import 'package:digital_cheque_platform/screen/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../bloc/process_cheque/_bloc.dart';
 import '../../utils/helper.dart';
@@ -268,177 +270,263 @@ class _TransactionState extends State<Transaction> {
                     SizedBox(
                       height: 16,
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 20.w, vertical: 18.h),
-                      decoration: ShapeDecoration(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
-                        shadows: [
-                          BoxShadow(
-                            color: Color(0x07000000),
-                            blurRadius: 8.r,
-                            offset: Offset(0, 9.h),
+                    Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.only(
+                            left: 20.w,
+                            right: 20.w,
+                            top: 18.h,
                           ),
-                          BoxShadow(
-                            color: Color(0x07000000),
-                            blurRadius: 3.r,
-                            offset: Offset(0, 2.h),
-                          )
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          decoration: ShapeDecoration(
+                            color: Color(0xffe0ffe0),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(16.r),
+                                topRight: Radius.circular(16.r),
+                              ),
+                            ),
+                            shadows: [
+                              BoxShadow(
+                                color: Color(0x07000000),
+                                blurRadius: 8.r,
+                                offset: Offset(0, 9.h),
+                              ),
+                              BoxShadow(
+                                color: Color(0x07000000),
+                                blurRadius: 3.r,
+                                offset: Offset(0, 2.h),
+                              )
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Image.asset(
+                                    'assets/icons/HBL.png',
+                                    width: 90.w,
+                                    height: 50.h,
+                                    fit: BoxFit.contain,
+                                  ),
+                                  Column(
+                                    children: [
+                                      Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 13.w, vertical: 4.h),
+                                        decoration: ShapeDecoration(
+                                          color: Color(0xFFF5F5F5),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(80.r),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          chequeData?.chequeNumber ?? 'N/A',
+                                          style: GoogleFonts.inter(
+                                            color: Color(0xFF121212),
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(height: 2.h),
+                                      Text(
+                                        widget.extractedDate ?? 'N/A',
+                                        style: GoogleFonts.inter(
+                                          color: Color(0xFF121212),
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
                               Container(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 13.w, vertical: 4.h),
-                                decoration: ShapeDecoration(
-                                  color: Color(0xFFF5F5F5),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(80.r),
-                                  ),
-                                ),
-                                child: Text(
-                                  chequeData?.chequeNumber ?? 'N/A',
-                                  style: GoogleFonts.inter(
-                                    color: Color(0xFF121212),
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Text(
+                                          "",
+                                          style: TextStyle(
+                                            fontSize: 5.sp,
+                                          ),
+                                        ),
+                                        Text(
+                                          "PKR",
+                                          style: GoogleFonts.inter(
+                                            color: Color(0xFF333333),
+                                            fontSize: 16.sp,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(width: 6.w),
+                                    Text(
+                                      widget.extractedAmount ?? 'N/A',
+                                      style: GoogleFonts.inter(
+                                        color: Color(0xFF333333),
+                                        fontSize: 48.sp,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              Text(
-                                  widget.extractedDate ?? 'N/A',
-                                style: GoogleFonts.inter(
-                                  color: Color(0xFF121212),
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w400,
-                                ),
+                              SizedBox(height: 10.h),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    chequeData?.payeeName ?? 'N/A',
+                                    style: GoogleFonts.roboto(
+                                      color: Color(0xFF121212),
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  SizedBox(height: 2.h),
+                                  Text(
+                                    chequeData?.ibanNumber ?? 'N/A',
+                                    style: GoogleFonts.inter(
+                                      color: Color(0xFF777777),
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                  SizedBox(height: 2.h),
+                                  Text(
+                                    chequeData?.bankName ?? 'N/A',
+                                    style: GoogleFonts.inter(
+                                      color: Color(0xFF777777),
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 5.h,
+                                  )
+                                ],
                               ),
                             ],
                           ),
-                          SizedBox(height: 6.h),
-                          Text(
-                            widget.extractedAmount ?? 'N/A',
-                            style: GoogleFonts.inter(
-                              color: Color(0xFF333333),
-                              fontSize: 48.sp,
-                              fontWeight: FontWeight.w400,
+                        ),
+                        Skeletonizer(
+                          enabled: widget.extractedMicr == "",
+                          child: Container(
+                            padding: EdgeInsets.only(
+                                top: 8.w,
+                                left: 20.w,
+                                right: 20.w,
+                                bottom: 10.w),
+                            decoration: ShapeDecoration(
+                              color: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.only(
+                                  bottomRight: Radius.circular(16.r),
+                                  bottomLeft: Radius.circular(16.r),
+                                ),
+                              ),
+                              shadows: [
+                                BoxShadow(
+                                  color: Color(0x07000000),
+                                  blurRadius: 8.r,
+                                  offset: Offset(0, 9.h),
+                                ),
+                                BoxShadow(
+                                  color: Color(0x07000000),
+                                  blurRadius: 3.r,
+                                  offset: Offset(0, 2.h),
+                                )
+                              ],
                             ),
-                          ),
-                          SizedBox(height: 25.h),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                chequeData?.payeeName ?? 'N/A',
-                                style: GoogleFonts.roboto(
-                                  color: Color(0xFF121212),
-                                  fontSize: 18.sp,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              SizedBox(height: 2.h),
-                              Text(
-                                chequeData?.ibanNumber ?? 'N/A',
-                                style: GoogleFonts.inter(
-                                  color: Color(0xFF777777),
-                                  fontSize: 16.sp,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                              SizedBox(height: 2.h),
-                              Text(
-                                chequeData?.bankName ?? 'N/A',
-                                style: GoogleFonts.inter(
-                                  color: Color(0xFF777777),
-                                  fontSize: 16.sp,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                              SizedBox(height: 2.h),
-                              // widget.extractedMicr == null
-                              //     ? Text("582521d360540506b005067901ad234",
-                              //         style: TextStyle(
-                              //           fontFamily: 'MICR',
-                              //           fontSize: 18.sp,
-                              //           fontWeight: FontWeight.w600,
-                              //           color: UtilsColors.gray2,
-                              //         ))
-                              //     : Text(widget.extractedMicr ?? "",
-                              //         style: TextStyle(
-                              //           // fontFamily: 'MICR',
-                              //           fontSize: 13.sp,
-                              //           fontWeight: FontWeight.w600,
-                              //           color: UtilsColors.gray2,
-                              //         )),
-                              Text(
-                                  chequeData?.micrCode ?? 'N/A',
-                                  style: TextStyle(
-                                        // fontFamily: 'MICR',
-                                        fontSize: 13.sp,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: Text(widget.extractedMicr ?? 'N/A',
+                                      style: TextStyle(
+                                        fontFamily: 'micr-enc',
+                                        fontSize: 14.sp,
                                         fontWeight: FontWeight.w600,
                                         color: UtilsColors.gray2,
                                       )),
-                            ],
+                                )
+                              ],
+                            ),
                           ),
-                        ],
-                      ),
+                        ),
+                        SizedBox(
+                          height: 20.h,
+                        ),
+                        Image.asset(
+                          "assets/icons/south.png",
+                          width: 15.w,
+                        ),
+                        SizedBox(
+                          height: 20.h,
+                        ),
+                        buildAccountsRow(
+                          context,
+                          0,
+                          StaticData.accounts[accountIndex]?['name'] ?? "",
+                          StaticData.accounts[accountIndex]?['number'] ?? "",
+                          StaticData.accounts[accountIndex]?['branch'] ?? "",
+                          () {},
+                        ),
+                        SizedBox(height: 30.h),
+                      ],
                     ),
-                    SizedBox(
-                      height: 20.h,
-                    ),
-                    Image.asset(
-                      "assets/icons/south.png",
-                      width: 15.w,
-                    ),
-                    SizedBox(
-                      height: 20.h,
-                    ),
-                    buildAccountsRow(
-                      context,
-                      0,
-                      StaticData.accounts[accountIndex]?['name'] ?? "",
-                      StaticData.accounts[accountIndex]?['number'] ?? "",
-                      StaticData.accounts[accountIndex]?['branch'] ?? "",
-                      () {},
-                    ),
-                    // Expanded(child: Container()),
                     SizedBox(
                       height: 16.h,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          width: 42.w,
-                          height: 44.h,
-                          padding: const EdgeInsets.all(12),
-                          decoration: ShapeDecoration(
-                            color: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(180.r),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              Helper.createRoute(
+                                  SnapShot(
+                                extractedAmount: widget.extractedAmount,
+                                extractedMicr: widget.extractedMicr,
+                                extractedDate: widget.extractedDate,
+                              )),
+                            );
+                          },
+                          child: Container(
+                            width: 42.w,
+                            height: 44.h,
+                            padding: const EdgeInsets.all(12),
+                            decoration: ShapeDecoration(
+                              color: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(180.r),
+                              ),
+                              shadows: [
+                                BoxShadow(
+                                  color: Color(0x0F000000),
+                                  blurRadius: 2,
+                                  offset: Offset(0, 3),
+                                  spreadRadius: 0,
+                                )
+                              ],
                             ),
-                            shadows: [
-                              BoxShadow(
-                                color: Color(0x0F000000),
-                                blurRadius: 2,
-                                offset: Offset(0, 3),
-                                spreadRadius: 0,
-                              )
-                            ],
-                          ),
-                          child: Image.asset(
-                            width: 18.w,
-                            height: 18.h,
-                            "assets/icons/share.png",
-                            fit: BoxFit.contain,
+                            child: Image.asset(
+                              width: 18.w,
+                              height: 18.h,
+                              "assets/icons/share.png",
+                              fit: BoxFit.contain,
+                            ),
                           ),
                         ),
                         SizedBox(
@@ -472,35 +560,35 @@ class _TransactionState extends State<Transaction> {
                       ],
                     ),
                     SizedBox(height: 45.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Powered by',
-                          style: TextStyle(
-                            color: Color(0xFF121212),
-                            fontSize: 10.sp,
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(width: 5.w),
-                        Column(
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 0.h),
-                              child: Image.asset(
-                                'assets/icons/nift.png',
-                                width: 41.w,
-                                height: 18.h,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                            SizedBox(height: 8.h),
-                          ],
-                        )
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     Text(
+                    //       'Powered by',
+                    //       style: TextStyle(
+                    //         color: Color(0xFF121212),
+                    //         fontSize: 10.sp,
+                    //         fontFamily: 'Inter',
+                    //         fontWeight: FontWeight.w400,
+                    //       ),
+                    //     ),
+                    //     SizedBox(width: 5.w),
+                    //     Column(
+                    //       children: [
+                    //         Padding(
+                    //           padding: EdgeInsets.only(bottom: 0.h),
+                    //           child: Image.asset(
+                    //             'assets/icons/nift.png',
+                    //             width: 41.w,
+                    //             height: 18.h,
+                    //             fit: BoxFit.contain,
+                    //           ),
+                    //         ),
+                    //         SizedBox(height: 8.h),
+                    //       ],
+                    //     )
+                    //   ],
+                    // ),
                     // SizedBox(height: 5.h),
                   ],
                 ),
