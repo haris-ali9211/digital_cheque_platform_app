@@ -53,3 +53,24 @@ class SelectAccountStateLoaded extends ProcessChequeState {
   SelectAccountStateLoaded({required this.processChequeStateModel})
       : super(processChequeStateModel: processChequeStateModel);
 }
+
+class ExtractMicrCodeLoading extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  ExtractMicrCodeLoading({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}
+
+class ExtractMicrCodeLoaded extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  ExtractMicrCodeLoaded({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}
+
+class ExtractMicrCodeFailed extends ProcessChequeState {
+  final ProcessChequeStateModel processChequeStateModel;
+
+  ExtractMicrCodeFailed({required this.processChequeStateModel})
+      : super(processChequeStateModel: processChequeStateModel);
+}

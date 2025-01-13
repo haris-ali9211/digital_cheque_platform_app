@@ -24,3 +24,12 @@ class SelectAccount extends ProcessChequeEvent {
   @override
   List<Object> get props => [accountIndex!];
 }
+
+class ExtractedMicrCode extends ProcessChequeEvent {
+  final String imageUrl;
+
+  const ExtractedMicrCode(this.imageUrl);
+
+  @override
+  List<Object> get props => [imageUrl];
+}

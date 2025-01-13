@@ -18,9 +18,30 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
         super(ProcessChequeInitial()) {
     on<ProcessCheque>(_onProcessCheque);
     on<SelectAccount>(_onSelectAccount);
+    on<ExtractedMicrCode>(_onExtractedMicrCode);
   }
 
   final ProcessChequeRepository _processChequeRepository;
+
+  Future<void> _onExtractedMicrCode(
+      ExtractedMicrCode event, Emitter<ProcessChequeState> emit) async {
+    try {
+      emit(ExtractMicrCodeLoading(
+          processChequeStateModel: state.processChequeStateModel));
+
+      final micrCode = await _processChequeRepository
+          .processChequeAndExtractMicrCode(event.imageUrl ?? "");
+
+      emit(ExtractMicrCodeLoaded(
+          processChequeStateModel: state.processChequeStateModel
+              .copyWith(extractedMicrCode: micrCode)));
+    } catch (e) {
+      print("error extracting mixcr code: $e");
+      emit(ExtractMicrCodeFailed(
+          processChequeStateModel: state.processChequeStateModel
+              .copyWith(errorMessage: e.toString())));
+    }
+  }
 
   Future<void> _onSelectAccount(
       SelectAccount event, Emitter<ProcessChequeState> emit) async {
@@ -36,15 +57,16 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
       emit(ProcessChequeStateLoading(
           processChequeStateModel: state.processChequeStateModel));
 
-      final uuid = const Uuid();
-      String uuidString = uuid.v4();
+      final uuidString = Helper.generateUniqueId();
+
       String uniqueFileName = "$uuidString.${DateTime.now()}";
       var url = await Helper.uploadImageToFirebase(
           event.file!, uniqueFileName);
 
-      print("url $url");
       final chequeData =
           await _processChequeRepository.processChequeWithGPT(url ?? "");
+
+      // add(ExtractedMicrCode(url ?? ""));
 
       emit(ProcessChequeStateLoaded(
           processChequeStateModel:
