@@ -42,23 +42,26 @@ class NIFTBloc extends Bloc<NIFTEvent, NIFTState> {
       emit(NIFTDepositChequeLoading(niftStateModel: state.niftStateModel));
 
       await _niftRepository.NIFTDepositCheque(
-          issuerBankCode: event.issuerBankCode,
-          issuerAccountNumber: event.issuerAccountNumber,
-          issuerAccountTitle: event.issuerAccountTitle,
-          beneficiaryAccountNumber: event.beneficiaryAccountNumber,
-          beneficiaryAccountTitle: event.beneficiaryAccountTitle,
-          beneficiaryBankCode: event.beneficiaryBankCode,
-          chequeNumber: event.chequeNumber,
+          beneficiaryCnic: event.beneficiaryCnic,
+          beneficiaryNickName: event.beneficiaryNickName,
+          amount: event.amount,
+          payeeName: event.payeeName,
           chequeDate: event.chequeDate,
-          chequeAmount: event.amount,
-          chequeBackImg: event.chequeBackImg,
-          chequeFrontImg: event.chequeFrontImg,
+          micrIssuerBank: event.micrIssuerBank,
+          micrIssuerBranch: event.micrIssuerBranch,
+          micrIssuerAccountNumber: event.micrIssuerAccountNumber,
+          micrChequeNumber: event.micrChequeNumber,
+          ocrIssuerAccountTitle: event.ocrIssuerAccountTitle,
+          ocrIssuerAccountNumber: event.ocrIssuerAccountNumber,
+          ocrChequeNumber: event.ocrChequeNumber,
+          icrChequeDate: event.icrChequeDate,
+          icrAmount: event.icrAmount,
+          icrPayeeTitle: event.icrPayeeTitle,
+          icrAmountWords: event.icrAmountWords,
+          micr: event.micr,
           mfa: event.mfa,
-          depositorType: event.depositorType,
-          status: event.status,
-          latitude: event.latitude,
-          longitude: event.longitude,
-          deviceID: event.deviceID);
+          chequeFrontImg: event.chequeFrontImg,
+          chequeBackImg: event.chequeBackImg);
 
       emit(NIFTDepositChequeLoaded(niftStateModel: state.niftStateModel));
     } catch (e) {
@@ -66,4 +69,5 @@ class NIFTBloc extends Bloc<NIFTEvent, NIFTState> {
       emit(NIFTDepositChequeFailed(niftStateModel: state.niftStateModel));
     }
   }
+
 }
