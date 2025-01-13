@@ -14,7 +14,7 @@ class ApiPathHelper {
       case APIPath.analyzeCheque:
         return "/cheque";
       case APIPath.NIFTAuthentication:
-        return "/v2/authenticate";
+        return "/v1/authenticate";
       case APIPath.DCPAuthentication:
         return "/token";
       case APIPath.NIFTDepositCheque:
