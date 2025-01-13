@@ -4,6 +4,20 @@ class StaticData {
   static final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
   GlobalKey<ScaffoldMessengerState>();
 
+  static final banksUtils = {
+    000:{
+      "name": "HBL",
+      "asset": "assets/icons/meezan.png",
+      "width": 90,
+      "height": 50
+    },
+    123:{
+      "name": "Bank Alfalah",
+      "asset": "assets/icons/BAF.png",
+      "width": 125,
+      "height": 60
+    }
+  };
   static final accounts = {
     1: {
       "name": 'Asim Khan',
