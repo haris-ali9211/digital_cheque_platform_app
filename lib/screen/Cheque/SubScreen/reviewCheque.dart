@@ -423,9 +423,23 @@ class _ReviewChequeState extends State<ReviewCheque> {
               child: ElevatedButton(
                 onPressed: () async {
                   if (imagesFile.isNotEmpty && imagesFile[0] != null) {;
-                    context.read<ProcessChequeBloc>().add(
-                          ProcessCheque(file: imagesFile[0]!),
-                        );
+
+                    final compressionQualityString = context
+                        .read<ProcessChequeBloc>()
+                        .state
+                        .processChequeStateModel
+                        .chequeDetailsParseWithGPT;
+
+                    if (compressionQualityString != null) {
+                      Future.delayed(const Duration(milliseconds: 500), () {
+                        Navigator.push(
+                            context, Helper.createRoute(ChequeDetails()));
+                      });
+                    } else {
+                      context.read<ProcessChequeBloc>().add(
+                            ProcessCheque(file: imagesFile[0]!),
+                          );
+                    }
                   }
                 },
                 style: ElevatedButton.styleFrom(
