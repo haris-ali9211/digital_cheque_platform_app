@@ -170,7 +170,7 @@ class _DepositState extends State<Deposit> {
                               top: 18.h,
                             ),
                             decoration: ShapeDecoration(
-                              color: Color(0xffe0ffe0),
+                              color: UtilsColors.BAF,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.only(
                                   topLeft: Radius.circular(16.r),
@@ -197,9 +197,9 @@ class _DepositState extends State<Deposit> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Image.asset(
-                                      'assets/icons/HBL.png',
-                                      width: 90.w,
-                                      height: 50.h,
+                                      'assets/icons/BAF.png',
+                                      width: 125.w,
+                                      height: 60.h,
                                       fit: BoxFit.contain,
                                     ),
                                     Column(
@@ -310,7 +310,7 @@ class _DepositState extends State<Deposit> {
                             ),
                           ),
                           Skeletonizer(
-                            enabled: modifiedMicrCode == "",
+                            enabled: modifiedMicrCode == "" ,
                             child: Container(
                               padding: EdgeInsets.only(
                                   top: 8.w,
