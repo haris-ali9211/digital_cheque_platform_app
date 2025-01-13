@@ -17,7 +17,7 @@ class ProcessChequeRepository {
     };
 
     final response = await HttpClient.instance.postData(
-        "${ApiPathHelper.getValue(APIPath.analyzeChequeWithGPT)}/process-cheque-gpt/",
+        "${ApiPathHelper.getValue(APIPath.analyzeCheque)}/process-cheque-gpt/",
         json.encode(requestBody),
         null);
 
@@ -25,5 +25,18 @@ class ProcessChequeRepository {
         ChequeDetailsParseWithGPT.fromJson(response);
 
     return parsedResponse;
+  }
+
+  Future processChequeAndExtractMicrCode(String url) async {
+    var requestBody = {
+      "image_url": url,
+    };
+
+    final response = await HttpClient.instance.postData(
+        "${ApiPathHelper.getValue(APIPath.analyzeCheque)}/extract-micr/url",
+        json.encode(requestBody),
+        null);
+
+    return response["micr_line"];
   }
 }
