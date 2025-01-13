@@ -21,6 +21,8 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   late bool _visible;
+  bool isError = false;
+  String? errorMessage;
 
   PackageInfo _packageInfo = PackageInfo(
     appName: 'Unknown',
@@ -82,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen> {
         backgroundColor: Colors.transparent,
         body: AnimatedOpacity(
           opacity: _visible ? 1.0 : 0.0,
-          duration: Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
           child: SizedBox(
             width: double.infinity,
             child: Column(
@@ -98,6 +100,12 @@ class _SplashScreenState extends State<SplashScreen> {
                         icon: Icons.error,
                         primaryColor: Colors.red,
                       );
+
+                      setState(() {
+                        isError = true;
+                        errorMessage =
+                            state.configStateModel.errorMessage ?? "";
+                      });
                     }
                     if (state is FetchConfigSettingStateLoaded) {
                       context.read<NIFTBloc>().add(NIFTAuthenticate(
@@ -106,6 +114,7 @@ class _SplashScreenState extends State<SplashScreen> {
                             "0001",
                             "4219876578907",
                           ));
+                      // goToHomeScreen();
                     }
 
                     if(state is GenerateTokenStateFailed){
@@ -115,6 +124,12 @@ class _SplashScreenState extends State<SplashScreen> {
                         icon: Icons.error,
                         primaryColor: Colors.red,
                       );
+
+                      setState(() {
+                        isError = true;
+                        errorMessage =
+                            state.configStateModel.errorMessage ?? "";
+                      });
                     }
                     if (state is GenerateTokenStateLoaded) {
                       context.read<ConfigBloc>().add(
@@ -133,6 +148,10 @@ class _SplashScreenState extends State<SplashScreen> {
                         icon: Icons.error,
                         primaryColor: Colors.red,
                       );
+                      setState(() {
+                        isError = true;
+                        errorMessage = state.niftStateModel.errorMessage ?? "";
+                      });
                     }
                     if (state is NIFTAuthenticatedLoaded) {
                       goToHomeScreen();
@@ -163,11 +182,16 @@ class _SplashScreenState extends State<SplashScreen> {
                 SizedBox(
                   height: 12,
                   width: 12,
-                  child: CircularProgressIndicator(
-                    color: Colors.black.withOpacity(0.9),
+                  child: isError
+                      ? Icon(
+                          Icons.error,
+                          color: Colors.red,
+                        )
+                      : CircularProgressIndicator(
+                          color: Colors.black.withOpacity(0.9),
                     strokeWidth: 1.0,
-                  ),
-                )
+                        ),
+                ),
               ],
             ),
           ),
