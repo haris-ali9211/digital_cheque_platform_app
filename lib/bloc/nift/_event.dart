@@ -22,63 +22,71 @@ class NIFTAuthenticate extends NIFTEvent {
 
 
 class DepositCheque extends NIFTEvent {
-  final String issuerBankCode;
-  final String issuerAccountNumber;
-  final String issuerAccountTitle;
-  final String beneficiaryBankCode;
-  final String beneficiaryAccountNumber;
-  final String beneficiaryAccountTitle;
-  final String chequeNumber;
-  final double amount;
-  final String chequeDate;
-  final String chequeFrontImg;
-  final String chequeBackImg;
-  final String mfa;
-  final String depositorType;
-  final String status;
-  final double latitude;
-  final double longitude;
-  final String deviceID;
+  final int beneficiaryCnic; // Added for beneficiary_cnic
+  final String beneficiaryNickName; // Added for beneficiary_nick_name
+  final double amount; // Same as amount in JSON
+  final String payeeName; // Added for payee_name
+  final String chequeDate; // Same as cheque_date in JSON
+  final int micrIssuerBank; // Added for micr_issuer_bank
+  final int micrIssuerBranch; // Added for micr_issuer_branch
+  final String micrIssuerAccountNumber; // Added for micr_issuer_account_number
+  final int micrChequeNumber; // Added for micr_cheque_number
+  final String ocrIssuerAccountTitle; // Added for ocr_issuer_account_title
+  final String ocrIssuerAccountNumber; // Added for ocr_issuer_account_number
+  final String ocrChequeNumber; // Added for ocr_cheque_number
+  final String icrChequeDate; // Added for icr_cheque_date
+  final double icrAmount; // Added for icr_amount
+  final String icrPayeeTitle; // Added for icr_payee_title
+  final String icrAmountWords; // Added for icr_amount_words
+  final String micr; // Added for micr
+  final int mfa; // Same as mfa in JSON
+  final String chequeFrontImg; // Same as chequeFrontImg in JSON
+  final String chequeBackImg; // Same as chequeBackImg in JSON
 
   const DepositCheque({
-    required this.issuerBankCode,
-    required this.issuerAccountNumber,
-    required this.issuerAccountTitle,
-    required this.beneficiaryBankCode,
-    required this.beneficiaryAccountNumber,
-    required this.beneficiaryAccountTitle,
-    required this.chequeNumber,
+    required this.beneficiaryCnic,
+    required this.beneficiaryNickName,
     required this.amount,
+    required this.payeeName,
     required this.chequeDate,
+    required this.micrIssuerBank,
+    required this.micrIssuerBranch,
+    required this.micrIssuerAccountNumber,
+    required this.micrChequeNumber,
+    required this.ocrIssuerAccountTitle,
+    required this.ocrIssuerAccountNumber,
+    required this.ocrChequeNumber,
+    required this.icrChequeDate,
+    required this.icrAmount,
+    required this.icrPayeeTitle,
+    required this.icrAmountWords,
+    required this.micr,
+    required this.mfa,
     required this.chequeFrontImg,
     required this.chequeBackImg,
-    required this.mfa,
-    required this.depositorType,
-    required this.status,
-    required this.latitude,
-    required this.longitude,
-    required this.deviceID
   });
 
   @override
   List<Object?> get props => [
-    issuerBankCode,
-    issuerAccountNumber,
-    issuerAccountTitle,
-    beneficiaryBankCode,
-    beneficiaryAccountNumber,
-    beneficiaryAccountTitle,
-    chequeNumber,
+    beneficiaryCnic,
+    beneficiaryNickName,
     amount,
+    payeeName,
     chequeDate,
+    micrIssuerBank,
+    micrIssuerBranch,
+    micrIssuerAccountNumber,
+    micrChequeNumber,
+    ocrIssuerAccountTitle,
+    ocrIssuerAccountNumber,
+    ocrChequeNumber,
+    icrChequeDate,
+    icrAmount,
+    icrPayeeTitle,
+    icrAmountWords,
+    micr,
+    mfa,
     chequeFrontImg,
     chequeBackImg,
-    mfa,
-    depositorType,
-    status,
-    latitude,
-    longitude,
-    deviceID
   ];
-
 }
