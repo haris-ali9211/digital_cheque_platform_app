@@ -31,10 +31,10 @@ class HttpClient {
     try {
       var requestBody = excludeBaseURL
           ? {
-        "client_id": "client_id",
-        "client_secret": "client_secret",
-        "branch_code": "branch_code",
-        "cnic": "cnic",
+        "client_id": "704659ca-316e-48fd-b87c-75bce3eb25f5",
+        "client_secret": "92cc5112-5b91-44c8-9406-45024e5df215",
+        "branch_code": "0001",
+        "cnic": "4219876578907"
       }
           : {
         "client_id": "client_id",
