@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:digital_cheque_platform/bloc/process_cheque/_bloc.dart';
 import 'package:digital_cheque_platform/screen/Services/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
@@ -36,6 +38,24 @@ class _ChequeState extends State<Cheque> {
 
       final frontImage = await scanner.scanDocument();
       if (frontImage.images.isNotEmpty) {
+        File? frontImageFile = frontImage.images.first.isNotEmpty
+            ? File(frontImage.images.first)
+            : null;
+
+        // final uuidString = Helper.generateUniqueId();
+        //
+        // String uniqueFileName = "$uuidString.${DateTime.now()}";
+        // var imageUrl =
+        //     await Helper.uploadImageToFirebase(frontImageFile!, uniqueFileName);
+        //
+        // context
+        //     .read<ProcessChequeBloc>()
+        //     .add(ExtractedMicrCode(imageUrl ?? ""));
+
+        context
+            .read<ProcessChequeBloc>()
+            .add(ProcessCheque(file: frontImageFile));
+
         setState(() {
           chequeImages = {
             'front': frontImage.images.first,
