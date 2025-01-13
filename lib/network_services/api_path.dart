@@ -1,5 +1,5 @@
 enum APIPath {
-  analyzeChequeWithGPT,
+  analyzeCheque,
   getConfigSetting,
   NIFTAuthentication,
   DCPAuthentication,
@@ -11,7 +11,7 @@ class ApiPathHelper {
     switch (path) {
       case APIPath.getConfigSetting:
         return "/misc";
-      case APIPath.analyzeChequeWithGPT:
+      case APIPath.analyzeCheque:
         return "/cheque";
       case APIPath.NIFTAuthentication:
         return "/v2/authenticate";
