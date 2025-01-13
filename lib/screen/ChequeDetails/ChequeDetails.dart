@@ -22,7 +22,12 @@ class ChequeDetails extends StatefulWidget {
 }
 
 class _ChequeDetailsState extends State<ChequeDetails> {
-  late TextEditingController _textController;
+  late TextEditingController _amountTextController;
+  late TextEditingController _payeeTextController;
+
+  FocusNode _accountFocusNode = FocusNode();
+  FocusNode _payeeFocusNode = FocusNode();
+
   late FocusNode _focusNode;
   late String selectedDate;
 
@@ -39,7 +44,8 @@ class _ChequeDetailsState extends State<ChequeDetails> {
       // String amount = Helper.extractNumberFromText(
       //         chequeData.amountNumeric) ??
       //     "";
-      _textController = TextEditingController(text:  chequeData.amountNumeric);
+      _amountTextController = TextEditingController(text:  chequeData.amountNumeric);
+      _payeeTextController = TextEditingController(text:  chequeData.payeeName);
 
       try {
         selectedDate = (chequeData.date != null && chequeData.date.isNotEmpty)
@@ -57,7 +63,12 @@ class _ChequeDetailsState extends State<ChequeDetails> {
 
   @override
   void dispose() {
-    _textController.dispose();
+    _amountTextController.dispose();
+    _payeeTextController.dispose();
+
+    _payeeFocusNode.dispose();
+    _accountFocusNode.dispose();
+
     _focusNode.dispose();
     super.dispose();
   }
@@ -209,8 +220,8 @@ class _ChequeDetailsState extends State<ChequeDetails> {
           child: ElevatedButton(
             onPressed: () {
               Navigator.push(context, Helper.createRoute( Deposit(
-                extractedMicr: chequeData?.amountNumeric,
-                extractedAmount: _textController.text,
+                extractedMicr: chequeData?.micrCode,
+                extractedAmount: _amountTextController.text,
                 extractedDate: selectedDate.isNotEmpty?selectedDate: chequeData?.date,
               )));
             },
@@ -264,12 +275,13 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                         ),
                       ),
                       TextFormField(
-                        controller: _textController,
+                        controller: _amountTextController,
+                        focusNode: _accountFocusNode,
                         keyboardType: TextInputType.number,
                         onChanged: (value) {
                           setState(() {
                             final newText = currencyTextInputFormatter(value);
-                            _textController.value = TextEditingValue(
+                            _amountTextController.value = TextEditingValue(
                               text: newText,
                               selection: TextSelection.collapsed(
                                   offset: newText.length),
@@ -303,6 +315,62 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                         style: TextStyle(
                           color: Colors.black,
                           fontSize: 25,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      SizedBox(height: 20.h),
+                      Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: Text(
+                          "Payee",
+                          style: GoogleFonts.inter(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                      TextFormField(
+                        controller: _payeeTextController,
+                        focusNode: _payeeFocusNode,
+                        keyboardType: TextInputType.text,
+                        onChanged: (value) {
+                          // setState(() {
+                          //   final newText = currencyTextInputFormatter(value);
+                          //   _amountTextController.value = TextEditingValue(
+                          //     text: newText,
+                          //     selection: TextSelection.collapsed(
+                          //         offset: newText.length),
+                          //   );
+                          // });
+                        },
+                        decoration: InputDecoration(
+                          hintText: "Please enter payee name",
+                          hintStyle: GoogleFonts.inter(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w200,
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(8)),
+                          ),
+                          filled: true,
+                          fillColor: Colors.white,
+                          // suffixIcon: Padding(
+                          //   padding: EdgeInsets.all(10),
+                          //   child: Text(
+                          //     "PKR",
+                          //     style: GoogleFonts.roboto(
+                          //       fontSize: 22,
+                          //       fontWeight: FontWeight.w600,
+                          //     ),
+                          //   ),
+                          // ),
+                        ),
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 14.sp,
                           fontWeight: FontWeight.w400,
                         ),
                       ),
