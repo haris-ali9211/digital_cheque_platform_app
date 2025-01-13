@@ -10,4 +10,6 @@ class UtilsColors {
   static var lightGray = Color(0xFFE8E8E8);
   static var gray = Color(0xFFA2A2A2);
   static var gray2 = Color(0xFF787878);
+  static var BAF =  Color(0xFFFDE9E9);
+  static var HBL = const Color(0xffe0ffe0);
 }
