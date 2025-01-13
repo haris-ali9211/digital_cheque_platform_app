@@ -27,10 +27,8 @@ class HttpClient {
 
     return currentTime.isAfter(expiryTime);
   }
-
-  /// Refresh the token
   Future<void> refreshToken({bool excludeBaseURL = false}) async {
-    try{
+    try {
       var requestBody = excludeBaseURL
           ? {
         "client_id": "client_id",
@@ -45,13 +43,19 @@ class HttpClient {
 
       final url = excludeBaseURL
           ? "${ApiBase.NIFTBaseURL}${ApiPathHelper.getValue(APIPath.NIFTAuthentication)}"
-          : "${ApiPathHelper.getValue(APIPath.DCPAuthentication)}/generate-token/";
+          : "${ApiBase.baseURL}${ApiPathHelper.getValue(APIPath.DCPAuthentication)}/generate-token/";
 
-      final response =
-      await http.post(Uri.parse(url), body: requestBody, headers: {
-        "content-type": "application/json",
-        "accept": "application/json",
-      });
+      // Serialize the requestBody to JSON
+      final jsonBody = jsonEncode(requestBody);
+
+      final response = await http.post(
+        Uri.parse(url),
+        body: jsonBody,
+        headers: {
+          "content-type": "application/json",
+          "accept": "application/json",
+        },
+      );
 
       final responseBody = json.decode(response.body);
       final expiresInSeconds = responseBody["expires_in"];
@@ -66,8 +70,7 @@ class HttpClient {
         SecureStorage.setDCPAccessToken(responseBody["token"]);
         SecureStorage.setAccessDCPTokenExpiryTime(formattedExpiryTime);
       }
-    }
-    catch(e){
+    } catch (e) {
       rethrow;
     }
   }
