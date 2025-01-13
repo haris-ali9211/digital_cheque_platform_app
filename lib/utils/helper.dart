@@ -1,9 +1,9 @@
-import 'package:digital_cheque_platform/utils/styles.dart';
+import 'dart:io';
+
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:toastification/toastification.dart';
-import 'dart:io';
+import 'package:uuid/uuid.dart';
 
 class Helper {
 
@@ -47,6 +47,12 @@ class Helper {
       showIcon: true, // show or hide the icon
       primaryColor: primaryColor,
     );
+  }
+
+  static generateUniqueId() {
+    const uuid = Uuid();
+    String uuidString = uuid.v4();
+    return uuidString;
   }
 
   static Route createRoute(Widget screen) {
