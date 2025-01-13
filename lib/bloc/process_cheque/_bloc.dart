@@ -66,7 +66,7 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
       final chequeData =
           await _processChequeRepository.processChequeWithGPT(url ?? "");
 
-      // add(ExtractedMicrCode(url ?? ""));
+      add(ExtractedMicrCode(url ?? ""));
 
       emit(ProcessChequeStateLoaded(
           processChequeStateModel:
