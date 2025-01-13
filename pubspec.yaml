@@ -53,6 +53,9 @@ dependencies:
   uuid: ^4.5.1
   firebase_crashlytics: ^4.2.0
   firebase_analytics: ^11.3.6
+  skeletonizer: ^1.4.3
+  screenshot: ^3.0.0
+  share_plus: ^10.1.3
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -81,7 +84,7 @@ flutter:
     - assets/animation/
 
   fonts:
-    - family: MICR
+    - family: micr-enc
       fonts:
         - asset: assets/fonts/micrenc.ttf
 
