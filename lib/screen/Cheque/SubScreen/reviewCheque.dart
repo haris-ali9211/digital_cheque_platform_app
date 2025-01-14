@@ -120,6 +120,29 @@ class _ReviewChequeState extends State<ReviewCheque> {
                     children: [
                       BlocListener<ProcessChequeBloc, ProcessChequeState>(
                           listener: (context, state) {
+                            if (state is ExtractMicrCodeLoading) {
+                              setState(() {
+                                isLoading = false;
+                              });
+                              Future.delayed(const Duration(milliseconds: 500),
+                                  () {
+                                Navigator.push(context,
+                                    Helper.createRoute(ChequeDetails()));
+                              });
+                            }
+
+                            if(state is ExtractMicrCodeFailed){
+                              setState(() {
+                                isLoading = false;
+                              });
+                              Helper.showToast(
+                                context: null,
+                                message: "${state.processChequeStateModel.errorMessage}",
+                                icon: Icons.error,
+                                primaryColor: Colors.red,
+                              );
+                            }
+
                             if (state is ProcessChequeStateLoading) {
                               setState(() {
                                 isLoading = true;
@@ -137,15 +160,15 @@ class _ReviewChequeState extends State<ReviewCheque> {
                               );
                             }
                             if (state is ProcessChequeStateLoaded) {
-                              setState(() {
-                                isLoading = false;
-                              });
-                              Future.delayed(const Duration(milliseconds: 500),
-                                  () {
-                                Navigator.push(
-                                    context,
-                                    Helper.createRoute(ChequeDetails()));
-                              });
+                              // setState(() {
+                              //   isLoading = false;
+                              // });
+                              // Future.delayed(const Duration(milliseconds: 500),
+                              //     () {
+                              //   Navigator.push(
+                              //       context,
+                              //       Helper.createRoute(ChequeDetails()));
+                              // });
                             }
                           },
                           child: Container()),
@@ -422,25 +445,28 @@ class _ReviewChequeState extends State<ReviewCheque> {
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
               child: ElevatedButton(
                 onPressed: () async {
-                  if (imagesFile.isNotEmpty && imagesFile[0] != null) {;
-
-                    final compressionQualityString = context
-                        .read<ProcessChequeBloc>()
-                        .state
-                        .processChequeStateModel
-                        .chequeDetailsParseWithGPT;
-
-                    if (compressionQualityString != null) {
-                      Future.delayed(const Duration(milliseconds: 500), () {
-                        Navigator.push(
-                            context, Helper.createRoute(ChequeDetails()));
-                      });
-                    } else {
-                      context.read<ProcessChequeBloc>().add(
-                            ProcessCheque(file: imagesFile[0]!),
-                          );
-                    }
-                  }
+                  setState(() {
+                    isLoading = true;
+                  });
+                  // if (imagesFile.isNotEmpty && imagesFile[0] != null) {;
+                  //
+                  //   final compressionQualityString = context
+                  //       .read<ProcessChequeBloc>()
+                  //       .state
+                  //       .processChequeStateModel
+                  //       .chequeDetailsParseWithGPT;
+                  //
+                  //   if (compressionQualityString != null) {
+                  //     Future.delayed(const Duration(milliseconds: 500), () {
+                  //       Navigator.push(
+                  //           context, Helper.createRoute(ChequeDetails()));
+                  //     });
+                  //   } else {
+                  //     context.read<ProcessChequeBloc>().add(
+                  //           ProcessCheque(file: imagesFile[0]!),
+                  //         );
+                  //   }
+                  // }
                 },
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
