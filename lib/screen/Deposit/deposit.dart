@@ -55,16 +55,15 @@ class _DepositState extends State<Deposit> {
         .processChequeStateModel
         .chequeDetailsParseWithGPT;
 
-    final micrCode = context
-        .read<ProcessChequeBloc>()
-        .state
-        .processChequeStateModel
-        .extractedMicrCode?.replaceAll(' ', '');
+
+    String? micrCode = context.select(
+          (ProcessChequeBloc bloc) => bloc.state.processChequeStateModel.extractedMicrCode,
+    );
 
     print("micrCode: $micrCode");
 
 
-    String modifiedMicrCode = 'C$micrCode' + 'B';
+    // String modifiedMicrCode = 'C$micrCode' + 'B';
     // if (micrCode != "" && micrCode != null) {
     //
     //   micrCode?.replaceAll(' ', '');
@@ -310,7 +309,7 @@ class _DepositState extends State<Deposit> {
                             ),
                           ),
                           Skeletonizer(
-                            enabled: modifiedMicrCode == "" ,
+                            enabled: micrCode == null || micrCode == "",
                             child: Container(
                               padding: EdgeInsets.only(
                                   top: 8.w,
@@ -343,7 +342,7 @@ class _DepositState extends State<Deposit> {
                                 children: [
                                   SizedBox(
                                     width: double.infinity,
-                                    child: Text(modifiedMicrCode ?? 'N/A',
+                                    child: Text('C$micrCode' + 'B' ?? 'N/A',
                                         style: TextStyle(
                                           fontFamily: 'micr-enc',
                                           fontSize: 14.sp,
@@ -395,7 +394,7 @@ class _DepositState extends State<Deposit> {
                         context,
                         Helper.createRoute( Transaction(
                           extractedAmount: widget.extractedAmount,
-                          extractedMicr: modifiedMicrCode,
+                          extractedMicr: 'C$micrCode' + 'B',
                           extractedDate: widget.extractedDate,
                         )),
                       );
