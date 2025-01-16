@@ -39,9 +39,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
     _visible = false;
     Timer(const Duration(seconds: 1), () {
-      setState(() {
+      // setState(() {
         _visible = true;
-      });
+      // });
     });
 
     context.read<ConfigBloc>().add(
@@ -108,13 +108,13 @@ class _SplashScreenState extends State<SplashScreen> {
                       });
                     }
                     if (state is FetchConfigSettingStateLoaded) {
-                      context.read<NIFTBloc>().add(NIFTAuthenticate(
-                            "704659ca-316e-48fd-b87c-75bce3eb25f5",
-                            "92cc5112-5b91-44c8-9406-45024e5df215",
-                            "0001",
-                            "4219876578907",
-                          ));
-                      // goToHomeScreen();
+                      // context.read<NIFTBloc>().add(NIFTAuthenticate(
+                      //       "704659ca-316e-48fd-b87c-75bce3eb25f5",
+                      //       "92cc5112-5b91-44c8-9406-45024e5df215",
+                      //       "0001",
+                      //       "4219876578907",
+                      //     ));
+                      goToHomeScreen();
                     }
 
                     if(state is GenerateTokenStateFailed){
