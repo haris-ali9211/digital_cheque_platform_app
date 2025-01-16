@@ -250,7 +250,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
               Padding(
                 padding: EdgeInsets.only(bottom: 20.h, top: 10.h),
                 child: Text(
-                  "Confirm the Cheque \nDetails",
+                  "Review Cheque \nDetails",
                   style: GoogleFonts.roboto(
                     fontSize: 30.sp,
                     fontWeight: FontWeight.w700,
