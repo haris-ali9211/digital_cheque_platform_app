@@ -149,7 +149,7 @@ class _DepositState extends State<Deposit> {
                     padding: EdgeInsets.only(bottom: 20.0.h, top: 10.0.h),
                     child: SizedBox(
                       child: Text(
-                        "Select your Account \nto Deposit",
+                        "Confirm Cheque \nDeposit",
                         style: GoogleFonts.roboto(
                           fontSize: 30.sp,
                           fontWeight: FontWeight.w700,
@@ -342,10 +342,10 @@ class _DepositState extends State<Deposit> {
                                 children: [
                                   SizedBox(
                                     width: double.infinity,
-                                    child: Text('C$micrCode' + 'B' ?? 'N/A',
+                                  child: Text(micrCode ?? 'N/A',
                                         style: TextStyle(
                                           fontFamily: 'micr-enc',
-                                          fontSize: 14.sp,
+                                          fontSize: 18.sp,
                                           fontWeight: FontWeight.w600,
                                           color: UtilsColors.gray2,
                                         )),
@@ -394,7 +394,7 @@ class _DepositState extends State<Deposit> {
                         context,
                         Helper.createRoute( Transaction(
                           extractedAmount: widget.extractedAmount,
-                          extractedMicr: 'C$micrCode' + 'B',
+                          extractedMicr: micrCode,
                           extractedDate: widget.extractedDate,
                         )),
                       );
