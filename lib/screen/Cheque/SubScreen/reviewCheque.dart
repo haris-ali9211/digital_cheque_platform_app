@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:rive/rive.dart' as Rive;
 
 import '../../../bloc/config/_bloc.dart';
+import '../../../model/chequeData.dart';
 import '../../../utils/helper.dart';
 import '../../../utils/styles.dart';
 import '../../ChequeDetails/ChequeDetails.dart';
@@ -104,6 +105,11 @@ class _ReviewChequeState extends State<ReviewCheque> {
 
   @override
   Widget build(BuildContext context) {
+    ExtractMicrCodeStatus? micrCodeStatus = context.select(
+      (ProcessChequeBloc bloc) =>
+          bloc.state.processChequeStateModel.micrCodeProcessingStatus,
+    );
+
     return GradientBackground(
       child: Stack(
         children: [
@@ -120,16 +126,21 @@ class _ReviewChequeState extends State<ReviewCheque> {
                     children: [
                       BlocListener<ProcessChequeBloc, ProcessChequeState>(
                           listener: (context, state) {
-                            if (state is ExtractMicrCodeLoading) {
-                              setState(() {
-                                isLoading = false;
-                              });
-                              Future.delayed(const Duration(milliseconds: 500),
-                                  () {
-                                Navigator.push(context,
-                                    Helper.createRoute(ChequeDetails()));
-                              });
-                            }
+                            // if (state is ExtractMicrCodeLoading || state is ExtractMicrCodeLoaded ||state is ProcessChequeStateLoaded) {
+                            //   setState(() {
+                            //     isLoading = false;
+                            //     isLoaded = true;
+                            //   });
+                            // }
+
+                            // if((state is ExtractMicrCodeLoading || state is ExtractMicrCodeLoaded ||state is ProcessChequeStateLoaded) && isLoaded){
+                            //   Future.delayed(const Duration(milliseconds: 500),
+                            //       () {
+                            //     Navigator.push(
+                            //         context,
+                            //         Helper.createRoute(ChequeDetails()));
+                            //   });
+                            // }
 
                             if(state is ExtractMicrCodeFailed){
                               setState(() {
@@ -143,11 +154,6 @@ class _ReviewChequeState extends State<ReviewCheque> {
                               );
                             }
 
-                            if (state is ProcessChequeStateLoading) {
-                              setState(() {
-                                isLoading = true;
-                              });
-                            }
                             if (state is ProcessChequeStateFailed) {
                               setState(() {
                                 isLoading = false;
@@ -160,20 +166,20 @@ class _ReviewChequeState extends State<ReviewCheque> {
                               );
                             }
                             if (state is ProcessChequeStateLoaded) {
-                              // setState(() {
-                              //   isLoading = false;
-                              // });
-                              // Future.delayed(const Duration(milliseconds: 500),
-                              //     () {
-                              //   Navigator.push(
-                              //       context,
-                              //       Helper.createRoute(ChequeDetails()));
-                              // });
+                              setState(() {
+                                isLoading = false;
+                              });
+                              Future.delayed(const Duration(milliseconds: 500),
+                                  () {
+                                Navigator.push(
+                                    context,
+                                    Helper.createRoute(ChequeDetails()));
+                              });
                             }
                           },
                           child: Container()),
                       Text(
-                        "Review Cheque \nFront and Back",
+                        "Review Cheque \nImages",
                         style: GoogleFonts.roboto(
                           fontSize: 30.sp, // Adapted font size
                           fontWeight: FontWeight.w700,
@@ -374,7 +380,8 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                 width: 296.w, // Adapted width
                                 height: 90.h, // Adapted height
                                 child: Text(
-                                  'Keep your cheque ready to scan\nTry to scan in good lighting for better visibility',
+                                  // 'Keep your cheque ready to scan\nTry to scan in good lighting for better visibility',
+                                  'You\'re almost there!\nTake a moment to review your cheque\nimages before the final submission.',
                                   textAlign: TextAlign.center,
                                   style: GoogleFonts.inter(
                                     color: Color(0xFF121212),
@@ -448,6 +455,23 @@ class _ReviewChequeState extends State<ReviewCheque> {
                   setState(() {
                     isLoading = true;
                   });
+
+                  if (micrCodeStatus == ExtractMicrCodeStatus.loading ||
+                      micrCodeStatus == ExtractMicrCodeStatus.loaded) {
+                    Future.delayed(const Duration(milliseconds: 500), () {
+                      Navigator.push(
+                        context,
+                        Helper.createRoute(ChequeDetails()),
+                      );
+                    });
+
+                    setState(() {
+                      isLoading = false;
+                    });
+                  }
+
+                  // print("ss ${micrCodeStatus}");
+                  // print("ss ${currentRoute}");
                   // if (imagesFile.isNotEmpty && imagesFile[0] != null) {;
                   //
                   //   final compressionQualityString = context
