@@ -125,4 +125,11 @@ class EnvironmentVariables {
 }
 
 
+enum ExtractMicrCodeStatus {
+  initial,
+  loading,
+  loaded,
+  failed,
+}
+
 
