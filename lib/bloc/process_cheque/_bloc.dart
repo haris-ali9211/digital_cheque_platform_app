@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:uuid/uuid.dart';
 
+import '../../model/chequeData.dart';
 import '../../repository/processCheque.dart';
 import '../../utils/helper.dart';
 import '_state_model.dart';
@@ -27,19 +27,22 @@ class ProcessChequeBloc extends Bloc<ProcessChequeEvent, ProcessChequeState> {
       ExtractedMicrCode event, Emitter<ProcessChequeState> emit) async {
     try {
       emit(ExtractMicrCodeLoading(
-          processChequeStateModel: state.processChequeStateModel));
+          processChequeStateModel: state.processChequeStateModel.copyWith(
+              micrCodeProcessingStatus: ExtractMicrCodeStatus.loading)));
 
       final micrCode = await _processChequeRepository
           .processChequeAndExtractMicrCode(event.imageUrl ?? "");
 
       emit(ExtractMicrCodeLoaded(
-          processChequeStateModel: state.processChequeStateModel
-              .copyWith(extractedMicrCode: micrCode)));
+          processChequeStateModel: state.processChequeStateModel.copyWith(
+              extractedMicrCode: micrCode,
+              micrCodeProcessingStatus: ExtractMicrCodeStatus.loaded)));
     } catch (e) {
       print("error extracting mixcr code: $e");
       emit(ExtractMicrCodeFailed(
-          processChequeStateModel: state.processChequeStateModel
-              .copyWith(errorMessage: e.toString())));
+          processChequeStateModel: state.processChequeStateModel.copyWith(
+              errorMessage: e.toString(),
+              micrCodeProcessingStatus: ExtractMicrCodeStatus.failed)));
     }
   }
 
