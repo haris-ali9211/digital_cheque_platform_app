@@ -12,12 +12,12 @@ Widget buildServices(BuildContext context, String title, String description,
       borderRadius: BorderRadius.circular(16.r),
       boxShadow: [
         BoxShadow(
-          color: Color(0x07000000),
+          color: UtilsBorder.PrimaryShadow,
           blurRadius: 8.r,
           offset: Offset(0, 9.h),
         ),
         BoxShadow(
-          color: Color(0x07000000),
+          color: UtilsBorder.PrimaryShadow,
           blurRadius: 3.r,
           offset: Offset(0, 2.h),
         ),
