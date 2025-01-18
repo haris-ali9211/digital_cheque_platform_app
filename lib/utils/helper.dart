@@ -14,7 +14,7 @@ class Helper {
       //   // systemNavigationBarColor: Colors.transparent, // Navigation bar
       //   statusBarColor: Colors.transparent, // Status bar
       // ),
-      centerTitle: true,
+      centerTitle: false,
       automaticallyImplyLeading: false,
       surfaceTintColor: Colors.transparent,
       backgroundColor: Colors.transparent,
