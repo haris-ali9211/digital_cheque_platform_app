@@ -62,82 +62,58 @@ class _DepositState extends State<Deposit> {
 
     print("micrCode: $micrCode");
 
-
-    // String modifiedMicrCode = 'C$micrCode' + 'B';
-    // if (micrCode != "" && micrCode != null) {
-    //
-    //   micrCode?.replaceAll(' ', '');
-    //   // Add "A" at the beginning and "C" at the end
-    //   modifiedMicrCode = 'C$micrCode' + 'B';
-    //
-    //   // Add "a" after the 8th character
-    //   modifiedMicrCode = modifiedMicrCode.substring(0, 9) +
-    //       'C' +
-    //
-    //       modifiedMicrCode.substring(8);
-    //
-    //   // Add "b" after the 15th character
-    //   modifiedMicrCode = modifiedMicrCode.substring(0, 16) +
-    //       'A' +
-    //       modifiedMicrCode.substring(15);
-    //
-    //   // Add "a" after the 31st character
-    //   modifiedMicrCode = modifiedMicrCode.substring(0, 32) +
-    //       'C' +
-    //       modifiedMicrCode.substring(31);
-    // }
-
     return GradientBackground(
       child: Stack(
         children: [
           Scaffold(
             backgroundColor: Colors.transparent,
-            appBar: Helper.buildAppBar(
-              context,
-              null,
-              null,
-              [
-                IconButton(
-                  icon: Icon(
-                    Icons.chevron_left,
-                    color: Colors.black,
-                    size: 30.sp,
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                ),
-                Image.asset(
-                  'assets/icons/meezanBank.png',
-                  width: 136.w,
-                  height: 40.8.h,
-                  fit: BoxFit.contain,
-                ),
-                Spacer(),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12.0.w),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: UtilsColors.white,
-                    ),
-                    child: IconButton(
-                      icon: Image.asset(
-                        'assets/icons/home.png',
-                        width: 20.w,
-                        height: 20.h,
-                        fit: BoxFit.contain,
-                      ),
-                      onPressed: () {
-                        Navigator.pushAndRemoveUntil(
-                          context,
-                          Helper.createRoute(const Service()),
-                              (route) => false,
-                        );
+            appBar: AppBar(
+              leading: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).pop();
                       },
+                      child: Icon(
+                        Icons.chevron_left,
+                        color: Colors.black,
+                        size: 24.sp,
+                      ),
                     ),
-                  ),
+                    Image.asset(
+                      'assets/icons/meezanBank.png',
+                      width: 136.w,
+                    ),
+                  ],
                 ),
+              ),
+              title: SizedBox.shrink(),
+              actions: [
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        shape: const CircleBorder(),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 10.w, vertical: 10.h),
+                        // backgroundColor:                   UtilsColors.primary,
+                        overlayColor: UtilsColors.primary),
+                    onPressed: () {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        Helper.createRoute(const Service()),
+                        (route) => false,
+                      );
+                    },
+                    child: Image.asset(
+                      'assets/icons/home.png',
+                      width: 24.w,
+                      height: 24.h,
+                      fit: BoxFit.contain,
+                    )),
               ],
             ),
             body: Padding(
@@ -345,7 +321,7 @@ class _DepositState extends State<Deposit> {
                                   child: Text(micrCode ?? 'N/A',
                                         style: TextStyle(
                                           fontFamily: 'micr-enc',
-                                          fontSize: 18.sp,
+                                          fontSize: 19.sp,
                                           fontWeight: FontWeight.w600,
                                           color: UtilsColors.gray2,
                                         )),
@@ -389,16 +365,24 @@ class _DepositState extends State<Deposit> {
                     setState(() {
                       isLoading = false;
                     });
-                    Future.delayed(const Duration(milliseconds: 500), () {
-                      Navigator.push(
-                        context,
-                        Helper.createRoute( Transaction(
-                          extractedAmount: widget.extractedAmount,
-                          extractedMicr: micrCode,
-                          extractedDate: widget.extractedDate,
-                        )),
-                      );
-                    });
+                    // Future.delayed(const Duration(milliseconds: 500), () {
+                    //   Navigator.push(
+                    //     context,
+                    //     Helper.createRoute( Transaction(
+                    //       extractedAmount: widget.extractedAmount,
+                    //       extractedMicr: micrCode,
+                    //       extractedDate: widget.extractedDate,
+                    //     )),
+                    //   );
+                    // });
+                    Navigator.push(
+                      context,
+                      Helper.createRoute( Transaction(
+                        extractedAmount: widget.extractedAmount,
+                        extractedMicr: micrCode,
+                        extractedDate: widget.extractedDate,
+                      )),
+                    );
                   });
                 },
                 style: ElevatedButton.styleFrom(
@@ -408,14 +392,13 @@ class _DepositState extends State<Deposit> {
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                 ),
-                child: Text(
-                  "Deposit",
-                  style: GoogleFonts.roboto(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w600,
-                    color: UtilsColors.SecondaryText,
-                  ),
-                ),
+                child: Text('Deposit',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(
+                      color: UtilsColors.white,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w600,
+                    )),
               ),
             ),
           ),
