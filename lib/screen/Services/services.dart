@@ -30,9 +30,13 @@ class _ServicesState extends State<Service> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.chevron_left,
-                  color: Colors.black,
+                GestureDetector(
+                  onTap: () {},
+                  child: Icon(
+                    Icons.chevron_left,
+                    color: Colors.black,
+                    size: 24.sp,
+                  ),
                 ),
                 Image.asset(
                   'assets/icons/meezanBank.png',
