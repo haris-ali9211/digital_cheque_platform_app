@@ -103,6 +103,12 @@ class _ChequeState extends State<Cheque> {
           message: 'Back Side Cheque Captured',
           icon: Icons.check_circle,
         );
+        Navigator.push(
+          context,
+          Helper.createRoute(ReviewCheque(
+            chequeDetails: chequeImages,
+          )),
+        );
       } else {
         Helper.showToast(
           context: null,
@@ -130,7 +136,7 @@ class _ChequeState extends State<Cheque> {
         body: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: 20.w, // Adapted padding
+              horizontal: 20.w,
             ),
             child: SizedBox(
               height: 1.sh, // Full screen height
@@ -181,19 +187,17 @@ class _ChequeState extends State<Cheque> {
                               height: 20.h, // Adapted height
                             ),
                             SizedBox(
-                              width: 296.w, // Adapted width
-                              height: 90.h, // Adapted height
+                              width: 296.w,
+                              height: 90.h,
                               child: Text(
-                                'Keep your cheque ready to scan\nTry to scan in good lighting for better visibility',
-                                textAlign: TextAlign.center,
-                                style: GoogleFonts.inter(
-                                  color: Color(0xFF121212),
-                                  fontSize: 14.sp, // Adapted font size
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
+                                  'Keep your cheque ready to scan\nTry to scan in the good lighting for better visibility',
+                                  textAlign: TextAlign.center,
+                                  style: GoogleFonts.inter(
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.w400,
+                                  )),
                             ),
-                            Container(
+                            SizedBox(
                               width: 46.w, // Adapted width
                               height: 6.h, // Adapted height
                               child: Stack(
@@ -226,60 +230,60 @@ class _ChequeState extends State<Cheque> {
             ),
           ),
         ),
-        appBar: Helper.buildAppBar(
-          context,
-          null,
-          null,
-          [
-            IconButton(
-              icon: Icon(
-                Icons.chevron_left,
-                color: Colors.black,
-                size: 30.sp, // Adapted icon size
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            Image.asset(
-              'assets/icons/meezanBank.png',
-              width: 136.w, // Adapted width
-              height: 40.8.h, // Adapted height
-              fit: BoxFit.contain,
-            ),
-            Spacer(),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              // Adapted padding
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: UtilsColors.white,
-                ),
-                child: IconButton(
-                  icon: Image.asset(
-                    'assets/icons/home.png',
-                    width: 20.w, // Adapted width
-                    height: 20.h, // Adapted height
-                    fit: BoxFit.contain,
-                  ),
-                  onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      Helper.createRoute(const Service()),
-                      (route) => false,
-                    );
+        appBar: AppBar(
+          leading: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
                   },
+                  child: Icon(
+                    Icons.chevron_left,
+                    color: Colors.black,
+                    size: 24.sp,
+                  ),
                 ),
-              ),
+                Image.asset(
+                  'assets/icons/meezanBank.png',
+                  width: 136.w,
+                ),
+              ],
             ),
+          ),
+          title: SizedBox.shrink(),
+          actions: [
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    shape: const CircleBorder(),
+                    padding:
+                    EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+                    // backgroundColor:                   UtilsColors.primary,
+                    overlayColor: UtilsColors.primary),
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    Helper.createRoute(const Service()),
+                        (route) => false,
+                  );
+                },
+                child: Image.asset(
+                  'assets/icons/home.png',
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.contain,
+                )),
           ],
         ),
         bottomNavigationBar: Container(
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: 20.w, // Adapted horizontal padding
-              vertical: 30.h, // Adapted vertical padding
+              horizontal: 20.w,
+              vertical: 15.h,
             ),
             child: ElevatedButton(
               onPressed: () async {
@@ -315,14 +319,13 @@ class _ChequeState extends State<Cheque> {
                       BorderRadius.circular(12.r), // Adapted border radius
                 ),
               ),
-              child: Text(
-                "Continue",
-                style: GoogleFonts.roboto(
-                  fontSize: 16.sp, // Adapted font size
-                  fontWeight: FontWeight.w600,
-                  color: UtilsColors.SecondaryText,
-                ),
-              ),
+              child: Text('Continue',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                    color: UtilsColors.white,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  )),
             ),
           ),
         ),
