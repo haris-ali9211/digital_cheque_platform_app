@@ -1,11 +1,11 @@
 import 'package:digital_cheque_platform/screen/Accounts/account.dart';
 import 'package:digital_cheque_platform/screen/gradientBackground.dart';
 import 'package:digital_cheque_platform/utils/helper.dart';
+import 'package:digital_cheque_platform/utils/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../utils/styles.dart';
 import 'Component/widgets.dart';
 
 class Service extends StatefulWidget {
@@ -22,55 +22,44 @@ class _ServicesState extends State<Service> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         extendBodyBehindAppBar: false,
-        appBar: Helper.buildAppBar(
-          context,
-          null,
-          null,
-          [
-            IconButton(
-              icon: Icon(
-                Icons.chevron_left,
-                color: Colors.black,
-                size: 30.sp, // Responsive Icon Size
-              ),
-              onPressed: () {
-                // Navigator.of(context).pop();
-              },
-            ),
-            Image.asset(
-              'assets/icons/meezanBank.png',
-              width: 136.w, // Dynamic width
-              height: 40.8.h, // Dynamic height
-              fit: BoxFit.contain,
-            ),
-            Spacer(),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: UtilsColors.white,
+        appBar: AppBar(
+          leading: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.chevron_left,
+                  color: Colors.black,
                 ),
-                child: IconButton(
-                  icon: Image.asset(
-                    'assets/icons/home.png',
-                    width: 20.w, // Dynamic width
-                    height: 20.h, // Dynamic height
-                    fit: BoxFit.contain,
-                  ),
-                  onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      Helper.createRoute(const Service()),
-                          (route) => false,
-                    );
-                  },
+                Image.asset(
+                  'assets/icons/meezanBank.png',
+                  width: 136.w,
                 ),
-              ),
+              ],
             ),
+          ),
+          title: SizedBox.shrink(),
+          actions: [
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    shape: const CircleBorder(),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+                    // backgroundColor:                   UtilsColors.primary,
+                    overlayColor: UtilsColors.primary),
+                onPressed: () {},
+                child: Image.asset(
+                  'assets/icons/home.png',
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.contain,
+                )),
           ],
         ),
-        body: Container(
+        body: SizedBox(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           child: SingleChildScrollView(
@@ -87,7 +76,7 @@ class _ServicesState extends State<Service> {
                           .size
                           .width / 1.4,
                       child: Text(
-                        "Mobile Cheque Deposit",
+                        "Mobile Cheque \nDeposit",
                         style: GoogleFonts.roboto(
                           fontSize: 30.sp, // Dynamic font size
                           fontWeight: FontWeight.w700,
