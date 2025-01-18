@@ -165,17 +165,17 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                 primaryColor: Colors.red,
                               );
                             }
-                            if (state is ProcessChequeStateLoaded) {
-                              setState(() {
-                                isLoading = false;
-                              });
-                              Future.delayed(const Duration(milliseconds: 500),
-                                  () {
-                                Navigator.push(
-                                    context,
-                                    Helper.createRoute(ChequeDetails()));
-                              });
-                            }
+                            // if (state is ProcessChequeStateLoaded) {
+                            //   setState(() {
+                            //     isLoading = false;
+                            //   });
+                            //   Future.delayed(const Duration(milliseconds: 500),
+                            //       () {
+                            //     Navigator.push(
+                            //         context,
+                            //         Helper.createRoute(ChequeDetails()));
+                            //   });
+                            // }
                           },
                           child: Container()),
                       Text(
@@ -190,7 +190,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
                         child: Container(
                           padding: EdgeInsets.symmetric(
                             vertical: 20.h, // Adapted padding
-                            horizontal: 20.w, // Adapted padding
+                            horizontal: 15.w, // Adapted padding
                           ),
                           decoration: BoxDecoration(
                             color: UtilsColors.white,
@@ -215,13 +215,12 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                         width:
                                             MediaQuery.of(context).size.width,
                                         padding: EdgeInsets.symmetric(
-                                          vertical: 10.h, // Adapted padding
-                                          horizontal: 10.w,
+                                          vertical: 7.h,
+                                          horizontal: 7.w,
                                         ),
                                         decoration: BoxDecoration(
                                           color: UtilsColors.lightGray,
-                                          borderRadius: BorderRadius.circular(
-                                              12.r), // Adapted radius
+                                          borderRadius: BorderRadius.circular(12.r),
                                         ),
                                         child: ClipRRect(
                                           borderRadius:
@@ -248,7 +247,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                       ),
                                     ),
                                     Positioned(
-                                      bottom: -15.h, // Adapted position
+                                      bottom: 0.h, // Adapted position
                                       right: 50.w, // Adapted position
                                       left: 50.w, // Adapted position
                                       child: Container(
@@ -268,16 +267,19 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                             ),
                                           ],
                                         ),
-                                        child: IconButton(
-                                          enableFeedback: false,
-                                          icon: Image.asset(
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            shape: const CircleBorder(),
+                                            overlayColor: UtilsColors.primary,
+                                            elevation: 0,
+                                          ),
+                                          child: Image.asset(
                                             'assets/icons/expand.png',
-                                            width: 15.w, // Adapted width
-                                            height: 15.h, // Adapted height
+                                            width: 15.w,
+                                            height: 15.h,
                                             fit: BoxFit.contain,
                                           ),
                                           onPressed: () {
-                                            // Expand image action
                                             setState(() {
                                               showBlurBackground = true;
                                             });
@@ -288,7 +290,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                   ],
                                 ),
                               ),
-                              SizedBox(height: 40.h), // Adapted height
+                              SizedBox(height: 30.h), // Adapted height
                               Expanded(
                                 child: Stack(
                                   clipBehavior: Clip.none,
@@ -303,8 +305,8 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                         width:
                                             MediaQuery.of(context).size.width,
                                         padding: EdgeInsets.symmetric(
-                                          vertical: 10.h, // Adapted padding
-                                          horizontal: 10.w,
+                                          vertical: 7.h,
+                                          horizontal: 7.w,
                                         ),
                                         decoration: BoxDecoration(
                                           color: UtilsColors.lightGray,
@@ -336,7 +338,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                       ),
                                     ),
                                     Positioned(
-                                      bottom: -15.h, // Adapted position
+                                      bottom: -10.h, // Adapted position
                                       right: 50.w, // Adapted position
                                       left: 50.w, // Adapted position
                                       child: Container(
@@ -356,8 +358,13 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                             ),
                                           ],
                                         ),
-                                        child: IconButton(
-                                          icon: Image.asset(
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            shape: const CircleBorder(),
+                                            overlayColor: UtilsColors.primary,
+                                            elevation: 0,
+                                          ),
+                                          child: Image.asset(
                                             'assets/icons/expand.png',
                                             width: 15.w, // Adapted width
                                             height: 15.h, // Adapted height
@@ -385,7 +392,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                   textAlign: TextAlign.center,
                                   style: GoogleFonts.inter(
                                     color: Color(0xFF121212),
-                                    fontSize: 14.sp, // Adapted font size
+                                    fontSize: 16.sp, // Adapted font size
                                     fontWeight: FontWeight.w400,
                                   ),
                                 ),
@@ -399,57 +406,62 @@ class _ReviewChequeState extends State<ReviewCheque> {
                 ),
               ),
             ),
-            appBar: Helper.buildAppBar(
-              context,
-              null,
-              null,
-              [
-                IconButton(
-                  icon: Icon(
-                    Icons.chevron_left,
-                    color: Colors.black,
-                    size: 30.sp, // Adapted size
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                ),
-                Image.asset(
-                  'assets/icons/meezanBank.png',
-                  width: 136.w, // Adapted size
-                  height: 40.8.h, // Adapted size
-                  fit: BoxFit.contain,
-                ),
-                Spacer(),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w),
-                  // Adapted padding
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: UtilsColors.white,
-                    ),
-                    child: IconButton(
-                      icon: Image.asset(
-                        'assets/icons/home.png',
-                        width: 20.w, // Adapted size
-                        height: 20.h, // Adapted size
-                        fit: BoxFit.contain,
-                      ),
-                      onPressed: () {
-                        Navigator.pushAndRemoveUntil(
-                          context,
-                          Helper.createRoute(const Service()),
-                          (route) => false,
-                        );
+            appBar: AppBar(
+              leading: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).pop();
                       },
+                      child: Icon(
+                        Icons.chevron_left,
+                        color: Colors.black,
+                        size: 24.sp,
+                      ),
                     ),
-                  ),
+                    Image.asset(
+                      'assets/icons/meezanBank.png',
+                      width: 136.w,
+                    ),
+                  ],
                 ),
+              ),
+              title: SizedBox.shrink(),
+              actions: [
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        shape: const CircleBorder(),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 10.w, vertical: 10.h),
+                        // backgroundColor:                   UtilsColors.primary,
+                        overlayColor: UtilsColors.primary),
+                    onPressed: () {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        Helper.createRoute(const Service()),
+                        (route) => false,
+                      );
+                    },
+                    child: Image.asset(
+                      'assets/icons/home.png',
+                      width: 24.w,
+                      height: 24.h,
+                      fit: BoxFit.contain,
+                    )),
               ],
             ),
             bottomNavigationBar: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+              padding: EdgeInsets.only(
+                top: 30.h,
+                left: 20.w,
+                right: 20.w,
+                bottom: 20.h,
+              ),
               child: ElevatedButton(
                 onPressed: () async {
                   setState(() {
@@ -458,12 +470,17 @@ class _ReviewChequeState extends State<ReviewCheque> {
 
                   if (micrCodeStatus == ExtractMicrCodeStatus.loading ||
                       micrCodeStatus == ExtractMicrCodeStatus.loaded) {
-                    Future.delayed(const Duration(milliseconds: 500), () {
-                      Navigator.push(
-                        context,
-                        Helper.createRoute(ChequeDetails()),
-                      );
-                    });
+                    // Future.delayed(const Duration(milliseconds: 500), () {
+                    //   Navigator.push(
+                    //     context,
+                    //     Helper.createRoute(ChequeDetails()),
+                    //   );
+                    // });
+
+                    Navigator.push(
+                      context,
+                      Helper.createRoute(ChequeDetails()),
+                    );
 
                     setState(() {
                       isLoading = false;
@@ -499,14 +516,13 @@ class _ReviewChequeState extends State<ReviewCheque> {
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                 ),
-                child: Text(
-                  "Continue",
-                  style: GoogleFonts.roboto(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w600,
-                    color: UtilsColors.SecondaryText,
-                  ),
-                ),
+                child: Text('Continue',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(
+                      color: UtilsColors.white,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w600,
+                    )),
               ),
             ),
           ),
@@ -534,10 +550,10 @@ class _ReviewChequeState extends State<ReviewCheque> {
                   child: Container(
                     height: 161.h,
                     width: MediaQuery.of(context).size.width,
-                    padding: EdgeInsets.symmetric(
-                      vertical: 10.h, // Adapted padding
-                      horizontal: 10.w,
-                    ),
+                    // padding: EdgeInsets.symmetric(
+                    //   vertical: 7.h, // Adapted padding
+                    //   horizontal: 7.w,
+                    // ),
                     decoration: BoxDecoration(
                       color: UtilsColors.lightGray,
                       borderRadius:
