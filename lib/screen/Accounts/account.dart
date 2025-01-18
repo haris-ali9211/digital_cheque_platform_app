@@ -29,52 +29,53 @@ class _AccountState extends State<Account> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         extendBodyBehindAppBar: false,
-        appBar: Helper.buildAppBar(
-          context,
-          null,
-          null,
-          [
-            IconButton(
-              icon: Icon(
-                Icons.chevron_left,
-                color: Colors.black,
-                size: 30.sp, // Responsive icon size
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            Image.asset(
-              'assets/icons/meezanBank.png',
-              width: 136.w, // Dynamic width
-              height: 40.8.h, // Dynamic height
-              fit: BoxFit.contain,
-            ),
-            Spacer(),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: UtilsColors.white,
-                ),
-                child: IconButton(
-                  icon: Image.asset(
-                    'assets/icons/home.png',
-                    width: 20.w, // Dynamic width
-                    height: 20.h, // Dynamic height
-                    fit: BoxFit.contain,
-                  ),
-                  onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      Helper.createRoute(const Service()),
-                          (route) => false,
-                    );
+        appBar: AppBar(
+          leading: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
                   },
+                  child: Icon(
+                    Icons.chevron_left,
+                    color: Colors.black,
+                    size: 24.sp,
+                  ),
                 ),
-              ),
+                Image.asset(
+                  'assets/icons/meezanBank.png',
+                  width: 136.w,
+                ),
+              ],
             ),
+          ),
+          title: SizedBox.shrink(),
+          actions: [
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    shape: const CircleBorder(),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+                    // backgroundColor:                   UtilsColors.primary,
+                    overlayColor: UtilsColors.primary),
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    Helper.createRoute(const Service()),
+                    (route) => false,
+                  );
+                },
+                child: Image.asset(
+                  'assets/icons/home.png',
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.contain,
+                )),
           ],
         ),
         body: Padding(
@@ -87,7 +88,7 @@ class _AccountState extends State<Account> {
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width / 1.4,
                   child: Text(
-                    "Select your Account to Deposit",
+                    "Select your Account \nto Deposit",
                     style: GoogleFonts.roboto(
                       fontSize: 30.sp, // Dynamic font size
                       fontWeight: FontWeight.w700,
