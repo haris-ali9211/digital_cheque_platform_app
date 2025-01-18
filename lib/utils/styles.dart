@@ -13,3 +13,8 @@ class UtilsColors {
   static var BAF =  Color(0xFFFDE9E9);
   static var HBL = const Color(0xffe0ffe0);
 }
+
+
+class UtilsBorder{
+  static var PrimaryShadow = Color(0x07000000);
+}
