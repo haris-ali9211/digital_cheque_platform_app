@@ -31,6 +31,18 @@ class _ChequeDetailsState extends State<ChequeDetails> {
   late FocusNode _focusNode;
   late String selectedDate;
 
+  String currencyTextInputFormatter(String value) {
+    // Remove any existing commas
+    value = value.replaceAll(',', '');
+
+    // Parse the number and format it
+    if (value.isNotEmpty) {
+      final formatter = NumberFormat("#,###");
+      return formatter.format(int.parse(value));
+    }
+    return '';
+  }
+
   @override
   void initState() {
     super.initState();
@@ -44,16 +56,14 @@ class _ChequeDetailsState extends State<ChequeDetails> {
       // String amount = Helper.extractNumberFromText(
       //         chequeData.amountNumeric) ??
       //     "";
-      _amountTextController = TextEditingController(text:  chequeData.amountNumeric);
+      _amountTextController = TextEditingController(text:  currencyTextInputFormatter(chequeData.amountNumeric));
       _payeeTextController = TextEditingController(text:  chequeData.payeeName);
 
       try {
         selectedDate = (chequeData.date != null && chequeData.date.isNotEmpty)
-            ? DateFormat("dd-MM-yyyy")
-                .format(DateFormat("dd-MM-yyyy").parse(chequeData.date))
-            : DateFormat("dd-MM-yyyy").format(DateTime.now());
+            ? DateFormat("dd/MM/yyyy").format(DateFormat("dd-MM-yyyy").parse(chequeData.date))
+            : DateFormat("dd/MM/yyyy").format(DateTime.now());
       } catch (e) {
-        // Handle parsing error, e.g., fallback to current date
         selectedDate = DateFormat("dd-MM-yyyy").format(DateTime.now());
       }
     }
@@ -87,17 +97,6 @@ class _ChequeDetailsState extends State<ChequeDetails> {
     //
     print(" amount: ${chequeData?.amountNumeric}");
 
-    String currencyTextInputFormatter(String value) {
-      // Remove any existing commas
-      value = value.replaceAll(',', '');
-
-      // Parse the number and format it
-      if (value.isNotEmpty) {
-        final formatter = NumberFormat("#,###");
-        return formatter.format(int.parse(value));
-      }
-      return '';
-    }
 
     void showDatePicker() {
       showDialog(
@@ -168,7 +167,7 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                                 ),
                               ),
                               initialSelectedDate: DateTime.tryParse(
-                                      selectedDate.replaceAll('/', '-')) ??
+                                      selectedDate.replaceAll('-', '/')) ??
                                   DateTime.now(),
                               monthCellStyle: DateRangePickerMonthCellStyle(
                                 textStyle: GoogleFonts.inter(
@@ -187,14 +186,9 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                               selectableDayPredicate: (DateTime day) => day.day != 15,
                               onSelectionChanged: (DateRangePickerSelectionChangedArgs args) {
                                 DateTime selectedDateTime = args.value;
-                                String formattedDate = DateFormat("dd-MM-yyyy")
-                                    .format(selectedDateTime);
-                                var finalData = DateFormat("dd/MM/yyyy").format(
-                                    DateFormat("dd-MM-yyyy")
-                                        .parse(formattedDate));
+                                String formattedDate = DateFormat("dd/MM/yyyy").format(selectedDateTime);
                                 setState(() {
-                                  selectedDate =
-                                      finalData;
+                                  selectedDate = formattedDate;
                                 });
                                 Navigator.pop(context);
                               },
@@ -233,13 +227,13 @@ class _ChequeDetailsState extends State<ChequeDetails> {
               ),
             ),
             child: Text(
-              "Confirm",
-              style: GoogleFonts.roboto(
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-                color: UtilsColors.SecondaryText,
-              ),
-            ),
+                'Confirm',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  color: UtilsColors.white,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                )),
           ),
         ),
         body: Padding(
@@ -318,62 +312,62 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                           fontWeight: FontWeight.w400,
                         ),
                       ),
-                      SizedBox(height: 20.h),
-                      Padding(
-                        padding: EdgeInsets.only(bottom: 10.h),
-                        child: Text(
-                          "Payee",
-                          style: GoogleFonts.inter(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w400,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ),
-                      TextFormField(
-                        controller: _payeeTextController,
-                        focusNode: _payeeFocusNode,
-                        keyboardType: TextInputType.text,
-                        onChanged: (value) {
-                          // setState(() {
-                          //   final newText = currencyTextInputFormatter(value);
-                          //   _amountTextController.value = TextEditingValue(
-                          //     text: newText,
-                          //     selection: TextSelection.collapsed(
-                          //         offset: newText.length),
-                          //   );
-                          // });
-                        },
-                        decoration: InputDecoration(
-                          hintText: "Please enter payee name",
-                          hintStyle: GoogleFonts.inter(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w200,
-                          ),
-                          contentPadding: EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 10),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
-                          ),
-                          filled: true,
-                          fillColor: Colors.white,
-                          // suffixIcon: Padding(
-                          //   padding: EdgeInsets.all(10),
-                          //   child: Text(
-                          //     "PKR",
-                          //     style: GoogleFonts.roboto(
-                          //       fontSize: 22,
-                          //       fontWeight: FontWeight.w600,
-                          //     ),
-                          //   ),
-                          // ),
-                        ),
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                      // SizedBox(height: 20.h),
+                      // Padding(
+                      //   padding: EdgeInsets.only(bottom: 10.h),
+                      //   child: Text(
+                      //     "Payee",
+                      //     style: GoogleFonts.inter(
+                      //       fontSize: 14.sp,
+                      //       fontWeight: FontWeight.w400,
+                      //       color: Colors.black,
+                      //     ),
+                      //   ),
+                      // ),
+                      // TextFormField(
+                      //   controller: _payeeTextController,
+                      //   focusNode: _payeeFocusNode,
+                      //   keyboardType: TextInputType.text,
+                      //   onChanged: (value) {
+                      //     // setState(() {
+                      //     //   final newText = currencyTextInputFormatter(value);
+                      //     //   _amountTextController.value = TextEditingValue(
+                      //     //     text: newText,
+                      //     //     selection: TextSelection.collapsed(
+                      //     //         offset: newText.length),
+                      //     //   );
+                      //     // });
+                      //   },
+                      //   decoration: InputDecoration(
+                      //     hintText: "Please enter payee name",
+                      //     hintStyle: GoogleFonts.inter(
+                      //       fontSize: 14.sp,
+                      //       fontWeight: FontWeight.w200,
+                      //     ),
+                      //     contentPadding: EdgeInsets.symmetric(
+                      //         vertical: 10, horizontal: 10),
+                      //     border: OutlineInputBorder(
+                      //       borderRadius: BorderRadius.all(Radius.circular(8)),
+                      //     ),
+                      //     filled: true,
+                      //     fillColor: Colors.white,
+                      //     // suffixIcon: Padding(
+                      //     //   padding: EdgeInsets.all(10),
+                      //     //   child: Text(
+                      //     //     "PKR",
+                      //     //     style: GoogleFonts.roboto(
+                      //     //       fontSize: 22,
+                      //     //       fontWeight: FontWeight.w600,
+                      //     //     ),
+                      //     //   ),
+                      //     // ),
+                      //   ),
+                      //   style: TextStyle(
+                      //     color: Colors.black,
+                      //     fontSize: 14.sp,
+                      //     fontWeight: FontWeight.w400,
+                      //   ),
+                      // ),
                       SizedBox(height: 20.h),
                       Padding(
                         padding: EdgeInsets.only(bottom: 10.h),
@@ -405,13 +399,12 @@ class _ChequeDetailsState extends State<ChequeDetails> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  selectedDate.isNotEmpty ?selectedDate:
-                                      (chequeData?.date != null && (chequeData?.date ?? "").isNotEmpty
-                                          ? DateFormat("dd/MM/yyyy")
-                                          .format(DateFormat("dd-MM-yyyy").parse(chequeData!.date))
-                                          : "Please select date"),
+                                  selectedDate.isNotEmpty ? selectedDate :
+                                  (chequeData?.date != null && (chequeData?.date ?? "").isNotEmpty
+                                      ? DateFormat("dd/MM/yyyy").format(DateFormat("dd/MM/yyyy").parse(chequeData!.date))
+                                      : "Please select date"),
                                   style: GoogleFonts.inter(
-                                    fontSize: 14.sp,
+                                    fontSize: 16.sp,
                                     fontWeight: FontWeight.w400,
                                     color: Colors.black,
                                   ),
@@ -433,52 +426,53 @@ class _ChequeDetailsState extends State<ChequeDetails> {
             ],
           ),
         ),
-        appBar: Helper.buildAppBar(
-          context,
-          null,
-          null,
-          [
-            IconButton(
-              icon: Icon(
-                Icons.chevron_left,
-                color: Colors.black,
-                size: 30.sp,
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            Image.asset(
-              'assets/icons/meezanBank.png',
-              width: 136.w,
-              height: 40.8.h,
-              fit: BoxFit.contain,
-            ),
-            Spacer(),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: UtilsColors.white,
-                ),
-                child: IconButton(
-                  icon: Image.asset(
-                    'assets/icons/home.png',
-                    width: 20.w,
-                    height: 20.h,
-                    fit: BoxFit.contain,
-                  ),
-                  onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      Helper.createRoute(const Service()),
-                          (route) => false,
-                    );
+        appBar: AppBar(
+          leading: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
                   },
+                  child: Icon(
+                    Icons.chevron_left,
+                    color: Colors.black,
+                    size: 24.sp,
+                  ),
                 ),
-              ),
+                Image.asset(
+                  'assets/icons/meezanBank.png',
+                  width: 136.w,
+                ),
+              ],
             ),
+          ),
+          title: SizedBox.shrink(),
+          actions: [
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    shape: const CircleBorder(),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: 10.w, vertical: 10.h),
+                    // backgroundColor:                   UtilsColors.primary,
+                    overlayColor: UtilsColors.primary),
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    Helper.createRoute(const Service()),
+                        (route) => false,
+                  );
+                },
+                child: Image.asset(
+                  'assets/icons/home.png',
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.contain,
+                )),
           ],
         ),
       ),
