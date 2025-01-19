@@ -105,16 +105,61 @@ class _ReviewChequeState extends State<ReviewCheque> {
 
   @override
   Widget build(BuildContext context) {
-    ExtractMicrCodeStatus? micrCodeStatus = context.select(
-      (ProcessChequeBloc bloc) =>
-          bloc.state.processChequeStateModel.micrCodeProcessingStatus,
-    );
 
     return GradientBackground(
       child: Stack(
         children: [
           Scaffold(
             backgroundColor: Colors.transparent,
+            appBar: AppBar(
+              leading: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Icon(
+                        Icons.chevron_left,
+                        color: Colors.black,
+                        size: 24.sp,
+                      ),
+                    ),
+                    Image.asset(
+                      'assets/icons/meezanBank.png',
+                      width: 136.w,
+                    ),
+                  ],
+                ),
+              ),
+              title: SizedBox.shrink(),
+              actions: [
+                ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        shape: const CircleBorder(),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 10.w, vertical: 10.h),
+                        // backgroundColor:                   UtilsColors.primary,
+                        overlayColor: UtilsColors.primary),
+                    onPressed: () {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        Helper.createRoute(const Service()),
+                        (route) => false,
+                      );
+                    },
+                    child: Image.asset(
+                      'assets/icons/home.png',
+                      width: 24.w,
+                      height: 24.h,
+                      fit: BoxFit.contain,
+                    )),
+              ],
+            ),
             body: Center(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -165,16 +210,19 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                 primaryColor: Colors.red,
                               );
                             }
+
                             // if (state is ProcessChequeStateLoaded) {
                             //   setState(() {
                             //     isLoading = false;
                             //   });
-                            //   Future.delayed(const Duration(milliseconds: 500),
-                            //       () {
-                            //     Navigator.push(
-                            //         context,
-                            //         Helper.createRoute(ChequeDetails()));
-                            //   });
+                            //   // Future.delayed(const Duration(milliseconds: 500),
+                            //   //     () {
+                            //   //
+                            //   // });
+                            //
+                            //   Navigator.push(
+                            //       context,
+                            //       Helper.createRoute(ChequeDetails()));
                             // }
                           },
                           child: Container()),
@@ -195,9 +243,9 @@ class _ReviewChequeState extends State<ReviewCheque> {
                           decoration: BoxDecoration(
                             color: UtilsColors.white,
                             border:
-                                Border.all(color: Colors.grey.withOpacity(0.4)),
+                            Border.all(color: Colors.grey.withOpacity(0.4)),
                             borderRadius:
-                                BorderRadius.circular(18.r), // Adapted radius
+                            BorderRadius.circular(18.r), // Adapted radius
                           ),
                           child: Column(
                             children: [
@@ -213,7 +261,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                       },
                                       child: Container(
                                         width:
-                                            MediaQuery.of(context).size.width,
+                                        MediaQuery.of(context).size.width,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 7.h,
                                           horizontal: 7.w,
@@ -223,27 +271,27 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                           borderRadius: BorderRadius.circular(12.r),
                                         ),
                                         child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(12.r),
-                                          clipBehavior: Clip.antiAlias,
+                                            borderRadius:
+                                            BorderRadius.circular(12.r),
+                                            clipBehavior: Clip.antiAlias,
                                             child: imagesFile.isNotEmpty
                                                 ? Image.file(
-                                                    imagesFile[0] ?? File(''),
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder:
-                                                (context, error, stackTrace) {
-                                              return Center(
-                                                  child: Icon(Icons.error,
-                                                      color: Colors.red));
-                                            },
-                                                  )
+                                              imagesFile[0] ?? File(''),
+                                              fit: BoxFit.cover,
+                                              errorBuilder:
+                                                  (context, error, stackTrace) {
+                                                return Center(
+                                                    child: Icon(Icons.error,
+                                                        color: Colors.red));
+                                              },
+                                            )
                                                 : Center(
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          UtilsColors.primary,
-                                                    ),
-                                                  )),
+                                              child:
+                                              CircularProgressIndicator(
+                                                color:
+                                                UtilsColors.primary,
+                                              ),
+                                            )),
                                       ),
                                     ),
                                     Positioned(
@@ -259,11 +307,11 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                           boxShadow: [
                                             BoxShadow(
                                               color:
-                                                  Colors.black.withOpacity(0.2),
+                                              Colors.black.withOpacity(0.2),
                                               offset: Offset(0, 1),
                                               blurRadius: 2.r, // Adapted blur
                                               spreadRadius:
-                                                  1.r, // Adapted spread
+                                              1.r, // Adapted spread
                                             ),
                                           ],
                                         ),
@@ -303,7 +351,7 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                       },
                                       child: Container(
                                         width:
-                                            MediaQuery.of(context).size.width,
+                                        MediaQuery.of(context).size.width,
                                         padding: EdgeInsets.symmetric(
                                           vertical: 7.h,
                                           horizontal: 7.w,
@@ -314,27 +362,27 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                               12.r), // Adapted radius
                                         ),
                                         child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(12.r),
-                                          clipBehavior: Clip.antiAlias,
+                                            borderRadius:
+                                            BorderRadius.circular(12.r),
+                                            clipBehavior: Clip.antiAlias,
                                             child: imagesFile.isNotEmpty
                                                 ? Image.file(
-                                                    imagesFile[1] ?? File(''),
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder:
-                                                (context, error, stackTrace) {
-                                              return Center(
-                                                  child: Icon(Icons.error,
-                                                      color: Colors.red));
-                                            },
-                                                  )
+                                              imagesFile[1] ?? File(''),
+                                              fit: BoxFit.cover,
+                                              errorBuilder:
+                                                  (context, error, stackTrace) {
+                                                return Center(
+                                                    child: Icon(Icons.error,
+                                                        color: Colors.red));
+                                              },
+                                            )
                                                 : Center(
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color:
-                                                          UtilsColors.primary,
-                                                    ),
-                                                  )),
+                                              child:
+                                              CircularProgressIndicator(
+                                                color:
+                                                UtilsColors.primary,
+                                              ),
+                                            )),
                                       ),
                                     ),
                                     Positioned(
@@ -350,11 +398,11 @@ class _ReviewChequeState extends State<ReviewCheque> {
                                           boxShadow: [
                                             BoxShadow(
                                               color:
-                                                  Colors.black.withOpacity(0.2),
+                                              Colors.black.withOpacity(0.2),
                                               offset: Offset(0, 1),
                                               blurRadius: 2.r, // Adapted blur
                                               spreadRadius:
-                                                  1.r, // Adapted spread
+                                              1.r, // Adapted spread
                                             ),
                                           ],
                                         ),
@@ -404,125 +452,6 @@ class _ReviewChequeState extends State<ReviewCheque> {
                     ],
                   ),
                 ),
-              ),
-            ),
-            appBar: AppBar(
-              leading: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: Icon(
-                        Icons.chevron_left,
-                        color: Colors.black,
-                        size: 24.sp,
-                      ),
-                    ),
-                    Image.asset(
-                      'assets/icons/meezanBank.png',
-                      width: 136.w,
-                    ),
-                  ],
-                ),
-              ),
-              title: SizedBox.shrink(),
-              actions: [
-                ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        shape: const CircleBorder(),
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.w, vertical: 10.h),
-                        // backgroundColor:                   UtilsColors.primary,
-                        overlayColor: UtilsColors.primary),
-                    onPressed: () {
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        Helper.createRoute(const Service()),
-                        (route) => false,
-                      );
-                    },
-                    child: Image.asset(
-                      'assets/icons/home.png',
-                      width: 24.w,
-                      height: 24.h,
-                      fit: BoxFit.contain,
-                    )),
-              ],
-            ),
-            bottomNavigationBar: Padding(
-              padding: EdgeInsets.only(
-                top: 30.h,
-                left: 20.w,
-                right: 20.w,
-                bottom: 20.h,
-              ),
-              child: ElevatedButton(
-                onPressed: () async {
-                  setState(() {
-                    isLoading = true;
-                  });
-
-                  if (micrCodeStatus == ExtractMicrCodeStatus.loading ||
-                      micrCodeStatus == ExtractMicrCodeStatus.loaded) {
-                    // Future.delayed(const Duration(milliseconds: 500), () {
-                    //   Navigator.push(
-                    //     context,
-                    //     Helper.createRoute(ChequeDetails()),
-                    //   );
-                    // });
-
-                    Navigator.push(
-                      context,
-                      Helper.createRoute(ChequeDetails()),
-                    );
-
-                    setState(() {
-                      isLoading = false;
-                    });
-                  }
-
-                  // print("ss ${micrCodeStatus}");
-                  // print("ss ${currentRoute}");
-                  // if (imagesFile.isNotEmpty && imagesFile[0] != null) {;
-                  //
-                  //   final compressionQualityString = context
-                  //       .read<ProcessChequeBloc>()
-                  //       .state
-                  //       .processChequeStateModel
-                  //       .chequeDetailsParseWithGPT;
-                  //
-                  //   if (compressionQualityString != null) {
-                  //     Future.delayed(const Duration(milliseconds: 500), () {
-                  //       Navigator.push(
-                  //           context, Helper.createRoute(ChequeDetails()));
-                  //     });
-                  //   } else {
-                  //     context.read<ProcessChequeBloc>().add(
-                  //           ProcessCheque(file: imagesFile[0]!),
-                  //         );
-                  //   }
-                  // }
-                },
-                style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(vertical: 16.h),
-                  backgroundColor: UtilsColors.primary,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                ),
-                child: Text('Continue',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
-                      color: UtilsColors.white,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                    )),
               ),
             ),
           ),

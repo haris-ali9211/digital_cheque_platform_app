@@ -56,7 +56,10 @@ class _ChequeDetailsState extends State<ChequeDetails> {
       // String amount = Helper.extractNumberFromText(
       //         chequeData.amountNumeric) ??
       //     "";
-      _amountTextController = TextEditingController(text:  currencyTextInputFormatter(chequeData.amountNumeric));
+      if (chequeData.amountNumeric != "" && chequeData.amountNumeric != null) {
+        _amountTextController = TextEditingController(
+            text: currencyTextInputFormatter(chequeData.amountNumeric ?? ""));
+      }
       _payeeTextController = TextEditingController(text:  chequeData.payeeName);
 
       try {

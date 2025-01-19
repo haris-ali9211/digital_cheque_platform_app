@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+// import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
@@ -37,7 +38,6 @@ class _SnapShotState extends State<SnapShot> {
   Future<void> captureScreenshot() async {
     try {
       // Capture the screenshot with a short delay
-      // final image = await screenshotController.capture(delay: const Duration(milliseconds: 10));
       final image = await screenshotController.capture(
           delay: const Duration(milliseconds: 10));
 
@@ -55,6 +55,25 @@ class _SnapShotState extends State<SnapShot> {
 
         // Convert the file path to XFile and share it
         await Share.shareXFiles([XFile(imagePath.path)]);
+
+        // // Now initiate file download using flutter_file_downloader
+        // String downloadLink = imagePath
+        //     .path; // This can be your file URL or local path.
+        // String code = uuidString; // You can use a specific code to name your file
+        // String exportType = 'png'; // Adjust based on your file type (png, jpg, etc.)
+        //
+        // // Download the file using FileDownloader
+        // FileDownloader.downloadFile(
+        //   url: downloadLink,
+        //   name: "$code.$exportType",
+        //   onDownloadCompleted: (String path) {
+        //     print('FILE DOWNLOADED TO PATH: $path');
+        //   },
+        //   onDownloadError: (String error) {
+        //     print('DOWNLOAD ERROR: $error');
+        //     throw Exception('Error: $error');
+        //   },
+        // );
       }
     } catch (e) {
       print("Error capturing screenshot: $e");
@@ -180,7 +199,7 @@ class _SnapShotState extends State<SnapShot> {
                                 ),
                                 SizedBox(width: 12.w),
                                 Text(
-                                  'Reference: 234567891238123',
+                                  'Reference: D202501140158406221',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     color: Color(0xFF121212),
@@ -241,7 +260,7 @@ class _SnapShotState extends State<SnapShot> {
                           top: 18.h,
                         ),
                         decoration: ShapeDecoration(
-                          color: Color(0xffe0ffe0),
+                          color: UtilsColors.BAF,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(16.r),
@@ -268,9 +287,9 @@ class _SnapShotState extends State<SnapShot> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Image.asset(
-                                  'assets/icons/HBL.png',
-                                  width: 90.w,
-                                  height: 50.h,
+                                  'assets/icons/BAF.png',
+                                  width: 125.w,
+                                  height: 60.h,
                                   fit: BoxFit.contain,
                                 ),
                                 Column(
@@ -413,7 +432,7 @@ class _SnapShotState extends State<SnapShot> {
                                 child: Text(widget.extractedMicr ?? 'N/A',
                                     style: TextStyle(
                                       fontFamily: 'micr-enc',
-                                      fontSize: 14.sp,
+                                      fontSize: 19.sp,
                                       fontWeight: FontWeight.w600,
                                       color: UtilsColors.gray2,
                                     )),
